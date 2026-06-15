@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_reschedule_reason_wizard_form" model="ir.ui.view">
+        <field name="name">xf.reschedule.reason.wizard.form</field>
+        <field name="model">xf.reschedule.reason.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reschedule">
+                <group>
+                    <field name="active_model" invisible="1"/>
+                    <field name="date_type" required="active_model != 'xf.site.survey'" invisible="active_model == 'xf.site.survey'"/>
+                    <!-- <field name="reschedule_date" required="active_model != 'xf.site.survey'" invisible="active_model != 'xf.site.survey'"/> -->
+                    <field name="reschedule_date" invisible="date_type not in ['delivery', 'installation', 'survey']" required="date_type in ['installation', 'survey']"/>
+                    <!-- <field name="reschedule_date_to" required="context.get('reschedule_type') == 'survey' or date_type == 'installation'" invisible="date_type != 'installation'"/> -->
+                    <field name="leveling_date" invisible="date_type != 'leveling'" required="date_type == 'leveling'"/>
+                    <field name="screeding_date" invisible="date_type != 'screeding'" required="date_type == 'screeding'"/>
+                    <field name="dismantle_date" invisible="date_type != 'dismantle'" required="date_type == 'dismantle'"/>
+                    <field name="reason_id" options="{'no_create': True}" required="1"/>
+                    <field name="show_text_reason" invisible="1"/>
+                    <field name="reschedule_text_reason" required="show_text_reason" invisible="not show_text_reason"/>
+                </group>
+                <footer>
+                    <button string="Confirm" type="object" name="action_submit_reason" class="btn-primary"/>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

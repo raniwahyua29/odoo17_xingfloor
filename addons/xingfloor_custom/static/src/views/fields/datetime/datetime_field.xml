@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="web.DateTimeField" t-inherit-mode="extension">
+        <xpath expr="//t[@t-elif='props.required or props.alwaysRange or !isEmpty(startDateField) or startDateField === props.name']" position="replace">
+            <t t-elif="props.required or props.alwaysRange or !isEmpty(startDateField) or startDateField === props.name">
+                <input
+                    t-ref="start-date"
+                    type="text"
+                    t-att-id="showSeparator ? props.endDateField and props.id : props.id"
+                    class="o_input cursor-pointer"
+                    autocomplete="off"
+                    t-att-placeholder="props.placeholder"
+                    t-att-data-field="startDateField"
+                    t-on-input="onInput"
+                    t-on-click="() => this.ClickDatetime(0)"
+                />
+                <span
+                    t-if="props.warnFuture and isDateInTheFuture(0)"
+                    class="fa fa-exclamation-triangle text-danger"
+                    title="This date is on the future. Make sure it is what you expected."
+                />
+            </t>
+        </xpath>
+    </t>
+</templates>

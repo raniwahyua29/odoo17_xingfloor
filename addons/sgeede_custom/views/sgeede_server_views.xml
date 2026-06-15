@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record id="view_sgeede_server_api_log_form" model="ir.ui.view">
+            <field name="name">sgeede.server.api.log.form</field>
+            <field name="model">sgeede.server.api.log</field>
+            <field name="arch" type="xml">
+                <form string="API Logs" create="0" delete="0" edit="0">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="date_update"/>
+                                <field name="state"/>
+                            </group>
+                        </group>
+                        <field name="log_line_ids">
+                            <tree decoration-danger="state == 'failed'" decoration-success="state == 'success'">
+                                <field name="server_id" readonly="1"/>
+                                <field name="state"/>
+                                <field name="response_message"/>
+                            </tree>
+                        </field>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_sgeede_server_api_log_tree" model="ir.ui.view">
+            <field name="name">sgeede.server.api.log.tree</field>
+            <field name="model">sgeede.server.api.log</field>
+            <field name="arch" type="xml">
+                <tree editable="bottom" create="0" delete="0" edit="0" decoration-info="state == 'partial'" decoration-danger="state == 'failed'" decoration-success="state == 'success'">
+                    <field name="name" readonly="1"/>
+                    <field name="date_update" readonly="1"/>
+                    <field name="state" readonly="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_sgeede_server_api_log" model="ir.actions.act_window">
+            <field name="name">API Logs</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">sgeede.server.api.log</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>

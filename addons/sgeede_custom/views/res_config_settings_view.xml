@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sgeede_res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">sgeede.res.config.settings.view.form</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='invoicing_settings']//setting[@id='show_sale_receipts']" position="after">
+                <div class="col-xs-12 col-md-6 o_setting_box" id="invoice_config">
+                    <div class="o_setting_left_pane"/>
+                    <div class="o_setting_right_pane" name="sgeede_product_id">
+                        <span class="o_form_label">Product</span><br/>
+                        <span class="text-muted">Default product for SGEEDE Invoice</span>
+                        <div class=" row mt16 mb16" style="margin-left: 2px;">
+                            <field name="sgeede_product_id"/>
+                        </div>
+                    </div>
+                    <div class="o_setting_left_pane"/>
+                    <div class="o_setting_right_pane" name="sgeede_account_id">
+                        <span class="o_form_label">Invoice Account</span><br/>
+                        <span class="text-muted">Default account for SGEEDE Invoice</span>
+                        <div class=" row mt16 mb16" style="margin-left: 2px;">
+                            <field name="sgeede_account_id"/>
+                        </div>
+                    </div>
+                    <div class="o_setting_left_pane"/>
+                    <div class="o_setting_right_pane" name="sgeede_partner_id">
+                        <span class="o_form_label">Invoice Partner</span><br/>
+                        <span class="text-muted">Default customer for SGEEDE Invoice</span>
+                        <div class=" row mt16 mb16" style="margin-left: 2px;">
+                            <field name="sgeede_partner_id"/>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

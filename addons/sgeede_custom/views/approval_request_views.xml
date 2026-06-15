@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="approval_request_tree_view_inherit_custom" model="ir.ui.view">
+            <field name="name">approval.request.tree.inherit.custom</field>
+            <field name="model">approval.request</field>
+            <field name="inherit_id" ref="approvals.approval_request_view_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="before">
+                    <field name="pr_number"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="approval_request_form_view_inherit_custom" model="ir.ui.view">
+            <field name="name">approval.request.form.inherit.custom</field>
+            <field name="model">approval.request</field>
+            <field name="inherit_id" ref="approvals.approval_request_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='request_owner_id']" position="before">
+                    <field name="pr_number"/>
+                    <field name="is_allow_create_journal" invisible="1"/>
+                    <field name="is_account_required" invisible="1"/>
+                </xpath>
+
+                <xpath expr="//field[@name='reference']" position="after">
+                    <field name="journal_id" domain="[('type', 'in', ('bank', 'cash', 'general'))]" required="has_product != 'no' and is_allow_create_journal" invisible="not is_allow_create_journal"/>
+                    <field name="account_id" invisible="not is_account_required" required="is_account_required"/>
+                </xpath>
+
+                <xpath expr="//field[@name='request_status']" position="after">
+                    <button name="create_journal_entry" string="Create Journal Entry" type="object" invisible="not is_allow_create_journal"/>
+                </xpath>
+
+                <xpath expr="//button[@name='action_get_attachment_view']" position="after">
+                    <button name="action_open_journal_entry" type="object" class="oe_stat_button" icon="fa-pencil-square-o" invisible="journal_entry_count == 0">
+                        <field name="journal_entry_count" widget="statinfo" string="Journal Entry" invisible="journal_entry_count > 1"/>
+                        <field name="journal_entry_count" widget="statinfo" string="Journal Entry" invisible="journal_entry_count == 1"/>
+                    </button>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="approval_product_line_tree_view_inherit_custom" model="ir.ui.view">
+            <field name="name">approval.product.line.tree.inherit.custom</field>
+            <field name="model">approval.product.line</field>
+            <field name="inherit_id" ref="approvals.approval_product_line_view_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='quantity']" position="before">
+                    <field name="account_id" required="1"/>
+                </xpath>
+
+                <xpath expr="//field[@name='product_uom_category_id']" position="after">
+                    <field name="amount" required="1"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="approval_category_form_view_inherit_custom" model="ir.ui.view">
+            <field name="name">approval.category.form.inherit.custom</field>
+            <field name="model">approval.category</field>
+            <field name="inherit_id" ref="approvals.approval_category_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='company_id']" position="after">
+                    <field name="is_allow_create_journal" required="1"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

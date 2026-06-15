@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_messages_tree" model="ir.ui.view">
+        <field name="name">xf.messages.tree</field>
+        <field name="model">mail.message</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom" create="0" delete="0" edit="0">
+                <field name="res_model_id" readonly="1"/>
+                <field name="date" readonly="1"/>
+                <field name="message_type" readonly="1"/>
+                <field name="email_from" readonly="1"/>
+                <field name="partner_ids" readonly="1" widget="many2many_tags"/>
+                <field name="subtype_id" readonly="1"/>
+                <field name="record_name" readonly="1" string="Record Name"/>
+                <field name="body" readonly="1" class="text-wrap" string="Message"/>
+                <button name="action_open_document" string="Open Document" type="object" class="btn-primary"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

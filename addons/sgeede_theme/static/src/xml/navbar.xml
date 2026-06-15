@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+  <t t-name="sgeede_theme.EnterpriseNavBar" t-inherit="web_enterprise.EnterpriseNavBar" t-inherit-mode="extension">
+    <xpath expr="//a[hasclass('o_menu_toggle')]" position="replace">
+      <a href="#" class="o_menu_toggle" t-att-class="{'hasImage': currentApp &amp;&amp; currentApp.webIconData}" accesskey="h" t-ref="menuApps" t-on-click.prevent="() => this.hm.toggle()">
+        <svg class="pe-none" width="14px" height="14px" viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
+          <g t-foreach="[0, 5, 10]" t-as="Y" t-att-id="'o_menu_toggle_row_' + Y_index" fill="currentColor" t-key="'o_menu_toggle_row_' + Y_index">
+            <rect t-foreach="[0, 5, 10]" t-as="X" width="3" height="3" t-att-x="X" t-att-y="Y" t-key="'o_menu_toggle_cell_' + X_index"/>
+          </g>
+        </svg>
+
+        <img src="/sgeede_theme/static/src/img/sgeede_logo.png" class="o_menu_brand_icon d-none d-lg-inline start-0 w-100 h-100 ps-1 ms-2"/>
+      </a>
+    </xpath>
+  </t>
+
+  <t t-name="sgeede_theme.MessagingMenu" t-inherit="mail.MessagingMenu" t-inherit-mode="extension">
+    <xpath expr="//i[hasclass('fa-comments')]" position="replace">
+      <img src="/sgeede_theme/static/src/img/message-circle.png" role="img" aria-label="Messages" t-on-click="() => store.discuss.activeTab = ui.isSmall and store.discuss.activeTab === 'main' ? 'main' : store.discuss.activeTab"></img>
+    </xpath>
+  </t>
+
+  <t t-name="sgeede_theme.ActivityMenu" t-inherit="mail.ActivityMenu" t-inherit-mode="extension">
+    <xpath expr="//i[hasclass('fa-clock-o')]" position="replace">
+      <img src="/sgeede_theme/static/src/img/bell.png" role="img" aria-label="Messages" t-on-click="() => store.discuss.activeTab = ui.isSmall and store.discuss.activeTab === 'main' ? 'main' : store.discuss.activeTab"></img>
+    </xpath>
+  </t>
+
+  <t t-name="sgeede_theme.UserMenu" t-inherit="web.UserMenu" t-inherit-mode="extension">
+    <xpath expr="//img[hasclass('o_user_avatar')]" position="attributes">
+      <attribute name="class">o_avatar o_user_avatar rounded-circle</attribute>
+    </xpath>
+    <xpath expr="//small[hasclass('oe_topbar_name')]" position="replace">
+      <small class="oe_topbar_name ms-2 text-start smaller lh-1 text-truncate" style="max-width: 200px">
+        Welcome, <t t-esc="user.name"/>
+        <mark class="d-block font-monospace text-truncate">
+          <i class="fa fa-database oi-small me-1"/><t t-esc="user.db.name"/>
+        </mark>
+      </small>
+    </xpath>
+  </t>
+
+</templates>

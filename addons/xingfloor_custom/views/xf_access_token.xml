@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_access_token_tree_view" model="ir.ui.view">
+        <field name="name">xf.access.token.tree.view</field>
+        <field name="model">xf.access.token</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="user_id" string="User" />
+                <field name="access_token" string="Access Token" />
+                <field name="expired_at" string="Expired At" />
+                <field name="user_agent" string="User Agent" />
+                <field name="ip_address" string="IP Address" />
+                <field name="device_id" string="Device ID" />
+                <field name="create_date" string="Created At" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="xf_access_token_form_view" model="ir.ui.view">
+        <field name="name">xf.access.token.form.view</field>
+        <field name="model">xf.access.token</field>
+        <field name="arch" type="xml">
+            <form string="Access Token">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="user_id" />
+                            <field name="access_token" />
+                            <field name="expired_at" />
+                            <field name="user_agent" />
+                            <field name="ip_address" />
+                            <field name="device_id" />
+                            <field name="create_date" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="xf_access_token_search_view" model="ir.ui.view">
+        <field name="name">xf.access.token.search.view</field>
+        <field name="model">xf.access.token</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="user_id" string="User" />
+                <field name="access_token" string="Access Token" />
+                <field name="expired_at" string="Expired At" />
+                <field name="user_agent" string="User Agent" />
+                <field name="ip_address" string="IP Address" />
+                <field name="create_date" string="Created At" />
+            </search>
+        </field>
+    </record>
+
+    <record id="xf_access_token_action" model="ir.actions.act_window">
+        <field name="name">Access Token</field>
+        <field name="res_model">xf.access.token</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'create': False, 'group_by': 'user_id'}</field>
+        <field name="search_view_id" ref="xf_access_token_search_view" />
+    </record>
+</odoo>

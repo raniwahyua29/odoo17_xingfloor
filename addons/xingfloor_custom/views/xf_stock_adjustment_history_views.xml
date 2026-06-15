@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<record id="xf_stock_adjustment_history_tree" model="ir.ui.view">
+        <field name="name">xf.stock.adjustment.history.tree</field>
+        <field name="model">xf.stock.adjustment.history</field>
+        <field name="arch" type="xml">
+            <tree create="0" delete="0" edit="0">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="old_qty"/>
+                <field name="adjuast_qty" string="New Quantity"/>
+                <field name="decrease_reason"/>
+                <field name="assigner_id"/>
+                <field name="create_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="xf_view_stock_adjustment_history_form" model="ir.ui.view">
+        <field name="name">xf.stock.adjustment.history.form</field>
+        <field name="model">xf.stock.adjustment.history</field>
+        <field name="arch" type="xml">
+            <form string="Stock Adjustment History">
+                <sheet>
+                    <group>
+                    	<group>
+	                        <field name="name" readonly="1" force_save="1"/>
+	                        <field name="product_id" readonly="1" force_save="1"/>
+	                        <field name="assigner_id" readonly="1" force_save="1"/>
+	                        <field name="create_date" readonly="1" force_save="1"/>
+	                    </group>
+	                    <group>
+	                        <field name="old_qty" readonly="1" force_save="1"/>
+	                        <field name="adjuast_qty" readonly="1" force_save="1" string="New Quantity"/>
+	                        <field name="decrease_reason" readonly="1" force_save="1"/>
+	                   	</group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_open_stock_adjustment_history" model="ir.actions.act_window">
+        <field name="name">Stock Adjustment History</field>
+        <field name="res_model">xf.stock.adjustment.history</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No data stock adjustment history
+            </p>
+        </field>
+    </record>
+</odoo>

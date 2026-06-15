@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+  <t t-name="xingfloor_custom.kanban.Buttons" t-inherit="web.KanbanView">
+    <xpath expr="//Layout/t[@t-set-slot='control-panel-create-button']" position="inside">
+      <div class="d-flex align-items-center gap-2">
+        <button type="button" class="btn btn-primary" t-on-click="() => this.onConfirmDate()">
+          Filter Date
+        </button>
+
+        <t t-if="props.context.default_date_from &amp;&amp; props.context.default_date_to">
+          <div class="alert alert-info d-flex align-items-center gap-2 mb-0 py-1 px-2">
+            <span>
+              Filter: <strong><t t-esc="props.context.default_date_from" /> until <t t-esc="props.context.default_date_to" /></strong>
+            </span>
+            <a class="text-danger" title="Clear Filter" t-on-click="() => this.clearDateFilter()">
+              <i class="fa fa-times-circle"/>
+            </a>
+          </div>
+        </t>
+      </div>
+    </xpath>
+  </t>
+</templates>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_reschedule_from_picking_wizard_form" model="ir.ui.view">
+        <field name="name">xf.reschedule.from.picking.wizard.form</field>
+        <field name="model">xf.reschedule.from.picking.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reassign">
+                <group>
+                    <field name="sale_id" options="{'no_create': True}" readonly='1'/>
+                    <field name="delivery_date" string="Delivery Date" invisible="not context.get('show_date')"></field>
+                    <field name="driver_id" string="Driver" invisible="not context.get('reassign_type')" options="{'no_create': True}" />
+                    <field name="reason_id" options="{'no_create': True}" invisible="not context.get('show_date')" required="context.get('show_date')"></field>
+                    <field name="is_other_reason" invisible="1"></field>
+                    <field name="reschedule_text_reason" required="is_other_reason" invisible="not is_other_reason"></field>
+                </group>
+                <field string="" name="xf_reschedule_from_picking_line_wiz_ids">
+                    <tree create='0' edit="0" delete="0" editable='bottom'>
+                        <field name="picking_id"  options="{'no_create': True}"/>
+                        <field name="driver_id"  options="{'no_create': True}"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button string="Reschedule" type="object" name="action_submit_reschedule" invisible="not context.get('show_date')" class="btn-primary"/>
+                    <button string="Reassign" type="object" name="action_submit_reassign" invisible="not context.get('reassign_type')" class="btn-primary"/>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="xf_reschedule_wo_from_picking_wizard_form" model="ir.ui.view">
+        <field name="name">xf.reschedule.wo.from.picking.wizard.form</field>
+        <field name="model">xf.reschedule.wo.from.picking.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reassign">
+                <group>
+                    <field name="installation_date"></field>
+                    <field name="reason_id" required="1" options="{'no_create': True}"></field>
+                    <field name="show_text_reason" invisible="1"></field>
+                    <field name="reschedule_text_reason" required="show_text_reason" invisible="not show_text_reason"></field>
+                </group>
+                <field string="" name="xf_reschedule_installation_line_wiz_ids" force_save="1">
+                    <tree create='0' delete="0" editable='bottom'>
+                        <field name="is_selected" widget="boolean" string="" force_save="1"></field>
+                        <field name="task_id" string="Work Orders" readonly="1" force_save="1"/>
+                        <field name="installation_date" string="Installation Date" readonly="1" force_save="1"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button string="Reschedule" type="object" name="action_submit_reschedule" class="btn-primary"/>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_project_kanban_inherit_custom" model="ir.ui.view">
+        <field name="name">project.project.kanban.inherit.custom</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='task_count']" position="after">
+                <field name="project_update_count"/>
+            </xpath>
+            <xpath expr="//field[@name='activity_ids']" position="after">
+                <a class="o_project_kanban_box" name="project_update_all_action" type="object">
+                    <div>
+                        <span class="o_value"><t t-esc="record.project_update_count.value"/></span>
+                        <span class="o_label ms-1">Updates</span>
+                    </div>
+                </a>
+            </xpath> 
+        </field>
+    </record>
+
+    <record id="view_project_tree_inherit_custom" model="ir.ui.view">
+        <field name="name">project.project.tree.inherit.custom</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="inside">
+                <header>
+                    <button name="action_open_generate_contract_project" string="Generate Contract" type="object"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="project_update_view_kanban_inherit_custom" model="ir.ui.view">
+        <field name="name">project.update.kanban.inherit.custom</field>
+        <field name="model">project.update</field>
+        <field name="inherit_id" ref="project.project_update_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@class='col-sm-4 col-6 o_pupdate_name']//b" position="before">
+                <b invisible="not context.get('all_project_update', False)" style="color:#6AB5FB !important;"><field name="project_name_cropped"/></b>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="project_update_view_tree_inherit_custom" model="ir.ui.view">
+        <field name="name">project.update.tree.inherit.custom</field>
+        <field name="model">project.update</field>
+        <field name="inherit_id" ref="project.project_update_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="project_id" column_invisible="not context.get('all_project_update', False)"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="project_update_view_search_inherit_custom" model="ir.ui.view">
+        <field name="name">project.update.search.inherit.custom</field>
+        <field name="model">project.update</field>
+        <field name="inherit_id" ref="project.project_update_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='project_id']" position="attributes">
+                <attribute name="invisible">not context.get('all_project_update', False)</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_project_update_sgeede" model="ir.actions.act_window">
+        <field name="name">Project Updates</field>
+        <field name="res_model">project.update</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="search_view_id" ref="project.project_update_view_search"/>
+        <field name="context">{'all_project_update': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+            No updates found. Let's create one!
+            </p><p>
+            Get a snapshot of the status of your project and share its progress with key stakeholders.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        name="Project Updates"
+        id="menu_project_report_project_update"
+        action="sgeede_custom.action_project_update_sgeede"
+        parent="project.menu_project_report"
+        sequence="20"
+    />
+
+</odoo>

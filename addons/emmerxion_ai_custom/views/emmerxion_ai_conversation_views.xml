@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_emmerxion_ai_conversation_tree" model="ir.ui.view">
+        <field name="name">emmerxion.ai.conversation.tree</field>
+        <field name="model">emmerxion.ai.conversation</field>
+        <field name="arch" type="xml">
+            <tree string="AI Conversations" create="false" edit="false">
+                <field name="user_id"/>
+                <field name="latest_message_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_emmerxion_ai_conversation_form" model="ir.ui.view">
+        <field name="name">emmerxion.ai.conversation.form</field>
+        <field name="model">emmerxion.ai.conversation</field>
+        <field name="arch" type="xml">
+            <form string="AI Conversations" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <field name="user_id" readonly="1"/>
+                    </group>
+
+                    <separator string="Messages"/>
+                    <field name="message_ids" nolabel="1" readonly="1">
+                        <tree>
+                            <field name="sender"/>
+                            <field name="date"/>
+                            <field name="message"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_emmerxion_ai_conversation_message_tree" model="ir.ui.view">
+        <field name="name">emmerxion.ai.conversation.message.tree</field>
+        <field name="model">emmerxion.ai.conversation.message</field>
+        <field name="arch" type="xml">
+            <tree string="AI Conversation Messages" create="false" edit="false">
+                <field name="conversation_id"/>
+                <field name="sender"/>
+                <field name="date"/>
+                <field name="message"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_emmerxion_ai_conversation_message_form" model="ir.ui.view">
+        <field name="name">emmerxion.ai.conversation.message.form</field>
+        <field name="model">emmerxion.ai.conversation.message</field>
+        <field name="arch" type="xml">
+            <form string="AI Conversation Messages" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <field name="conversation_id" readonly="1"/>
+                        <field name="sender" readonly="1"/>
+                        <field name="date" readonly="1"/>
+                        <field name="message" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_emmerxion_ai_conversation" model="ir.actions.act_window">
+        <field name="name">Conversations</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">emmerxion.ai.conversation</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                All conversations will be logged here.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_emmerxion_ai_conversation"
+        parent="menu_emmerxion_ai_root"
+        sequence="1"
+        name="Conversations"
+        action="action_emmerxion_ai_conversation"/>
+</odoo>

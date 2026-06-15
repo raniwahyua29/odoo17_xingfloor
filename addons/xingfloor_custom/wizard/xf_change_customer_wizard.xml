@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_xf_change_customer_wizard_form" model="ir.ui.view">
+        <field name="name">xf.change.customer.wizard.form</field>
+        <field name="model">xf.change.customer.wizard</field>
+        <field name="arch" type="xml">
+
+            <form string="Change Customer">
+
+                <!-- helper fields -->
+                <field name="company_id" invisible="1"/>
+                <field name="is_partner_have_child" invisible="1"/>
+                <field name="partners_domain" invisible="1"/>
+                <field name="sale_order_id" invisible="1"/>
+                <group>
+                    <label for="partner_id"/>
+                    <div class="o_row">
+                        <field name="partner_id"
+                               widget="res_partner_many2one"
+                               domain="[('id', 'in', partners_domain)]"
+                               options="{'no_quick_create': True}"
+                               class="oe_inline"/>
+
+                        <!-- GREEN: ADA CHILD -->
+                        <button type="object"
+                                name="action_search_more_partner"
+                                class="bg-transparent oe_inline"
+                                invisible="not is_partner_have_child or not partner_id">
+                            <span class="fa fa-search cursor-pointer"
+                                  style="color: green;"/>
+                        </button>
+
+                        <!-- RED: TIDAK ADA CHILD -->
+                        <button type="object"
+                                name="action_search_more_partner"
+                                class="bg-transparent oe_inline"
+                                invisible="is_partner_have_child or not partner_id">
+                            <span class="fa fa-search cursor-pointer"
+                                  style="color: red;"/>
+                        </button>
+                    </div>
+                    <field name="jobsite_address"/>
+                    <field name="delivery_address"/>
+                </group>
+
+                <group>
+                    <field name="all"/>
+                </group>
+
+                <footer>
+                    <button string="Confirm"
+                            type="object"
+                            name="action_apply_change_customer"
+                            class="btn-primary"/>
+
+                    <button string="Close"
+                            special="cancel"
+                            class="btn-secondary"/>
+                </footer>
+
+            </form>
+
+        </field>
+    </record>
+
+</odoo>

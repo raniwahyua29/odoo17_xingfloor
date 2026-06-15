@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="hr_employee_tree_view_inherit_custom" model="ir.ui.view">
+            <field name="name">hr.employee.tree.inherit.custom</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//tree" position="replace">
+                    <tree string="Employees" expand="context.get('expand', False)" multi_edit="1" sample="1" js_class="hr_employee_list">
+                        <header>
+                            <button name="%(hr.plan_wizard_action)d" string="Launch Plan" type="action" groups="hr.group_hr_user"/>
+                            <button name="action_open_generate_contract" string="Generate Contract" type="object" groups="hr.group_hr_user"/>
+                        </header>
+                        <field name="name" readonly="1"/>
+                        <field name="date_join"/>
+                        <field name="job_title" string="Jabatan"/>
+                        <field name="gender" string="Gender"/>
+                        <field name="identification_id" string="NO KTP"/>
+                        <field name="npwp" string="NO NPWP"/>
+                        <field name="bank" string="Bank"/>
+                        <field name="beneficiary_name" string="Atas Nama"/>
+                        <field name="bank_account" string="No Rekening"/>
+                        <field name="blood_type" string="Gol Darah"/>
+                        <field name="private_street" string="Tempat Tinggal"/>
+                        <field name="marital" string="Status"/>
+                        <field name="mother_name" string="Nama Ibu"/>
+                        <field name="allocation_remaining_display" string="Sisa Cuti" optional="hide"/>
+                        <field name="first_contract_date" string="Commence Date" optional="hide"/>
+                        <field name="parent_id" widget="many2one_avatar_user" column_invisible="True"/>
+                        <field name="address_id" column_invisible="True"/>
+                        <field name="company_id" column_invisible="True"/>
+                        <field name="work_location_id" column_invisible="True"/>
+                        <field name="coach_id" column_invisible="True"/>
+                        <field name="active" column_invisible="True"/>
+                        <field name="category_ids" widget="many2many_tags" options="{'color_field': 'color'}" column_invisible="True"/>
+                        <field name="country_id" column_invisible="True"/>
+                    </tree>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="hr_employee_search_inherit_custom" model="ir.ui.view">
+            <field name="name">hr.employee.search.inherit.custom</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='inactive']" position="after">
+                    <separator/>
+                    <filter string="Last 1 Month" name="last_1_month" domain="[('date_join', '&gt;=', (context_today() - relativedelta(months=1)).strftime('%Y-%m-%d'))]"/>
+                    <filter string="Last 2 Month" name="last_2_month" domain="[('date_join', '&gt;=', (context_today() - relativedelta(months=2)).strftime('%Y-%m-%d'))]"/>
+                    <filter string="Last 3 Month" name="last_2_month" domain="[('date_join', '&gt;=', (context_today() - relativedelta(months=3)).strftime('%Y-%m-%d'))]"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="hr_employee_form_view_inherit_custom" model="ir.ui.view">
+            <field name="name">hr.employee.form.inherit.custom</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header" position="inside">
+                    <button name="action_open_generate_contract" string="Generate Contract" type="object" groups="hr.group_hr_user"/>
+                </xpath>
+                <xpath expr="//page[@name='personal_information']" position="replace">
+                    <page name="personal_information" string="Private Information" groups="hr.group_hr_user">
+                        <group>
+                            <group string="Private Contact">
+                                <field name="private_street" string="Tempat Tinggal"/>
+                                <field name="date_join"/>
+                                <field name="job_title" string="Jabatan"/>
+                                <field name="gender" string="Gender"/>
+                                <field name="identification_id" string="NO KTP"/>
+                                <field name="npwp" string="NO NPWP"/>
+                                <field name="bank" string="Bank" placeholder="e.g. BCA, BNI, MANDIRI"/>
+                                <field name="beneficiary_name" string="Atas Nama"/>
+                                <field name="bank_account" string="No Rekening"/>
+                                <field name="blood_type" string="Gol Darah"/>
+                            </group>
+                            <group string="Family Status">
+                                <field name="mother_name" string="Nama Ibu"/>
+                                <field name="marital" string="Status"/>
+                                <field name="spouse_complete_name" invisible="marital not in ['married', 'cohabitant']"/>
+                                <field name="spouse_birthdate" invisible="marital not in ['married', 'cohabitant']"/>
+                                <field name="children"/>
+                            </group>
+                            <group string="Contract Status">
+                                <field name="first_contract_date" string="Commence Date"/>
+                                <field name="contract_start"/>
+                                <field name="contract_end"/>
+                                <field name="contracts_count"/>
+                                <field name="contract_wage"/>
+                                <field name="contract_ids">
+                                    <tree delete="0" create="0" edit="0">
+                                        <field name="name"/>
+                                        <field name="date_start"/>
+                                        <field name="date_end"/>
+                                    </tree>
+                                </field>
+                            </group>
+                            <group string="Emergency" name="emergency">
+                                <field name="emergency_contact"/>
+                                <field name="emergency_phone" class="o_force_ltr"/>
+                            </group>
+                            <group string="Education">
+                                <field name="certificate"/>
+                                <field name="study_field"/>
+                                <field name="study_school"/>
+                                <separator name="has_work_permit" string="Work Permit"/>
+                                <field name="visa_no"/>
+                                <field name="permit_no"/>
+                                <field name="visa_expire"/>
+                                <field name="work_permit_expiration_date"/>
+                                <field name="work_permit_name" invisible="1"/>
+                                <field name="has_work_permit" widget="work_permit_upload" filename="work_permit_name"/>
+                            </group>
+                            <group string="Citizenship">
+                                <field name="country_id" options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}"/>
+                                <field name="identification_id"/>
+                                <field name="ssnid"/>
+                                <field name="passport_id"/>
+                                <field name="gender"/>
+                                <field name="birthday"/>
+                                <field name="place_of_birth"/>
+                                <field name="country_of_birth"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

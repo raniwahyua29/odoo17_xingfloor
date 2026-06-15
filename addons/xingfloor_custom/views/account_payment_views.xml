@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_view_account_payment_form_inherit" model="ir.ui.view">
+        <field name="name">xf.account.payment.form.inherit</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@class='oe_title']" position="replace">
+                <div class="oe_title">
+                    <h1 invisible="state != 'draft'"><span>Draft</span></h1>
+                    <h1 invisible="state == 'draft'"><field name="name" readonly="0"/></h1>
+                </div>
+            </xpath>
+            <xpath expr="//group[@name='main_group']//group[@name='group1']//field[@name='payment_type']" position="before">
+                <field name="is_manual_currency_rate" readonly="0" force_save="1"/>
+            </xpath>
+            <xpath expr="//group[@name='main_group']//group[@name='group1']//field[@name='date']" position="before">
+                <field name="manual_currency_rate" invisible="not is_manual_currency_rate" readonly="0" force_save="1"/>
+                <label for="amount_in_main_currency" invisible="not is_manual_currency_rate" readonly="1" force_save="1"/>
+                <div name="amount_in_currency_div" class="o_row" invisible="not is_manual_currency_rate">
+                    <field name="amount_in_main_currency" readonly="1" force_save="1" />
+                    <field name="main_currency_id" readonly="1" force_save="1" options="{'no_create': True, 'no_open': True}" />
+                </div>
+            </xpath>
+            <xpath expr="//group[@name='main_group']//group[@name='group2']//field[@name='journal_id']" position="before">
+                <field name="create_date" string="Create Date"></field>
+            </xpath>
+            <xpath expr="//group[@name='group2']/field[@name='payment_method_line_id']" position="after">
+                <field name="cheque_number" string="Cheque Number"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="xf_view_account_payment_tree_inherit" model="ir.ui.view">
+        <field name="name">xf.account.payment.tree.inherit</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree//field[@name='date']" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <xpath expr="//tree//field[@name='journal_id']" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <xpath expr="//tree//field[@name='payment_method_line_id']" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <xpath expr="//tree//field[@name='partner_id']" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <xpath expr="//tree//field[@name='batch_payment_id']" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <xpath expr="//tree//field[@name='amount_company_currency_signed']" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <xpath expr="//tree//field[@name='state']" position="after">
+                <field name="company_id" optional="hide" groups="base.group_multi_currency"></field>
+            </xpath>
+            <xpath expr="//tree//field[@name='state']" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <xpath expr="//tree//field[@name='company_id'][1]" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="xf_view_account_payment_search_inherit" model="ir.ui.view">
+        <field name="name">xf.account.payment.search.inherit</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='journal_id']" position="after">
+                <field name="cheque_number"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

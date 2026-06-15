@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_supply_and_installation_type_tree_view" model="ir.ui.view">
+        <field name="name">xf.supply.and.installation.type.tree.view</field>
+        <field name="model">xf.supply.and.installation.type</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="name" />
+                <field name="supply_type_id" />
+                <field name="installation_type_id" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="xf_supply_and_installation_type_action" model="ir.actions.act_window">
+        <field name="name">Supply and Installation Type</field>
+        <field name="res_model">xf.supply.and.installation.type</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{'tree_view_ref': 'xf_supply_and_installation_type_tree_view'}</field>
+        <field name="context">{}</field>
+    </record>
+</odoo>

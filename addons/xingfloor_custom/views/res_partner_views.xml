@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="contacts.action_contacts" model="ir.actions.act_window">
+            <field name="name">Contacts</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">kanban,tree,form,activity</field>
+            <field name="search_view_id" ref="base.view_res_partner_filter"/>
+            <field name="context">{'default_is_company': True}</field>
+            <field name="domain">[('approval_state', 'in', ['approved', False])]</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                Create a Contact in your address book
+                </p>
+                <p>
+                Odoo helps you track all activities related to your contacts.
+                </p>
+            </field>
+        </record>
+
+        
+        <record id="account.res_partner_action_customer" model="ir.actions.act_window">
+            <field name="name">Customers</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="context">{'search_default_customer': 1,'res_partner_search_mode': 'customer', 'default_is_company': True, 'default_customer_rank': 1}</field>
+            <field name="domain">[]</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                Create a new customer in your address book
+                </p>
+                <p>
+                Odoo helps you easily track all activities related to a customer.
+                </p>
+            </field>
+        </record>
+
+        <record id="xf_view_partner_form_inherit" model="ir.ui.view">
+            <field name="name">xf.res.partner.form.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form//div[@name='warning_tax']" position="before">
+                    <header>
+
+                        <field name="installment_request_state" invisible="1"/>
+                        <field name="is_blacklist" invisible="1"/>
+                        <field name="contact_company_state" invisible="1"/>
+                        <field name="company_type" invisible="1"/>
+                        <field name="approval_state" invisible="1"/>
+                        <button name="action_set_blacklist" string="Set Blacklist" class="btn-primary" invisible="is_blacklist" type="object"/>
+                        <button name="action_unset_blacklist" string="Unset Blacklist" class="btn-primary" invisible="not is_blacklist" type="object"/>
+                        <button name="action_request_for_installment" string="Request Installment" class="btn-primary" invisible="installment_request_state != 'not_requested'" type="object"/>
+                        <button name="action_approve_installment" string="Approve Installment" class="btn-primary" invisible="installment_request_state != 'waiting'" type="object"/>
+                        <button name="action_request_unset_for_installment" string="Request Unset Installment" class="btn-primary" invisible="installment_request_state != 'approved'" type="object"/>
+                        <button name="action_approve_unset_installment" string="Approve Unset Installment" class="btn-primary" invisible="installment_request_state != 'waiting_unset'" type="object"/>
+                        <button name="action_verify_partner" string="Verify Contact" type="object" invisible="company_type != 'company' or contact_company_state == 'verified'" groups="xingfloor_custom.xf_group_cost_view_so_line"/>
+                        <button name="action_unset_verify_partner" string="Unverify Contact" type="object" invisible="company_type != 'company' or contact_company_state == 'not_verified'" groups="xingfloor_custom.xf_group_cost_view_so_line"/>
+                        <button name="action_print_soa" string="Print SOA" type="object" invisible="0"></button>
+                    </header>
+                    
+                </xpath>
+                <xpath expr="//form" position="attributes">
+                    <attribute name="duplicate">false</attribute>
+                </xpath>
+                <xpath expr="//div[@class='oe_title mb24']//div[@class='o_row']" position="replace">
+                    <div class="o_row">
+                        <field name="company_domain" invisible="1"/>
+                        <field name="parent_id" widget="res_partner_many2one" placeholder="Company Name..." domain="[('id','in',company_domain)]" context="{'default_is_company': True, 'show_vat': True, 'default_user_id': user_id}" invisible="((is_company and not parent_id) or company_name) and company_name != ''"/>
+                            <field name="company_name" invisible="not company_name or company_name == '' or is_company"/>
+                            <button name="create_company" icon="fa-plus-square" string="Create company" type="object" class="oe_edit_only btn-link" invisible="is_company or company_name == '' or not company_name"/>
+                    </div>
+                    <br/>
+                    <div class="o_row">
+                        <field name="related_partner_ids" placeholder="Related Partner..." widget="many2many_tags" domain="[('id','not in',related_partner_ids)]"/>
+                    </div>
+                </xpath>
+                <xpath expr="//field[@name='parent_id']" position="attributes">
+                    <!-- <attribute name="required">company_type == 'person'</attribute> -->
+                    <attribute name="options">{'no_quick_create': True, 'no_create_edit': True}</attribute>
+                </xpath>
+                <xpath expr="//group//group//field[@name='city']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//group//group//field[@name='state_id']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//group//group//div[@name='partner_address_country']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//group//group//field[@name='street2']" position="after">
+                    <field name="country_id" placeholder="Country" options="{'no_open': True, 'no_create': True}" class="o_address_city" readonly="type == 'contact' and parent_id"></field>
+                </xpath>
+                <xpath expr="//group//group//field[@name='vat']" position="after">
+                    <field name="customer_code"/>
+                    <field name="rebate_percentage" widget="percentage" class="w-25" />
+                    <field name="is_blacklist" readonly="1"/>
+                    <field name="is_installment" readonly="1"/>
+                    <field name="has_salesperson"/>
+                </xpath>
+                <xpath expr="//group//group//field[@name='function']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//group//group//field[@name='function']" position="after">
+                    <field name="job_position_id" string="Job Position" options="{'no_create': True, 'no_create_edit': True}" invisible='is_company'></field>
+                </xpath>
+                <xpath expr="//page[@name='sales_purchases']//group[@name='sale']//field[@name='team_id']" position="before">
+                    <field name="salesperson_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                </xpath>
+                <xpath expr="//page[@name='sales_purchases']//group[@name='sale']//field[@name='assigned_partner_id']" position="after">
+                    <field name="bypass_50days" invisible="not is_company" groups="xingfloor_custom.xf_group_report_administrator" string="Bypass 50 Days Rule" help="If checked, this partner can bypass the 50-day overdue invoice restriction."/>
+                </xpath>
+                <xpath expr="//page[@name='sales_purchases']//group[@name='sale']//field[@name='property_payment_term_id']" position="replace">
+                    <field name="property_payment_term_id" readonly="parent_id and not is_company" string="Payment Terms"/>
+                </xpath>
+                <xpath expr="//page[@name='sales_purchases']/group//group[@name='sale']//field[@name='user_id']" position="attributes">
+                    <attribute name="invisible">True</attribute>
+                </xpath>
+                <xpath expr="//field[@name='category_id']" position="after">
+                    <!-- <field name="jobsite_address" widget="text" /> -->
+                    <field name="child_ids" invisible="1"/>
+                </xpath>
+                <xpath expr="//field[@name='phone']" position="attributes">
+                    <attribute name="string">Attention Phone Number</attribute>
+                </xpath>
+                <xpath expr="//field[@name='mobile']" position="attributes">
+                    <attribute name="string">Office Phone Number</attribute>
+                </xpath>
+                <xpath expr="//page[@name='contact_addresses']//field[@name='child_ids']//form//group//group//field[@name='mobile']" position="after">
+                    <field name="related_partner_ids" placeholder="Related Partner..." widget="many2many_tags" domain="[('id','not in',related_partner_ids)]"/>
+                    <field name="customer_code"/>
+                    <field name="salesperson_ids" widget="many2many_tags"/>
+                    <field name="rebate_percentage" widget="percentage" class="w-25"/>
+                    <field name="allowed_child" force_save="1"/>
+                </xpath>
+                <xpath expr="//page[@name='contact_addresses']//field[@name='child_ids']//kanban" position="inside">
+                    <field name="allowed_child" invisible="1"/>
+                </xpath>
+                <xpath expr="//page[@name='contact_addresses']//form//field[@name='city']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//page[@name='contact_addresses']//form//field[@name='state_id']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//page[@name='contact_addresses']//form//field[@name='street2']" position="after">
+                    <field name="country_id" placeholder="Country" options="{'no_open': True, 'no_create': True}" class="o_address_city"></field>
+                </xpath>
+                <xpath expr="//page[@name='contact_addresses']//form//field[@name='country_id'][2]" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//page[@name='contact_addresses']//form//field[@name='function']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//page[@name='contact_addresses']//form//field[@name='title']" position="after">
+                    <field name="job_position_id" invisible="type != 'contact'" options="{'no_create' : True, 'no_create_edit': True}"></field>
+                </xpath>
+                <xpath expr="//page[@name='contact_addresses']//field[@name='child_ids']" position="attributes">
+                    <attribute name="context">{'default_parent_id': id, 'default_street': street, 'default_street2': street2, 'default_city': city, 'default_state_id': state_id, 'default_zip': zip, 'default_country_id': country_id, 'default_lang': lang, 'default_user_id': user_id, 'default_type': 'contact', 'default_company_type': 'person'}</attribute>
+                </xpath>
+
+                <xpath expr="//page[@name='contact_addresses']" position="attributes">
+                    <attribute name="invisible" >company_type == 'person'</attribute>
+                </xpath>
+
+
+
+            </field>
+        </record>
+
+        <record id="xf_view_partner_tree_inherit" model="ir.ui.view">
+            <field name="name">xf.res.partner.tree.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//tree" position="inside">
+                    <field name="is_blacklist" optional="hide"/>
+                    <field name="is_installment" optional="hide"/>
+                    <field name="installment_request_state" widget="badge" optional="show"
+                    decoration-success="installment_request_state == 'approved'"
+                    decoration-info="installment_request_state == 'not_requested'"
+                    decoration-danger="installment_request_state in ['waiting_unset','waiting']"/>
+                </xpath>
+                <xpath expr="//tree/field[@name='company_id']" position="before">
+                    <field name="credit_limit"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Partner Kanban View -->
+        <record model="ir.ui.view" id="base.res_partner_kanban_view">
+            <field name="name">res.partner.kanban</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <kanban sample="1">
+                    <field name="id"/>
+                    <field name="color"/>
+                    <field name="display_name"/>
+                    <field name="title"/>
+                    <field name="email"/>
+                    <field name="parent_id"/>
+                    <field name="is_company"/>
+                    <field name="function"/>
+                    <field name="phone"/>
+                    <field name="street"/>
+                    <field name="street2"/>
+                    <field name="zip"/>
+                    <field name="city"/>
+                    <field name="country_id"/>
+                    <field name="mobile"/>
+                    <field name="state_id"/>
+                    <field name="category_id"/>
+                    <field name="avatar_128"/>
+                    <field name="type"/>
+                    <field name="active"/>
+                    <field name="installment_request_state"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click o_kanban_record_has_image_fill o_res_partner_kanban">
+                                <t t-if="!record.is_company.raw_value">
+                                    <t t-set="avatar_image" t-value="kanban_image('res.partner', 'avatar_128', record.id.raw_value)"/>
+                                    <div class="o_kanban_image_fill_left d-none d-md-block">
+                                        <img t-attf-src="#{avatar_image}" t-att-alt="record.id.value"/>
+                                        <img class="o_kanban_image_inner_pic" t-if="record.parent_id.raw_value" t-att-alt="record.parent_id.value" t-att-src="kanban_image('res.partner', 'avatar_128', record.parent_id.raw_value)"/>
+                                    </div>
+                                    <div class="o_kanban_image d-md-none d-block">
+                                        <img t-attf-src="#{avatar_image}" t-att-alt="record.id.value"/>
+                                        <img class="o_kanban_image_inner_pic" t-if="record.parent_id.raw_value" t-att-alt="record.parent_id.value" t-att-src="kanban_image('res.partner', 'avatar_128', record.parent_id.raw_value)"/>
+                                    </div>
+                                </t>
+                                <t t-else="">
+                                    <div class="o_kanban_image_fill_left d-none d-md-block o_kanban_image_full">
+                                        <img t-attf-src="#{kanban_image('res.partner', 'avatar_128', record.id.raw_value)}" role="img" t-att-alt="record.id.value"/>
+                                    </div>
+                                    <div class="o_kanban_image d-md-none d-block o_kanban_image_full">
+                                        <img  t-attf-src="#{kanban_image('res.partner', 'avatar_128', record.id.raw_value)}" role="img" t-att-alt="record.id.value"/>
+                                    </div>
+                                </t>
+                                <div class="ribbon ribbon-top-right" invisible="active">
+                                    <span class="text-bg-danger">Archived</span>
+                                </div>
+                                <div class="oe_kanban_details d-flex flex-column justify-content-between">
+                                    <div>
+                                        <strong class="o_kanban_record_title oe_partner_heading"><field name="display_name"/></strong>
+                                        <div class="o_kanban_tags_section oe_kanban_partner_categories"/>
+                                        <ul>
+                                            <li t-if="record.parent_id.raw_value and !record.function.raw_value"><field name="parent_id"/></li>
+                                            <li t-elif="!record.parent_id.raw_value and record.function.raw_value"><field name="function"/></li>
+                                            <li t-elif="record.parent_id.raw_value and record.function.raw_value"><field name="function"/> at <field name="parent_id"/></li>
+                                            <li t-if="record.city.raw_value or record.country_id.raw_value">
+                                                <t t-if="record.city.raw_value"><field name="city"/><t t-if="record.country_id.raw_value">, </t></t>
+                                                <t t-if="record.country_id.raw_value"><field name="country_id"/></t>
+                                            </li>
+                                            <li t-if="record.email.raw_value" class="o_text_overflow"><field name="email"/></li>
+                                            <li t-if="record.installment_request_state.raw_value == 'waiting' or record.installment_request_state == 'waiting_unset'">
+                                                <field name="installment_request_state" widget="badge"
+                                                decoration-success="installment_request_state == 'approved'"
+                                                decoration-info="installment_request_state == 'not_requested'"
+                                                decoration-danger="installment_request_state in ['waiting_unset','waiting']"/>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="o_kanban_record_bottom">
+                                        <div class="oe_kanban_bottom_left"/>
+                                        <div class="oe_kanban_bottom_right"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+        
+
+    </data>
+</odoo>

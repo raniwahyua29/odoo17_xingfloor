@@ -1,0 +1,15 @@
+.o_list_table.table-striped {
+    tbody tr.o_data_row.o_to_invoice_overdue {
+        td {
+            background-color: rgb(245, 45, 45) !important;
+            color: white !important;
+        }
+        td a, td span, td .o_field_widget {
+            color: white !important;
+        }
+        
+        td[name="amount_total"] span {
+            color: #7dd3fc !important;
+        }
+    }
+}

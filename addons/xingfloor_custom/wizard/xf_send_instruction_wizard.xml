@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_send_instruction_wizard_form" model="ir.ui.view">
+        <field name="name">xf.send.instruction.form</field>
+        <field name="model">xf.send.instruction.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Instruction">
+                <group>
+                    <field name="instruction_text" required="1"/>
+                </group>
+                <footer>
+                    <button string="Send" type="object" name="action_send_instruction" class="btn-primary"/>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

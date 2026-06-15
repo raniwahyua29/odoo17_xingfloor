@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<record id="xf_commission_plan_form_view" model="ir.ui.view">
+        <field name="name">xf.commission.plan.form.view</field>
+        <field name="model">commission.plan</field>
+        <field name="inherit_id" ref="partner_commission.commission_plan_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet" position="before">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved,done"/>
+                    
+                    <button name="action_approve" type="object" string="Approve"
+                        class="btn-primary"
+                        invisible="state != 'draft'"/>
+
+                    <button name="action_done" type="object" string="Mark as Done"
+                        class="btn-secondary"
+                        invisible="state != 'approved'"/>
+
+                    <button name="action_reset_draft" type="object" string="Reset to Draft"
+                        class="btn-secondary"
+                        invisible="state == 'draft'"/>
+
+                </header>
+            </xpath>
+
+        	<xpath expr="//group//field[@name='product_id']" position="attributes">
+        		<attribute name="string">Default Product</attribute>
+        	</xpath>
+            <xpath expr="//group//field[@name='company_id']" position="after">
+                    <label for="start_period" string="Effective Period"/>
+                    <div>
+                        <field name="start_period" class="oe_inline" required="1"/>
+                        <i class="oi oi-fw oi-arrow-right"/>
+                        <field name="end_period" class="oe_inline" required="1"/>
+                    </div>
+            </xpath>
+ 
+            <xpath expr="//group//field[@name='name']" position="after">
+                <field name="commission_type" required="1"/>
+            </xpath>
+            <xpath expr="//notebook//page[@name='commission_rules']" position="attributes">
+                <attribute name="invisible">commission_type == 'salesperson'</attribute>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Commission %" name="commission_percentage" invisible="commission_type in ['driver','installer']">
+                    <field name="xf_commission_rule_percentage_ids">
+                        <tree editable="bottom">
+                            <field name="min_amount"/>
+                            <field name="max_amount"/>
+                            <field name="percentage" widget="percentage"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Quarter" name="commission_quarter" invisible="commission_type in ['driver','installer']">
+                    <field name="xf_commission_rule_quarter_ids">
+                        <tree editable="bottom">
+                            <field name="sales_amount"/>
+                            <field name="amount"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Incentive" name="commission_incentive" invisible="commission_type in ['driver','installer']">
+                    <field name="xf_commission_rule_incentive_ids">
+                        <tree editable="bottom">
+                            <field name="min_amount"/>
+                            <field name="max_amount"/>
+                            <field name="incentive_amount"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Referral" name="commission_referral" invisible="commission_type in ['driver','installer']">
+                    <field name="xf_commission_rule_referral_ids">
+                        <tree editable="bottom">
+                            <field name="min_amount"/>
+                            <field name="max_amount"/>
+                            <field name="percentage" widget="percentage"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Entertaiment" name="commission_entertaiment" invisible="commission_type in ['driver','installer']">
+                    <field name="xf_commission_rule_entertaiment_ids">
+                        <tree editable="bottom">
+                            <field name="sales_amount"/>
+                            <field name="amount"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Rental" name="commission_rental" invisible="commission_type in ['driver','installer']">
+                    <field name="xf_commission_rule_rental_ids">
+                        <tree editable="bottom">
+                            <field name="min_amount"/>
+                            <field name="max_amount"/>
+                            <field name="amount"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="xf_commission_plan_tree_view" model="ir.ui.view">
+        <field name="name">xf.commission.plan.tree.view</field>
+        <field name="model">commission.plan</field>
+        <field name="inherit_id" ref="partner_commission.commission_plan_tree_view"/>
+        <field name="arch" type="xml">
+        	<xpath expr="//tree//field[@name='product_id']" position="attributes">
+        		<attribute name="string">Default Product</attribute>
+        	</xpath>
+        </field>
+    </record>
+
+    <record id="partner_commission.commission_rule_tree_view" model="ir.ui.view">
+        <field name="name">commission.rule.tree.view</field>
+        <field name="model">commission.rule</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="category_id" options="{'no_create': True, 'no_open': True}" column_invisible="parent.commission_type != 'driver'"/>
+                <field name="supply_install_id" options="{'no_create': True, 'no_open': True}" column_invisible="parent.commission_type in ['driver']"/>
+                <field name="pricelist_id" column_invisible="1"/>
+                <field name="currency_id"/>
+                <field name="min_qty" column_invisible="parent.commission_type in ['driver']"/>
+                <field name="uom_type" required="parent.commission_type == 'driver'" column_invisible="parent.commission_type != 'driver'"/>
+                <field name="amount" widget="monetary"/>
+                <field name="rate" column_invisible="parent.commission_type in ['driver','installer']"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

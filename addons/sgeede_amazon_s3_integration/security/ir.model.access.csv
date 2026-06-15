@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sgeede_amazon_bucket,sgeede_amazon_bucket,model_sgeede_amazon_bucket,,1,1,1,1
+access_sgeede_amazon_object,sgeede_amazon_object,model_sgeede_amazon_object,,1,1,1,1

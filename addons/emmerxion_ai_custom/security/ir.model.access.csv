@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_emmerxion_ai_knowledge,emmerxion.ai.knowledge,model_emmerxion_ai_knowledge,,1,1,1,1
+access_emmerxion_ai_knowledge_metadata,emmerxion.ai.knowledge.metadata,model_emmerxion_ai_knowledge_metadata,,1,1,1,1
+access_emmerxion_ai_conversation,emmerxion.ai.conversation,model_emmerxion_ai_conversation,,1,1,1,1
+access_emmerxion_ai_conversation_message,emmerxion.ai.conversation.message,model_emmerxion_ai_conversation_message,,1,1,1,1

@@ -1,0 +1,59 @@
+.sgeede_login {
+    background: {
+        size: cover;
+        attachment: fixed;
+        color: var(--homeMenu-bg-color, #{$o-gray-200});
+        image: var(--homeMenu-bg-image, url("/sgeede_theme/static/src/img/login_background.png"));  
+    }
+
+    .card {
+        max-width: 500px;
+        border-radius: 20px;
+
+        .card-body {
+            border-radius: 20px;
+            font-family: 'Inter', sans-serif;
+
+            a {
+                color: #0B2E9E;
+            }
+
+            label {
+                color: #565656;
+                font-weight: bold;
+                text-transform: uppercase;
+            }
+
+            .form-control {
+                background: #FFFFFF;
+                color: #000000;
+                min-height: 50px;
+            }
+
+            .sgeede_db_btn {
+                color: #FFFFFF;
+                background: #0B2E9E;
+                align-content: center;
+            }
+
+            .sgeede_nav_action {
+                color: #565656;
+            }
+
+            .oe_login_buttons {
+                .btn-primary {
+                    background-color: #0B2E9E; 
+                    height: 50px;
+                    font-weight: bold;
+                    text-transform: uppercase;
+                }
+
+                .sgeede_superuser {
+                    color: #0B2E9E;
+                    padding: 0;
+                    border: none;
+                }
+            }
+        }
+    }
+}

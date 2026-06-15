@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="xingfloor_custom.tab_red_dot" owl="1">
+        <span class="d-none" />
+    </t>
+</templates>

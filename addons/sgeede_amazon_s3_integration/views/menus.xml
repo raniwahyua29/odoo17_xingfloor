@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="sgeede_amazon_s3_integration_menu_root"
+        name="Amazon S3 Manager"
+        web_icon="sgeede_amazon_s3_integration,static/description/icon.png"
+        sequence="40"
+        groups="group_sgeede_amazon_s3_administrator"
+    >
+
+        <menuitem id="sgeede_amazon_buckets_menu"
+            name="Buckets"
+            action="action_sgeede_amazon_bucket"
+            sequence="10"/>
+
+        <menuitem id="sgeede_amazon_objects_menu"
+            name="Files"
+            action="action_sgeede_amazon_object"
+            sequence="20"/>
+
+        <menuitem id="sgeede_amazon_configuration_menu"
+            name="Configurations"
+            action="action_sgeede_amazon_s3_integration_configuration"
+            sequence="30"/>
+
+    </menuitem>
+    
+
+</odoo>

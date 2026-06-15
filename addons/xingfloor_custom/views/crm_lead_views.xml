@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_quick_create_opportunity_form_inherit" model="ir.ui.view">
+        <field name="name">xf.crm.lead.form.quick_create.inherit</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.quick_create_opportunity_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="replace">
+                <form>
+                    <group>
+                        <label for="prospect_name" class="text-bold mb-3" string="Title">Title</label>
+                        <h2><field name="prospect_name" placeholder="Prospect Name" required="1"/></h2>
+                        <field name="filtered_partner_ids" invisible="1"/>
+                        <field name="partner_id" widget="res_partner_many2one"
+                            class="o_field_highlight"
+                            string='Customer'
+                            context="{
+                            'default_from_crm': True,
+                            'res_partner_search_mode': type == 'opportunity' and 'customer' or False,
+                            'default_name': contact_name or partner_name,
+                            'default_is_company': type == 'opportunity' and contact_name == False,
+                            'default_company_name': type == 'opportunity' and partner_name,
+                            'default_type': 'contact',
+                            'default_phone': phone,
+                            'default_user_id': user_id,
+                            'show_vat': True}"
+                            domain="[('id', 'in', filtered_partner_ids)]"
+                            options="{'no_quick_create': True}"/>
+                        <field name="date_crm" placeholder="Date of CRM" invisible="crm_type != 'indoor'"/>
+                        <field name="source_id" placeholder="Source" invisible="crm_type != 'indoor'"/>
+                        <field name="phone" string="Contact (Singapore Number Only)" placeholder="e.g. '+65 9123 4567'" />
+                        <field name="response_on" placeholder="Follow Up Date" invisible="crm_type != 'indoor'"/> 
+                        <field name="tag_ids" widget="many2many_tags" placeholder="Tag" invisible="crm_type != 'indoor'"/>
+                        <field name="quality_selection" placeholder="Quality" invisible="crm_type != 'indoor'"/>
+                        <field name="product_type_ids" widget="many2many_tags" invisible="crm_type != 'indoor'" class="oe_inline me-5 o_field_highlight" placeholder="Choose Product Type" options="{'no_create': True}"/>
+                        <field name="expected_revenue" widget="monetary" placeholder="Expected Revenue"/>
+                        <field name="date_of_visit" invisible="crm_type == 'indoor'" placeholder="Date of Visit"/>
+                        <field name="purpose" invisible="crm_type == 'indoor'" placeholder="Purpose of Visit"/>
+                        <field name="remark" invisible="crm_type != 'indoor'" placeholder="Remark"/>
+                        <field name="follow_up" invisible="crm_type != 'indoor'" placeholder="Follow Up"/>
+                        
+                        <field name="crm_type" invisible="1"/>
+                        <field name="company_currency" invisible="1"/>
+                        <field name="company_id" invisible="1"/>
+                        <field name="user_id" invisible="1"/>
+                        <field name="user_company_ids" invisible="1"/>
+                        <field name="team_id" invisible="1"/>
+                        <field name="type" invisible="1"/>
+                        <field name="partner_name" invisible="1"/>
+                        <field name="contact_name" invisible="1"/>
+                        <field name="country_id" invisible="1"/>
+                        <field name="state_id" invisible="1"/>
+                        <field name="city" invisible="1"/>
+                        <field name="street" invisible="1"/>
+                        <field name="street2" invisible="1"/>
+                        <field name="zip" invisible="1"/>
+                        <field name="mobile" invisible="1"/>
+                        <field name="website" invisible="1"/>
+                        <field name="function" invisible="1"/>
+                        <field name="title" invisible="1"/>
+                        <field name="activity_ids" invisible="1"/>
+                    </group>
+                </form>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="xf_crm_case_kanban_view_leads_inherit" model="ir.ui.view">
+        <field name="name">xf.crm.case.kanban.view.leads.inherit</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_kanban_view_leads"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="inside">
+                <field name="hide_sensitive_info"/>
+                <field name="last_comment"/>
+                <field name="comment_is_new"></field>
+            </xpath>
+
+            <xpath expr="//div[@class='oe_kanban_details']//field[@name='name']" position="replace">
+                <field name="prospect_name"/>
+            </xpath>
+
+            <xpath expr="//div[@class='oe_kanban_footer']" position="before">
+                <t t-if="!record.hide_sensitive_info.raw_value">
+                    <div class="mb-2 px-2"
+                        style="display: flex; gap: 10px; align-items: center; z-index: 1060;"
+                        t-attf-data-no-open="1">
+                        <div t-att-onclick="'onCrmCommentIconClick(event, \'' + record.last_comment.value + '\', ' + record.id.value + ')'" style="cursor: pointer;">
+                            <i t-attf-class="fa fa-lg fa-comment-o font-weight-bold o_comment_icon #{record.comment_is_new.raw_value ? 'text-warning' : 'text-success'}"
+                                title="View Comment"></i>
+                        </div>
+                        <div t-att-onclick="'openCrmKanbanWizard(event, \'' + record.id.value + '\')'" style="cursor: pointer;">
+                            <i class="fa fa-lg fa-pencil-square-o text-bold font-weight-bold" title="Send Comment"></i>
+                        </div>
+                    </div>
+                </t>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_crm_lead_search_inherit_add_crm_type" model="ir.ui.view">
+        <field name="name">crm.lead.search.crm_type.inherit</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.view_crm_case_opportunities_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='open_opportunities']" position="before">
+                <filter string="Indoor" name="filter_indoor" domain="[('crm_type', '=', 'indoor')]"/>
+                <filter string="Outdoor" name="filter_outdoor" domain="[('crm_type', '=', 'outdoor')]"/>
+            </xpath>
+
+             <xpath expr="//group/filter[@name='salesperson']" position="before">
+                <filter string="CRM Type" name="group_by_crm_type" context="{'group_by':'crm_type'}"/>
+            </xpath>
+        </field>
+    </record>
+    
+    <record id="crm.crm_lead_action_pipeline" model="ir.actions.act_window">
+        <field name="context">
+            {
+                'search_default_assigned_to_me': 0,
+            }
+        </field>
+    </record>
+
+    <record id="xf_crm_case_tree_view_oppor" model="ir.ui.view">
+        <field name="name">xf.crm.lead.tree.opportunity</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="xf_crm_lead_view_form_inherit" model="ir.ui.view">
+        <field name="name">xfcrm_lead_view_form.crm.lead.form.inherit</field>
+        <field name="model">crm.lead</field>
+        <field name="priority">4520</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='assigned_partner']" position="replace">
+            </xpath>
+            <xpath expr="//page[@name='lead']//field[@name='source_id']" position="replace"/>
+            <xpath expr="//field[@name='name']" position="replace">
+                <field class="text-break" options="{'line_breaks': False}" widget="text" name="prospect_name" placeholder="e.g. Prospect Name"/>
+            </xpath>
+            <xpath expr="//page[@name='lead']//field[@name='referred']" position="replace">
+                <field name="crm_type" readonly="1"/>
+            </xpath>
+            <xpath expr="//field[@name='tag_ids']" position="after">
+                <field name="quality_selection" invisible="crm_type != 'indoor'"/>
+                <field name="remark" invisible="crm_type != 'indoor'"/>
+                <field name="follow_up" invisible="crm_type != 'indoor'"/>
+            </xpath>
+             <xpath expr="//field[@name='lost_reason_id']" position="before">
+                <field name="product_type_ids" widget="many2many_tags" invisible="crm_type != 'indoor'"/>
+                <field name="source_id" invisible="crm_type != 'indoor'"/>
+                <field name="date_crm" invisible="crm_type != 'indoor'"/>
+                <field name="response_on" invisible="crm_type != 'indoor'"/>
+            </xpath>
+             <xpath expr="//field[@name='user_id']" position="before">
+                <field name="company_name_id" invisible="1"/>
+                <field name="is_homeowner" invisible="1" string="Are you a Homeowner who has already engaged an ID/Contractor" widget="radio" options="{'horizontal': True}"/>
+            </xpath>
+            <xpath expr="(//div[@class='o_row o_row_readonly'])[2]" position="after">
+                <field name="date_of_visit" invisible="crm_type == 'indoor'"/>
+                <field name="purpose" invisible="crm_type == 'indoor'"/>
+            </xpath>
+            <xpath expr="//group[@invisible=&quot;type == 'lead'&quot;]/field[@name='user_id']" position="replace"/>
+            <xpath expr="//group[@invisible=&quot;type == 'lead'&quot;]/label[@for='date_deadline']" position="replace"/>
+            <xpath expr="//group[@invisible=&quot;type == 'lead'&quot;]/div[@class='o_lead_opportunity_form_inline_fields']" position="replace"/>
+            <xpath expr="//field[@name='response_on']" position="after">
+                <label for="date_deadline" invisible="crm_type != 'indoor'">Expected Closing</label>
+                <div class="o_lead_opportunity_form_inline_fields">
+                    <field name="date_deadline" nolabel="1" class="oe_inline" invisible="crm_type != 'indoor'"/>
+                    <field name="priority" widget="priority" nolabel="1" class="oe_inline align-top" invisible="crm_type != 'indoor'"/>
+                </div>
+                <field name="user_id"
+                    context="{'default_sales_team_id': team_id}" widget="many2one_avatar_user" invisible="crm_type != 'indoor'"/>
+            </xpath>
+            <xpath expr="(//div[@class='o_row o_row_readonly'])[1]" position="attributes">
+                <attribute name="invisible">crm_type != 'indoor'</attribute>
+            </xpath>
+            <xpath expr="//label[@for='email_from']" position="attributes">
+                <attribute name="invisible">crm_type != 'indoor'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='tag_ids']" position="attributes">
+                <attribute name="invisible">crm_type != 'indoor'</attribute>
+            </xpath>
+            <xpath expr="//group//group[@name='lead_partner']//field[@name='partner_id']" position="replace">
+                <label for="partner_id" string="Customer" class="oe_inline"/>
+                <div class="o_row">
+                    <field name="partners" invisible="1"/>
+                    <field name="partner_id" 
+                        widget="res_partner_many2one" 
+                        context="{
+                        'default_name': contact_name,
+                        'default_title': title,
+                        'default_street': street,
+                        'default_street2': street2,                                         
+                        'default_city': city,                                         
+                        'default_state_id': state_id,                                         
+                        'default_zip': zip,                                         
+                        'default_country_id': country_id,                                         
+                        'default_function': function,                                         
+                        'default_phone': phone,                                         
+                        'default_mobile': mobile,                                         
+                        'default_email': email_from,                                         
+                        'default_user_id': user_id,                                         
+                        'default_team_id': team_id,                                         
+                        'default_website': website,                                         
+                        'default_lang': lang_code,                                         
+                        'show_vat': True}" 
+                        invisible="not is_partner_visible"
+                        domain="[('id','in',partners)]"/>
+                    <field name="is_partner_have_child" invisible="1"/>
+                    <button type="object" name="action_search_more_partner" class="bg-transparent" invisible="is_partner_have_child">
+                        <span class="fa fa-search cursor-pointer" style="color: green;"></span>
+                    </button>
+                    <button type="object" name="action_search_more_partner" class="bg-transparent" invisible="not is_partner_have_child">
+                        <span class="fa fa-search cursor-pointer" style="color: red;"></span>
+                    </button>
+                </div>
+            </xpath>
+            <xpath expr="//group//group[@name='opportunity_partner']//field[@name='partner_id']" position="replace">
+                <label for="partner_id" string="Customer" class="oe_inline"/>
+                <div class="o_row">
+                    <field name="partners" invisible="1"/>
+                    <field name="partner_id" 
+                        widget="res_partner_many2one" 
+                        string="Customer" 
+                        context="{
+                        'res_partner_search_mode': type == 'opportunity' and 
+                        'customer' or False,                                         
+                        'default_name': contact_name or partner_name,                                         
+                        'default_street': street,                                         
+                        'default_is_company': type == 'opportunity' and contact_name == False,                                         
+                        'default_company_name': type == 'opportunity' and partner_name,                                         'default_street2': street2,                                         
+                        'default_city': city,                                         
+                        'default_title': title,                                         
+                        'default_state_id': state_id,                                         
+                        'default_zip': zip,                                         
+                        'default_country_id': country_id,                                         
+                        'default_function': function,                                         
+                        'default_phone': phone,                                         
+                        'default_mobile': mobile,                                         
+                        'default_email': email_from,                                         
+                        'default_user_id': user_id,                                         
+                        'default_team_id': team_id,                                         
+                        'default_website': website,                                         
+                        'default_lang': lang_code,                                         
+                        'show_vat': True}"
+                        domain="[('id','in',partners)]"/>
+                    <field name="is_partner_have_child" invisible="1"/>
+                    <button type="object" name="action_search_more_partner" class="bg-transparent" invisible="is_partner_have_child">
+                        <span class="fa fa-search cursor-pointer" style="color: green;"></span>
+                    </button>
+                    <button type="object" name="action_search_more_partner" class="bg-transparent" invisible="not is_partner_have_child">
+                        <span class="fa fa-search cursor-pointer" style="color: red;"></span>
+                    </button>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="xf_announcement_action" model="ir.actions.act_window">
+        <field name="name">Announcement</field>
+        <field name="res_model">xf.announcement</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+    </record>
+
+    <menuitem
+        id="xingfloor_announcement_menu"
+        name="Announcement"
+        sequence="100"
+        action="xf_announcement_action"
+        parent="calendar.calendar_menu_config"
+        />
+
+</odoo>

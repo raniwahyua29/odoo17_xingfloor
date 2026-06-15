@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record id="view_sgeede_sync_aws_server_form" model="ir.ui.view">
+            <field name="name">Sync AWS Server</field>
+            <field name="model">sgeede.sync.aws.server</field>
+            <field name="arch" type="xml">
+                <form string="AWS Server">
+                    <p>
+                        Sync to AWS Server.
+                    </p>
+                    <footer>
+                        <button name="action_sync_aws_server" string="Sync" type="object" class="oe_highlight"/>
+                        <button string="Close" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_sgeede_sync_aws_server" model="ir.actions.act_window">
+            <field name="name">AWS Server</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">sgeede.sync.aws.server</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem
+            id="menu_action_sgeede_sync_aws_server"
+            name="Sync AWS Server"
+            action="action_sgeede_sync_aws_server"
+            parent="sgeede_custom.account_reports_sgeede_aws_server_menu"
+            sequence="60"/>
+    </data>
+</odoo>

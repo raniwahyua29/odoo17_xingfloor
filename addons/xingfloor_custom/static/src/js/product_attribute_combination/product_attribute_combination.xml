@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="xingfloor_custom.productAttributeCombination">
+        <t t-if="!this.props.optional and this.props.variants">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Variant Combination</th>
+                        <th class="text-center">Quantity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="this.props.variants" t-as="variant" t-key="variant.attributes.map(attr => attr.id).join('')">
+                        <tr>
+                            <td style="padding: 8px 12px !important;" width="70%">
+                                <t t-esc="variant.attributes.map(attr => attr.name).join(' / ')"/>
+                                <t t-if="variant.forecasted_qty !== undefined">
+                                     (<t t-esc="variant.forecasted_qty"/> <t t-esc="variant.forecasted_uom"/>)
+                                </t>
+                            </td>
+                            <td class="p-0" width="30%">
+                                <input type="number" class="form-control text-center" name="qty" t-att-value="variant.quantity" t-on-change="(e) => this.setQuantity(e, variant.attributes.map(attr => attr.id))"></input>
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+        </t>
+    </t>
+</templates>
+

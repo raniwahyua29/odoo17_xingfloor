@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <template id="report_purchase_order_document">
+            <t t-set="o_main_content">
+                <t t-foreach="docs" t-as="o">
+                    <div class="page o_purchase_order" style="font-size: 13px;">
+
+                        <!-- HEADER -->
+                        <div class="row" style="margin-bottom: 20px; font-size: 12px;">
+                            <div class="col-8">
+                                <h4 style="font-size: 16px;"><strong t-esc="company.name"/></h4>
+                                <div t-if="company.street"><span t-esc="company.street"/></div>
+                                <div t-if="company.street2"><span t-esc="company.street2"/></div>
+                                <div>
+                                    <span t-esc="company.city"/><t t-if="company.state_id">, <span t-esc="company.state_id.name"/></t>
+                                    <t t-if="company.zip"> - <span t-esc="company.zip"/></t>
+                                </div>
+                                <div t-if="company.phone">Tel: <span t-esc="company.phone"/></div>
+                                <div t-if="company.email">Email: <span t-esc="company.email"/></div>
+                            </div>
+                            <div class="col-4 text-end" style="font-size: 14px;">
+                                
+
+                                <div style="display: inline-block; text-align: left; margin-top: 0px;">
+                                    <table style="border-collapse: separate; border: none !important; line-height: 1.0; margin-right: 7px; width: 101%;">
+                                        <tr>
+                                            <td colspan="3" style="border:none !important; padding:0;">
+                                                <h3 style="font-size:18px; font-weight:bold; white-space:nowrap; margin:0 0 8px 0; line-height:1;">
+                                                    Purchase Order
+                                                </h3>
+                                            </td>
+                                        </tr>
+                                        <tr style="border: none !important;">
+                                            <td style="border: none !important; padding: 0; width: 63.65px;"><strong>PO No</strong></td>
+                                            <td style="border: none !important; padding: 0; width: 10px;">:</td>
+                                            <td style="border: none !important; padding: 0;"><span t-esc="o.name"/></td>
+                                        </tr>
+                                        <tr style="border: none !important;">
+                                            <td style="border: none !important; padding: 0; width: 63.65px;"><strong>Date</strong></td>
+                                            <td style="border: none !important; padding: 0; width: 10px;">:</td>
+                                            <td style="border: none !important; padding: 0;"><span t-esc="o.date_order and o.date_order.strftime('%d/%m/%Y')"/></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                        <div class="row" style="margin-bottom: 20px; font-size: 13.5px;">
+                            <div style="width: 76.3%;">
+                                <strong>Vendor</strong><br/>
+                                <span t-esc="o.partner_id.name"/><br/>
+                                <span t-esc="o.partner_id.street"/><br/>
+                                <span t-esc="o.partner_id.street2"/><br/>
+                                <!-- <span t-esc="o.partner_id.country_id.name"/><br/>
+                                <span t-esc="o.partner_id.phone"/><br/> -->
+                                <span t-esc="o.number"/>
+                            </div>
+
+                            <div style="width: 23.7%;">
+                                <strong>Ship to</strong><br/>
+                                <!-- <span t-esc="o.dest_address_id.name or company.name"/><br/> -->
+                                <span t-esc="o.shipping_to"/><br/>
+                                <!-- <span t-esc="o.dest_address_id.city or company.city"/><br/>
+                                <span t-esc="o.dest_address_id.phone or company.phone"/><br/> -->
+                            </div>
+                        </div>
+
+
+                        <!-- TABLE (AS IS) -->
+                        <table class="table table-sm" style="border: 1px solid black; width: 100%; border-collapse: collapse; font-size: 16px;">
+                            <thead>
+                                <tr style="background-color: #763131; color: white;">
+                                    <th class="text-center" style="width:5%; border: 1px solid black;">NO</th>
+                                    <th class="text-center" style="width:50%; border: 1px solid black;">DESCRIPTION</th>
+                                    <th class="text-center" style="width:15%; border: 1px solid black;">QTY</th>
+                                    <th class="text-center" style="width:15%; border: 1px solid black;">UNIT PRICE</th>
+                                    <th class="text-center" style="width:15%; border: 1px solid black;">AMOUNT</th>
+                                </tr>
+                            </thead>
+                            <tbody style="font-size: 16px;">
+                                <t t-set="row_number" t-value="0"/>
+                                <t t-foreach="o.order_line" t-as="line">
+
+                                    <!-- === SECTION HEADER === -->
+                                    <tr t-if="line.display_type == 'line_section'" style="border: none;">
+                                        <td colspan="5" style="border: none; font-weight: bold; padding: 6px 4px; background-color: #f8f8f8;">
+                                            <span t-esc="line.name"/>
+                                        </td>
+                                    </tr>
+
+                                    <!-- === NOTE LINE === -->
+                                    <tr t-elif="line.display_type == 'line_note'" style="border: none;">
+                                        <td colspan="5" style="border: none; font-style: italic; padding: 4px 4px;">
+                                            <span t-esc="line.name"/>
+                                        </td>
+                                    </tr>
+
+                                    <!-- === NORMAL PRODUCT LINE === -->
+                                    <t t-elif="not line.display_type">
+                                        <t t-set="row_number" t-value="row_number + 1"/>
+                                        <tr>
+                                            <td class="text-center" style="border: 1px solid black;">
+                                                <span t-esc="row_number"/>
+                                            </td>
+                                            <td style="border: 1px solid black;">
+                                                <span t-esc="line.name"/><br/>
+                                            </td>
+                                            <td class="text-center" style="border: 1px solid black;">
+                                                <span t-esc="'%.2f' % line.product_qty"/> 
+                                                <span t-field="line.product_uom" groups="uom.group_uom"/>
+                                            </td>
+                                            <td class="text-center" style="border: 1px solid black;">
+                                                <span t-field="line.price_unit" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                            </td>
+                                            <td class="text-center" style="border: 1px solid black;">
+                                                <span t-field="line.price_subtotal" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                            </td>
+                                        </tr>
+                                    </t>
+
+                                </t>
+                            </tbody>
+
+                        </table>
+
+                        <!-- TOTAL + REMARKS SECTION (FLOAT-BASED, PDF-SAFE) -->
+                        <div name="po_total_summary"
+                            style="font-size: 12px; width: 100%; margin-top: 15px; overflow: hidden;">
+
+                            <!-- LEFT: REMARKS -->
+                            <div style="float: left; width: 45%; padding-right: 10px;">
+                                <strong style="color: #000;">Remarks :</strong>
+                                <div style="margin-top: 3px; min-height: 60px;">
+                                    <span class="m-0" t-field="o.internal_note_display"/>
+                                </div>
+
+                                <t t-if="o.has_notes_content">
+                                    <strong style="display: block; margin-top: 15px; color: #000; font-size: 10px;" >Terms &amp; Conditions :</strong>
+                                    <div style="margin-top: 3px; font-size: 10px;">
+                                        <span t-field="o.notes"/>
+                                    </div>
+                                </t>
+                            </div>
+
+                            <!-- RIGHT: TOTALS -->
+                            <div style="float: right; width: 25%; font-size: 16px;">
+                                <table class="table table-sm table-borderless" style="width: 100%; border-collapse: collapse;">
+                                    <!-- Subtotal -->
+                                    <tr>
+                                        <td style="text-align: left; font-weight: bold; color: #763131; padding: 4px; border-top: 1px solid #000;">
+                                            Sub-Total:
+                                        </td>
+                                        <td style="text-align: right; font-weight: bold; padding: 4px; border-top: 1px solid #000;">
+                                            <span t-field="o.amount_untaxed"
+                                                t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Tax -->
+                                    <tr>
+                                        <td style="text-align: left; font-weight: bold; padding: 4px;">
+                                            GST 9%:
+                                        </td>
+                                        <td style="text-align: right; padding: 4px;">
+                                            <span t-field="o.amount_tax"
+                                                t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Total -->
+                                    <tr>
+                                        <td style="text-align: left; background-color: #763131; color: white; font-weight: bold; padding: 6px; border-top: 2px solid #763131;">
+                                            Total:
+                                        </td>
+                                        <td style="text-align: right; background-color: #763131; color: white; font-weight: bold; padding: 6px; border-top: 2px solid #763131;">
+                                            <span t-field="o.amount_total"
+                                                t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+
+                        </div>
+
+                        <div style="clear: both; height: 100px;"></div>
+
+                        <div class="row" style="page-break-inside: avoid;">
+                            <div class="col-12" style="text-align: left;">
+                                <div style="border-top: 2px solid #000; width: 300px; margin-bottom: 5px;"></div>
+                                <strong style="font-size: 18px;">XingFloors</strong>
+                            </div>
+                        </div>
+
+
+
+                    </div>
+                </t>
+            </t>
+
+            <t t-call="web.external_layout">
+                <main class="o_purchase_order_main">
+                    <t t-raw="o_main_content"/>
+                </main>
+            </t>
+        </template>
+
+    </data>
+</odoo>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_generate_touch_up_order_report_wizard_form" model="ir.ui.view">
+        <field name="name">xf.generate.touch.up.order.report.wizard.form</field>
+        <field name="model">xf.generate.touch.up.order.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Touch Up Order Report" class="oe_form">
+                <group>
+                    <group>
+                        <field name="start_date" required="1"/>
+                        <field name="end_date" required="1"/>
+                        <field name="installer_ids" widget="many2many_tags"/>
+                        <field name="salesperson_ids" widget="many2many_tags"/>
+                        <field name="is_subcon_only" widget="boolean_toggle"/>
+                    </group>
+                </group>
+                <footer>
+                    <button type="object" name="action_print_touch_up_order_xlsx" class="btn btn-primary">
+                        <i class="fa fa-file-excel-o"/> Print Excel
+                    </button>
+
+                    <button string="Close" class="btn btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_generate_touch_up_order_report_wizard">
+        <field name="name">Touch Up Order Report</field>
+        <field name="res_model">xf.generate.touch.up.order.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    
+</odoo>

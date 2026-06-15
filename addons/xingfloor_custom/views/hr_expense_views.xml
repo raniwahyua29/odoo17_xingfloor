@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_hr_expense_view_form_inherit" model="ir.ui.view">
+        <field name="name">xf.hr.expense.form.inherit</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.hr_expense_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//label[@for='product_id']" position="before">
+                <field name="partner_id" readonly="not is_editable"/>
+            </xpath>
+        </field>
+    </record>
+
+     <record id="xf_view_my_expenses_tree_inherit" model="ir.ui.view">
+        <field name="name">xf.hr.expense.tree.inherit</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.view_my_expenses_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="partner_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="xf_hr_expense_view_search_inherit" model="ir.ui.view">
+        <field name="name">xf.hr.expense.search.inherit</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.hr_expense_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="partner_id" string="Customer"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

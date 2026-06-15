@@ -1,0 +1,17 @@
+<odoo>
+    <record id="xf_view_uom_form_inherit" model="ir.ui.view">
+        <field name="name">uom.category.form.inherit</field>
+        <field name="model">uom.category</field>
+        <field name="inherit_id" ref="uom.product_uom_categ_form_view"/>
+        <field name="priority">18</field>
+        <field name="arch" type="xml">
+            <xpath expr="//group//field[@name='name']" position="after">
+                <field name="is_local" widget="boolean_toggle"/>
+            </xpath>
+            <xpath expr="//page[@name='uom_lines']//field[@name='uom_ids']//tree//field[@name='active']" position="after">
+                <field name="is_sqft"/>
+                <field name="is_sales_reference_uom_id" force_save="1" />
+            </xpath>
+        </field>
+    </record>
+</odoo> 

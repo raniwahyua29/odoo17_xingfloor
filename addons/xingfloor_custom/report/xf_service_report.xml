@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="xf_service_report" name="Service Report">
+        <t t-name="xingfloor_custom.xf_service_report">
+            <t t-call="web.external_layout">
+                <t t-foreach="docs" t-as="doc">
+                    <main class="mt-4">
+                        <div class="page">
+                            <style>
+                            *{
+                                font-family: 'Calibri';
+                                font-size: 12px;
+                                color: black;
+                            }
+
+                            #project_detail tr, #project_detail td, #project_detail table{
+                                border: 1px solid white;
+                            }
+
+                            tr, td{
+                                vertical-align: center !important;
+                            }
+                            </style>
+                            <div t-attf-class="header" t-att-style="report_header_style" style="width: 100%">
+                                <div class="row bg-danger">
+                                </div>
+                            </div>
+                            <div style="width: 100%;" class="row" id="project_detail">
+                                <table cellpadding="10" class="col-6">
+                                    <tr>
+                                        <td class="py-2 px-2" style="width: 40%">Reference</td>
+                                        <td class="py-2">:</td>
+                                        <td class="py-2 px-2">
+                                            <t t-esc="doc.name"></t>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 px-2" style="width: 40%">Contractor</td>
+                                        <td class="py-2">:</td>
+                                        <td class="py-2 px-2">
+                                            <t t-esc="doc.xf_contractor_id.name"></t>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <t t-if="doc.task_type == 'delivery'">
+                                            <td class="py-2 px-2" style="width: 40%">Driver</td>
+                                            <td class="py-2">:</td>
+                                            <td class="py-2 px-2">
+                                                <t t-esc="doc.driver_id.name"></t>
+                                            </td>
+                                        </t>
+                                        <t t-else="doc.task_type == 'installation'">
+                                            <td class="py-2 px-2" style="vertical-align: top; width: 40%">Installer</td>
+                                            <td class="py-2" style="vertical-align: top;">:</td>
+                                            <td class="py-2 px-2" style="vertical-align: top;">
+                                                <t t-foreach="doc.installer_ids" t-as="installer">
+                                                    <div>
+                                                        <t t-esc="installer.name"/>
+                                                    </div>
+                                                </t>
+                                            </td>
+                                        </t>
+                                    </tr>
+                                    <tr>
+                                        <t t-if="doc.task_type == 'delivery'">
+                                            <td class="py-2 px-2" style="width: 40%">Delivery Date</td>
+                                            <td class="py-2">:</td>
+                                            <td class="py-2 px-2">
+                                                <t t-esc="doc.delivery_date"></t>
+                                            </td>
+                                        </t>
+                                        <t t-else="doc.task_type == 'installation'">
+                                            <td class="py-2 px-2" style="width: 40%">Installation Date</td>
+                                            <td class="py-2">:</td>
+                                            <td class="py-2 px-2">
+                                                <t t-esc="doc.installation_date"></t>
+                                            </td>
+                                        </t>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 px-2" style="width: 40%">Jobsite Address</td>
+                                        <td class="py-2">:</td>
+                                        <td class="py-2 px-2">
+                                            <t t-esc="doc.jobsite_address"></t>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <table cellpadding="10" class="col-6" style="border: 0px solid transparent">
+                                    <tr>
+                                        <td class="py-2 px-2" style="width: 40%">Customer</td>
+                                        <td class="py-2">:</td>
+                                        <td class="py-2 px-2">
+                                            <t t-esc="doc.partner_id.name"></t>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 px-2" style="width: 40%">Phone</td>
+                                        <td class="py-2">:</td>
+                                        <td class="py-2 px-2">
+                                            <t t-esc="doc.partner_phone"></t>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 px-2" style="width: 40%">Salesperson</td>
+                                        <td class="py-2">:</td>
+                                        <td class="py-2 px-2">
+                                            <t t-esc="doc.salesperson_id.name"></t>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 px-2" style="width: 40%">Direction</td>
+                                        <td class="py-2">:</td>
+                                        <td class="py-2 px-2">
+                                            <t t-esc="doc.laying_direction"></t>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 px-2" style="width: 40%">Lock NO</td>
+                                        <td class="py-2">:</td>
+                                        <td class="py-2 px-2">
+                                            <t t-esc="doc.padlock_no"></t>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+
+                            <t t-if="doc.xingfloor_project_task_materials_ids">
+                                <h4 class='mt-4'>Materials</h4>
+                                <table class="table mt-4" style="width:100%;">
+                                    <thead>
+                                        <tr>
+                                            <th>Product</th>
+                                            <th>Installation Type</th>
+                                            <th>Area</th>
+                                            <th>Quantity</th>
+                                            <th>UoM</th>
+                                            <th>Used Qty</th>
+                                            <th>Is Self Collect</th>
+                                            <th>Qty</th>
+                                            <!-- <th>Return Balance Date</th> -->
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="doc.xingfloor_project_task_materials_ids" t-as="line">
+                                            <tr>
+                                                <td>
+                                                    <span t-esc="line.product_id.name"/>
+                                                </td>
+                                                <td>
+                                                    <span t-esc="line.installation_type_id.name" />
+                                                </td>
+                                                <td class="text-center">
+                                                    <span t-esc="line.area" />
+                                                </td>
+                                                <td class="text-center">
+                                                    <span t-esc="line.quantity"/>
+                                                </td>
+                                                <td>
+                                                    <span t-esc="line.product_uom_qty.name"/>
+                                                </td>
+                                                <td class="text-center">
+                                                    <span t-esc="line.used_qty"/>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="line.is_self_collect">
+                                                    Yes
+                                                    </t>
+                                                    <t t-else="">
+                                                    No
+                                                    </t>
+                                                </td>
+                                                <td>
+                                                    <t t-if="line.return_ids">
+                                                        <span t-esc="line.return_ids[0].name"/>
+                                                    </t>
+                                                </td>
+                                                <!-- <td>
+                                                    <span t-esc="line.return_balance_date"/>
+                                                </td> -->
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </t>
+
+                            <t t-if="doc.is_remarked">
+                                <table style="width: 100%; border: 0px solid transparent" cellpadding="10">
+                                    <tr>
+                                        <td style="width: 6%">Note</td>
+                                        <td style="width: 2%">:</td>
+                                        <td style="width: 90%">
+                                            <span t-esc="doc.description"></span>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </t>
+                        </div>
+
+                    </main>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_xf_service_report" model="ir.actions.report">
+        <field name="name">Print Report</field>
+        <field name="model">project.task</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">xingfloor_custom.xf_service_report</field>
+        <field name="print_report_name">'Installation Report' if object.task_type == 'installation' else 'Delivery Report' if object.task_type == 'delivery' else object.name</field>
+        <field name="binding_model_id" ref="model_project_task"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

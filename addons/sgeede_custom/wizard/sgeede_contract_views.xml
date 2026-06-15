@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record id="view_sgeede_contract_form" model="ir.ui.view">
+            <field name="name">SGEEDE Contract</field>
+            <field name="model">sgeede.contract</field>
+            <field name="arch" type="xml">
+                <form string="SGEEDE Contract">
+                    <field name="data_ids" required="1" invisible="file">
+                        <tree create="false" delete="false" editable="bottom">
+                            <field name="name" readonly="1"/>
+                            <field name="field_id" required="1" widget="selection"/>
+                            <field name="contract_id" column_invisible="1"/>
+                        </tree>
+                    </field>
+                    <field name="filename" invisible="1"/>
+                    <p invisible="not file">
+                        <field name="file" filename="filename" invisible="not file" readonly="1"/>
+                    </p>
+                    <footer>
+                        <button name="action_generate_contract" string="Generate" type="object" class="oe_highlight" invisible="file"/>
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_sgeede_contract" model="ir.actions.act_window">
+            <field name="name">SGEEDE Contract</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">sgeede.contract</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

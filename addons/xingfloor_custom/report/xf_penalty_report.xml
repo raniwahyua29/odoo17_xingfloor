@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="xf_penalty_report_pdf" name="Xingfloor Penalty Report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header_wrapper">
+                        <div class="row">
+                            <div class="col-3"/>
+                            <div class="col-7 text-end">
+                                <t t-esc="doc.company_id.partner_id.street"/><br/>
+                                <t t-esc="doc.company_id.partner_id.street2"/><br/>
+                                <t t-esc="doc.company_id.partner_id.country_id.name"/>
+                            </div>
+                            <div class="col-2 text-end">
+                                <div class="company-logo">
+                                    <img t-attf-src="data:image/*;base64,{{doc.company_id.logo}}" width="100" height="55" class="logo"/>
+                                </div>
+                            </div>
+                        </div>
+                        <br/>
+                        <div class="col-12" style="border-bottom: 1px solid black"/>
+                        <br/>
+                        <br/>
+                        <div class="row">
+                            <div class="col-3"/>
+                            <div class="col-6 text-center">
+                                <h1 style="font-size: 1.5rem; font-family: 'Poppins-Bold'; vertical-align: center; font-weight: bold;">PENALTY REPORT</h1>
+                            </div>
+                            <div class="col-3"/>
+                        </div>
+                    </div>
+                    <br/>
+                    <div class="page">
+                        <table class="w-100">
+                            <thead>
+                                <tr>
+                                    <th><span>No</span></th>
+                                    <th class="text-start"><span style="margin-left: 0.5rem;">Installer</span></th>
+                                    <th class="text-start"><span style="margin-left: 0.5rem;">Order Reference</span></th>
+                                    <th class="text-start"><span style="margin-left: 0.5rem;">Touch Up Orders</span></th>
+                                    <th><span>Penalty Amount</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="numbering" t-value="0"/>
+                                <t t-foreach="doc.penalty_line_ids" t-as="line">
+                                    <t t-set="order_ref" t-value="doc.get_order_reference(line)"/>
+                                    <t t-set="touch_up_ref" t-value="doc.get_touch_up_reference(line)"/>
+                                    <t t-set="numbering" t-value="numbering+1"/>
+                                    <tr>
+                                        <td width="5%" class="text-center"><span t-esc="numbering" style="font-size: 14px;"></span></td>
+                                        <td width="20%"><span t-esc="line.installer_id.name" style="font-size: 14px; margin-left: 0.5rem;"></span></td>
+                                        <td width="25%" class="text-left">
+                                            <t t-foreach="line.sale_ids" t-as="sale">
+                                                <span style="font-size: 14px; margin-left: 0.5rem;">-</span>
+                                                <span t-esc="sale.name" style="font-size: 14px;"></span> <br/>
+                                            </t>
+                                        </td>
+                                        <td width="25%" class="text-left">
+                                            <t t-foreach="line.touch_up_ids" t-as="touch">
+                                                <span style="font-size: 14px; margin-left: 0.5rem;">-</span>
+                                                <span t-esc="touch.name" style="font-size: 14px;"></span> <br/>
+                                            </t>
+                                        </td>
+                                        <td width="25%" class="text-center"><span t-esc="line.penalty_amount" style="font-size: 14px;" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'></span></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- <t t-foreach="doc.penalty_line_ids" t-as="line">
+                        <table>
+                            <tr>
+                                <td><span>Penalty: <t t-esc="line.penalty_amount" /></span></td>
+                            </tr>
+                        </table>
+                        <div style="page-break-after: always;"/>
+                    </t> -->
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="xf_penalty_report_pdf_action" model="ir.actions.report">
+        <field name="name">Penalty Report</field>
+        <field name="model">xf.penalty.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">xingfloor_custom.xf_penalty_report_pdf</field>
+        <field name="report_file">xingfloor_custom.xf_penalty_report_pdf</field>
+        <field name="paperformat_id" ref="xingfloor_custom.xf_penalty_report_paperformat_header_a4" />
+    </record>
+</odoo>

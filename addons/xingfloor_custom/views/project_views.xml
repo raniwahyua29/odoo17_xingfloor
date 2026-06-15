@@ -1,0 +1,562 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data>
+		<record id="xf_view_sale_project_inherit_form" model="ir.ui.view">
+	        <field name="name">xf.sale.project.task.view.inherit</field>
+	        <field name="model">project.task</field>
+	        <field name="inherit_id" ref="sale_project.view_sale_project_inherit_form"/>
+	        <field name="arch" type="xml">
+	        	<xpath expr="//button[@class='oe_stat_button']" position="after">
+	        		<field name="return_balance_ids" invisible="1"/>
+	        		<button class="oe_stat_button"
+	                    type="object" name="action_view_return_balance" icon="fa-level-down"
+	                    invisible="not return_balance_count">
+	                    <field name="return_balance_count" widget="statinfo" string="Returns"/>
+	                </button>
+	        	</xpath>
+	        </field>
+       	</record>
+
+		<record id="xingfloor_custom_project_task_form2_inherit" model="ir.ui.view">
+			<field name="name">xingfloor.custom.project.task.form2.inherit</field>
+			<field name="model">project.task</field>
+			<field name="inherit_id" ref="project.view_task_form2" />
+			<field name="arch" type="xml">
+				<xpath expr="//page[@name='extra_info']//group//group" position="after">
+					<group string="Accounting Information">
+						<field name="labour_move_id" readonly="1" force_save="1"/>
+					</group>
+				</xpath>
+				<xpath expr="//header//button[@name='action_timer_start']" position="attributes">
+					<attribute name="invisible">project_task_type != 'installation' or display_timer_stop or display_create_invoice_primary</attribute>
+				</xpath>
+				<xpath expr="//header//button[@name='action_timer_start'][2]" position="attributes">
+					<attribute name="invisible">1</attribute>
+				</xpath>
+				<xpath expr="//div[contains(@class, 'o_state_container')]/field[@name='state']" position="replace">
+					<field name="state" widget="project_task_state_selection" class="o_task_state_widget" />
+					<field name="is_salesperson" invisible="1" />
+				</xpath>
+				<xpath expr="//header" position="inside">
+					<field name="project_task_type" invisible="1"/>
+					<button string="Continue Next Time" name="action_request_continue_next_time" type='object' invisible="not is_installer or project_task_type != 'installation' or state in ['08_continue_next_time_requested', '06_postpone_requested', '1_done']"></button>
+					<button string="Add On Service" invisible="project_task_type != 'installation'"></button>
+					<button string="Add On Product" name="action_open_top_up_product" type="object" invisible="project_task_type != 'installation'"></button>
+					<button string="Touch Up" name="action_touch_up" type="object" invisible="project_task_type != 'installation'"></button>
+					<button string="Postpone" name="action_request_postpone" type="object" invisible="not is_salesperson or state in ['08_continue_next_time_requested', '06_postpone_requested', '1_done']"></button>
+					<!-- <button string="Rejected Work Permit" name="action_rejected_work_permit" type="object" invisible="state != '1_done'" /> -->
+					<button type="object" invisible="project_task_type != 'installation'" name="action_open_return_balance" string="Return Balance" />
+				</xpath>
+				<xpath expr="//field[@name='user_ids']" position='replace'>
+					<field name="user_ids_domain" invisible="1"/>
+					<field name="user_ids" class="o_task_user_field" options="{'no_open': True, 'no_quick_create': True}" widget="many2many_avatar_user" domain="[('id','in',user_ids_domain)]"/>
+				</xpath>
+				<xpath expr="//group//group//field[@name='project_id']" position="attributes">
+					<attribute name="invisible">1</attribute>
+				</xpath>
+				<xpath expr="//group//group//field[@name='tag_ids']" position="attributes">
+					<attribute name="invisible">1</attribute>
+				</xpath>
+				<xpath expr="//group//group//field[@name='partner_id']" position="attributes">
+					<attribute name="domain">[('id', 'in', partners)]</attribute>
+					<attribute name="options">{'no_quick_create': True}</attribute>
+				</xpath>
+				<xpath expr="//group//group//field[@name='project_id']" position="after">
+					<group style="width: 100%;">
+						<field name="project_id"></field>
+						<field name="xf_contractor_id" options="{'no_quick_create': True, 'no_create_edit' : True}" string="Contractor" />
+						<field name="task_type" invisible="1"></field>
+						<field name="show_reschedule_button" invisible="1"></field>
+						<field name="is_touchup_order" invisible="1"></field>
+						<field name="is_topup_order" invisible="1"></field>
+						<field name="partners" invisible="1"></field>
+						<field name="is_installer" invisible="1"></field>
+					</group>
+					<group style="width: 100%;">
+						<group style="width: 95%; grid-template-columns: .5fr 2fr;" invisible="project_task_type != 'installation'" class="pe-2">
+							<field name="installer_domain" invisible="1"></field>
+							<field name="installer_ids" string="Installer" domain="[('id','in', installer_domain)]" widget="many2many_avatar_user" options="{'no_quick_create': True, 'no_create_edit' : True}" readonly="id"/>
+							<field name="driver_domain" invisible="1"></field>
+							<field name="driver_id" invisible="1" string="Driver" domain="[('id','in', driver_domain)]" widget="many2one_avatar_user" options="{'no_quick_create': True, 'no_create_edit' : True}" />
+						</group>
+						<group style="width: 20px;" class="d-flex align-items-center ps-0 m-0" invisible="project_task_type != 'installation' or not show_reschedule_button">
+							<button type="object" name="action_reassign" class="bg-transparent" context="{'reassign_type': 'installer', 'installer_domain': installer_domain}">
+								<span class="fa fa-repeat cursor-pointer"></span>
+							</button>
+						</group>
+						<!-- Installation Date -->
+						<group style="width: 95%; grid-template-columns: .5fr 2fr;" invisible="project_task_type != 'installation'" class="pe-2">
+						    <span class="fw-bold text-nowrap">Installation Date</span>
+						    <div class="d-flex align-items-center w-100" style="gap: 10px;">
+						        <field name="installation_date" required="project_task_type == 'installation'" readonly="id" class="oe_inline" style="width: 220px;" />
+						        <!-- <span class="text-nowrap">To</span>
+						        <field name="installation_date_to" readonly="id" class="oe_inline" style="width: 220px;" /> -->
+						    </div>
+						</group>
+						<group style="width: 20px;" class="d-flex align-items-center ps-0 m-0"  invisible="project_task_type != 'installation'" >
+					        <button type="object" name="action_reschedule"
+					                class="bg-transparent oe_inline ms-auto"
+					                context="{'reschedule_type': 'installation'}"
+					                style="padding: 4px;">
+					            <span class="fa fa-repeat cursor-pointer" />
+					        </button>
+					    </group>
+
+						<!-- Leveling Date -->
+						<group style="width: 95%; grid-template-columns: .5fr 2fr;" invisible="leveling_date == False" class="pe-2">
+						    <span class="fw-bold text-nowrap">Leveling Date</span>
+						    <div class="d-flex align-items-center" style="gap: 10px;">
+						        <field name="leveling_date" readonly="id" class="oe_inline" style="width: 220px;" />
+						    </div>
+						</group>
+
+						<!-- Screeding Date -->
+						<group style="width: 95%; grid-template-columns: .5fr 2fr;" invisible="screeding_date == False" class="pe-2">
+						    <span class="fw-bold text-nowrap">Screeding Date</span>
+						    <div class="d-flex align-items-center" style="gap: 10px;">
+						        <field name="screeding_date" readonly="id" class="oe_inline" style="width: 220px;" />
+						    </div>
+						</group>
+
+						<!-- Dismantle Date -->
+						<group style="width: 95%; grid-template-columns: .5fr 2fr;" invisible="dismantle_date == False" class="pe-2">
+						    <span class="fw-bold text-nowrap">Dismantle Date</span>
+						    <div class="d-flex align-items-center" style="gap: 10px;">
+						        <field name="dismantle_date" readonly="id" class="oe_inline" style="width: 220px;" />
+						    </div>
+						</group>
+
+					</group>
+					<group style="width: 100%;">
+						<group style="width: 95%; grid-template-columns: .5fr 2fr;"  class="pe-2">
+							<field name="installation_day" string="Day" readonly="1"></field>
+							<!-- <field name="phone_attention" string="Phone"></field> -->
+							<!-- <field name="do_installation" invisible="project_task_type != 'delivery'"></field> -->
+							<field name="tag_ids" widget="many2many_tags"></field>
+							<field name="is_remarked" widget="boolean_toggle"></field>
+							<field name="is_floor_uneven" widget="boolean_toggle" />
+							<field name="is_done_self_leveling_or_cement_screed" widget="boolean_toggle" />
+							<field name="is_postpone" string="Postpone" widget="boolean_toggle" />
+							<field name="postpone_reason" invisible="not is_postpone" />
+							<!-- <field name="is_bring_together" widget="boolean_toggle" />
+							<field name="bring_together_reason" invisible="not is_bring_together" required="1" /> -->
+						</group>
+					</group>
+				</xpath>
+				<xpath expr="//group//group//field[@name='user_ids']" position="attributes">
+					<attribute name="invisible">True</attribute>
+				</xpath>
+				<xpath expr="//group//group//field[@name='partner_id']" position="after">
+					<field name="jobsite_address" widget="text"/>
+					<field name="delivery_address" widget="text"/>
+				</xpath>
+				<xpath expr="//group//group//label[@for='date_deadline']" position="before">
+					<field name="laying_direction" readonly="1"/>
+					<field name="padlock_no"></field>
+					<field name="comment" invisible="not comment"/>
+				</xpath>
+				<xpath expr="//group//group//label[@for='date_deadline'][1]" position="attributes">
+					<attribute name="style">display: none</attribute>
+				</xpath>
+				<xpath expr="//group//group//label[@for='date_deadline'][2]" position="attributes">
+					<attribute name="style">display: none</attribute>
+				</xpath>
+				<xpath expr="//group//group//div[@id='date_deadline_and_recurring_task']" position="attributes">
+					<attribute name="invisible">True</attribute>
+				</xpath>
+				<xpath expr="//group//group//div[@id='date_deadline_and_recurring_task']//field[@name='date_deadline']" position="attributes">
+					<attribute name="invisible">True</attribute>
+				</xpath>
+				<xpath expr="//group//group//div[@id='date_deadline_and_recurring_task']//field[@name='planned_date_begin']" position="attributes">
+					<attribute name="invisible">True</attribute>
+				</xpath>
+				<!-- <xpath expr="//group//group[2]//label[4]" position="attributes">
+					<attribute name="invisible">project_task_type != 'other'</attribute>
+				</xpath>
+				<xpath expr="//group//group//div[@id='date_deadline_and_recurring_task']" position="attributes">
+					<attribute name="invisible">project_task_type != 'other'</attribute>
+				</xpath> -->
+				<xpath expr="//page[@name='extra_info']//group//field[@name='date_assign']" position="before">
+					<field name="salesperson_id" domain="[('xf_user_type_ids.type', '=', 'salesperson')]"></field>
+				</xpath>
+				<xpath expr="//page[@name='description_page']" position='before'>
+					<page string="Materials" name="xingfloor_project_task_materials">
+						<field name="xingfloor_project_task_materials_ids">
+							<tree editable="bottom" edit="1" create="1" delete="1">
+								<field name="project_task_id" column_invisible="True" />
+								<field name="id" optional="hide"/>
+								<field name="product_id" force_save="1" options="{'no_quick_create': True, 'no_create_edit' : True}" domain="[('categ_id.is_material_category','=',True)]"/>
+								<!-- <field name="is_touchup_order" />
+								<field name="is_topup_order" /> -->
+								<field name="product_tmpl_id" optional="hide"/>
+								<field name="supply_install_id" options="{'no_quick_create': True, 'no_create_edit' : True}" readonly="0" optional="show"/>
+								<field name="area"  optional="show"/>
+								<field name="line_reason" column_invisible="not parent.is_touchup_order or not parent.is_topup_order" />
+								<field name="name"  force_save="1" optional="show"/>
+								<field name="sqft" force_save="1" optional="show"/>
+								<field name="quantity"  force_save="1" readonly="0" optional="show"/>
+								<field name="product_uom_category_id" column_invisible="1"/>
+								<field name="is_local" column_invisible="1"/>
+								<field name="product_uom_qty" domain="[('category_id', '=', product_uom_category_id)]" force_save="1" optional="show" readonly="not is_local"/>
+								<field name="used_qty" optional="show"/>
+								<field name="sale_line_id" optional="show"/>
+								<field name="categ_id" optional="hide" />
+								<field name="is_self_collect"  force_save="1" optional="show"/>
+								<field name="line_reason"  readonly="1" force_save="1" optional="hide"/>
+								<field name="return_ids" widget="many2many_tags" readonly="1"  force_save="1" invisible="not return_ids" string="Return Balance Ref" optional="hide"/>
+								<field name="return_balance_date" invisible="not return_ids" force_save="1" optional="hide"/>
+								<!-- <button name="action_update_return_balance" type="object" class="btn-link" icon="fa-repeat" /> -->
+								<button name="action_open_add_material_usage" type="object" icon="fa-bars" role="img" title="Add Usage" />
+							</tree>
+							<form>
+								<group>
+									<group>
+										<field name="project_task_id" invisible="1"/>
+										<field name="product_id"/>
+										<field name="name"/>
+										<field name="quantity"/>
+										<field name="product_uom_qty"/>
+									</group>
+								</group>
+							</form>
+						</field>
+					</page>
+				</xpath>
+				<xpath expr="//page[@name='sub_tasks_page']" position="attributes">
+					<attribute name="invisible">1</attribute>
+				</xpath>
+				<xpath expr="//page[@name='extra_info']" position="before">
+					<page string="Sub-tasks" name="xf_project_subtask_ids">
+						<field name="have_installation_date" invisible="1"/>
+						<field name="xf_project_subtask_ids">
+							<tree editable="bottom" delete="1" edit="1" create="1">
+								<field name="id" readonly="1" force_save="1" optional="hide"/>
+								<field name="is_continue_next_time" column_invisible="1"/>
+								<field name="name" required="1" optional="show"/>
+								<field name="driver_domain" column_invisible="1"/>
+								<field name="user_ids" readonly="state in ['done','partial']" widget="many2many_tags" options="{'no_create': True}" required="0" force_save="1" optional="show" domain="[('id', 'in', parent.installer_domain)]"/>
+								<field name="driver_id" string="Driver" domain="[('id','in', driver_domain)]" widget="many2one_avatar_user" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+								<field name="is_bring_together" widget="boolean_toggle" optional="show"/>
+								<field name="task_sale_order_id" column_invisible="1"/>
+								<field name="xf_sale_order_line_ids" widget="many2many_tags" options="{'no_create': True}" optional="hide"/>
+								<field name="is_postpone" widget="boolean_toggle" optional="show"/>
+								<field name="postpone_reason" optional="hide"/>
+								<field name="date_type" required="not is_continue_next_time" optional="show"/>
+								<field name="date_type" column_invisible="1" optional="show"/>
+								<field name="date_deadline" readonly="0" force_save="1" optional="show" required="not is_continue_next_time" string="Date"/>
+								<!-- <field name="date_deadline_to" readonly="0" force_save="1"  string="Date To" column_invisible="not parent.have_installation_date" optional="show"/> -->
+								<field name="progress" widget="project_task_progressbar" avg="Average of Progress" options="{'style_success': 100}" optional="show"/>
+								<field name="state" readonly="1" optional="show" force_save="1" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'in_progress'" decoration-warning="state in ['partial','continue']"/>
+								<button name="action_post" class="btn-link" style="width: 30% !important; text-align: justify;" icon="fa-external-link" string="Post" type="object" invisible="state not in ['new','continue', False]"/>
+								<button name="action_cancel" class="btn-link" icon="fa-times" string="Cancel" type="object" invisible="state in ['new', 'continue', False]"/>
+								<field name="xf_project_subtask_line_ids" column_invisible="1"/>
+								<button name="action_view_installer_status" string="Update Status" type="object" class="btn-link" icon="fa-pencil" invisible="not xf_project_subtask_line_ids">
+								</button>
+							</tree>
+						</field>
+					</page>
+					<page string="Touch Up Details" name="touchup_details" invisible="not is_touchup_order">
+						<group>
+							<group string="Detail">
+								<field name="is_touchup_order" invisible="is_touchup_order == False" readonly="1" force_save="1"/>
+								<field name="touch_up_reason" readonly="1" invisible="is_touchup_order == False" force_save="1"/>
+							</group>
+						</group>
+					</page>
+					<page string="Floor Plan" name="project_task_floor_plan_image_ids">
+						<field name="floor_plan_image_ids" class="o_website_sale_image_list" context="{'default_name': name}" mode="kanban" nolabel="1" />
+					</page>
+				</xpath>
+				<xpath expr="//page[@name='extra_info']" position="after">
+					<page string="Remarks" name="xf_project_task_remarks">
+						<field name="xf_project_task_remarks_ids">
+							<tree editable="bottom" create="0" delete="1" edit="0">
+								<field name="user_id" optional="show" widget="many2one_avatar_user" options="{'no_create': True}" readonly="1"/>
+								<field name="remark_text" optional="show" required="1"/>
+								<field name="create_date" string="Created On" optional="show" readonly="1"/>
+							</tree>
+						</field>
+						<div class="instruction_button_group" style="display: flex; gap: 10px;">
+							<button name="action_open_send_remark" type="object" string="Send Remark"></button>
+						</div>
+					</page>
+				</xpath>
+				<xpath expr="//page[@name='xf_project_task_remarks']" position="after">
+					<page string="Other Info" name="other_info" groups="account.group_account_manager">
+						<group string="Commission Information">
+							<field name="referrer_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+							<field name="commission_plan_id" options="{'no_quick_create': True, 'no_create_edit' : True}" readonly="1" force_save="1"/>
+							<field name="commission"/>
+						</group>
+					</page>
+				</xpath>
+			</field>
+		</record>
+
+
+		<record id="xingfloor_project_subtask_form" model="ir.ui.view">
+			<field name="name">xingfloor.project.subtask.form</field>
+			<field name="model">xf.project.subtask</field>
+			<field name="arch" type="xml">
+				<form>
+					<notebook>
+						<page string="Info">
+							<field name="xf_project_subtask_line_ids">
+								<tree editable="bottom" create="0" delete="0" edit="0">
+									<field name="set_done" column_invisible="1"/>
+									<field name="user_id" readonly="1" force_save="1" widget="many2one_avatar_user"/>
+									<button name="action_update_installer_status"
+        								type="object"
+								        icon="fa-check fa-lg text-danger" invisible="set_done == True"/>
+								    <button name="action_cancel_installer_status"
+        								type="object"
+								        icon="fa-check fa-lg text-success" invisible="set_done == False"/>
+								</tree>
+							</field>
+						</page>
+						<footer>
+							<button name="action_confirm_status" class="btn-primary" string="Confirm" type="object"/>
+							<button string="Close" class="btn btn-secondary" special="cancel"/>
+						</footer>
+					</notebook>
+				</form>
+			</field>
+		</record>
+
+
+		<record id="xingfloor_custom_view_task_form2_inherit" model="ir.ui.view">
+			<field name="name">xingfloor.custom.view.task.form2.inherit</field>
+			<field name="model">project.task</field>
+			<field name="inherit_id" ref="industry_fsm.view_task_form2_inherit" />
+			<field name="arch" type="xml">
+				<xpath expr="//label[@for='partner_phone']" position="before">
+					<field name="attention"></field>
+				</xpath>
+				<xpath expr="//field[@name='partner_phone']" position="attributes">
+					<attribute name="readonly">1</attribute>
+					<attribute name="widget">""</attribute>
+				</xpath>
+			</field>
+		</record>
+
+		<template id="project_sharing_embed" name="Project Sharing View Embed">
+			<t t-call="web.layout">
+				<t t-set="head_project_sharing">
+					<script type="text/javascript">
+	                    odoo.__session_info__ = <t t-out="json.dumps(session_info)"/>
+;
+	                    // Prevent the menu_service to load anything. In an ideal world, Project Sharing assets would only contain
+	                    // what is genuinely necessary, and not the whole backend.
+	                    odoo.loadMenusPromise = Promise.resolve();
+					</script>
+					<base target="_parent"/>
+					<t t-call-assets="project.webclient"/>
+				</t>
+				<t t-set="head" t-value="head_project_sharing + (head or '')"/>
+				<t t-set="body_classname" t-value="'o_web_client o_project_sharing'"/>
+			</t>
+		</template>
+
+		<record id="view_task_kanban" model="ir.ui.view">
+			<field name="name">project.task.kanban.inherit</field>
+			<field name="model">project.task</field>
+			<field name="inherit_id" ref="project.view_task_kanban"/>
+			<field name="arch" type="xml">
+				<xpath expr="//kanban" position="attributes">
+					<attribute name="readonly">1</attribute>
+				</xpath>
+
+				<xpath expr="//t[@t-name='kanban-box']//div" position="attributes">
+					<attribute name="class">pt-4 bar-on-top</attribute>
+				</xpath>
+
+				<xpath expr="//div[@class='o_kanban_record_headings text-muted']/strong[@class='o_kanban_record_title']" position="replace">
+					<strong class="o_kanban_record_title">
+						<t t-if="record.is_topup_order.raw_value == true or record.is_touchup_order.raw_value == true or record.state.value == 'Postponed' or record.is_repair_order.raw_value == true">
+							<span style="color: red;">
+								<field name="name"/>
+							</span>
+						</t>
+						<t t-else="">
+							<span>
+								<field name="name"/>
+							</span>
+						</t>
+					</strong>
+				</xpath>
+
+				<xpath expr="//span[field[@name='partner_id']]" position="replace">
+					<span t-if="record.partner_id.value" style="display: block; margin-top: 4px;">
+						<field name="partner_id" invisible="hide_sensitive_info"/>
+					</span>
+				</xpath>
+
+				<xpath expr="//div[@class='o_kanban_record_headings text-muted']" position="inside">
+					<br />
+					<div class="oe_inline pb-3" invisible="hide_sensitive_info">
+						<strong>Installers: </strong>
+						<button name="action_view_installation_list" type="object" class="oe_inline" string="Work Orders" invisible="not show_reschedule_button or state == '06_postpone_requested' " context="{'reassign_type': 'installer'}">
+							<span class="fa fa-repeat cursor-pointer"></span>
+						</button>
+						<field name="installer_ids"/>
+					</div>
+					<div class="oe_inline pb-3">
+						<strong>Salesperson: </strong>
+						<field name="salesperson_id" />
+					</div>
+					<div class="oe_inline pb-3" invisible="hide_sensitive_info">
+						<strong >Cust Phone: </strong>
+						<field name="partner_phone" />
+					</div>
+					<div class="oe_inline pb-3" invisible="hide_sensitive_info">
+						<strong>Jobsite Address: </strong>
+						<field name="jobsite_address" />
+					</div>
+					<div class="oe_inline pb-3" invisible="hide_sensitive_info">
+						<strong>Installation Date: </strong>
+						<field name="installation_date" />
+						<button name="action_view_installation_list" type="object" class="oe_inline" string="Work Orders" invisible="not show_reschedule_button or state == '06_postpone_requested'" context="{'show_date': True}">
+							<span class="fa fa-repeat cursor-pointer"></span>
+						</button>
+					</div>
+					<div class="oe_inline pb-3" invisible="hide_sensitive_info">
+						<strong>Product Category: </strong>
+						<field name="unique_categ_ids" />
+					</div>
+					<div class="oe_inline pb-3" invisible="hide_sensitive_info">
+						<strong>Lock No: </strong>
+						<field name="padlock_no" />
+					</div>
+					<div class="mb-3" style="display: flex; gap: 10px; align-items: center" invisible="hide_sensitive_info">
+						<div t-att-onclick="'onCommentIconClick(event, \'' + record.last_comment.value + '\')'">
+							<i class="fa fa-lg fa-comment-o text-success font-weight-bold o_comment_icon" title="View Comment"></i>
+						</div>
+						<div t-att-onclick="'openKanbanWizard(event, \'' + record.id.value + '\')'">
+							<i class="fa fa-lg fa-pencil-square-o text-bold font-weight-bold" title="Send Comment"></i>
+						</div>
+					</div>
+					<field name="last_comment" invisible="1" />
+					<field name="is_touchup_order" invisible="1" />
+					<field name="is_repair_order" invisible="1" />
+					<field name="is_topup_order" invisible="1" />
+					<field name="stage_id" invisible="1" />
+					<field name="show_reschedule_button" invisible="1" />
+					<field name="is_salesperson" invisible="1" />
+					<field name="is_installer" invisible="1"></field>
+					<field name="is_immediate_payment" invisible="1" />
+					<field name="installer_domain" invisible="1" />
+					<div t-attf-class="hide_sensitive_info " t-att-style="'display: none;'">
+						<field name="hide_sensitive_info" />
+					</div>
+				</xpath>
+
+				<xpath expr="//div[@class='oe_kanban_bottom_right']" position="replace">
+					<div t-att-class="['1_done', '1_canceled'].includes(record.state.raw_value) ? 'opacity-50' : ''">
+						<field name="user_ids" widget="many2many_avatar_user"/>
+					</div>
+					<t t-if="(record.state.value === 'Postponed' or record.state.value === 'Continue Next Time') and record.previous_state">
+						<field name="previous_state" widget="project_task_state_selection" options="{'is_toggle_mode': false}" />
+					</t>
+					<t t-else="">
+						<field name="state" widget="project_task_state_selection" options="{'is_toggle_mode': false}"/>
+					</t>
+				</xpath>
+			</field>
+		</record>
+
+		<record id="view_task_search_custom" model="ir.ui.view">
+			<field name="name">project.task.search</field>
+			<field name="model">project.task</field>
+			<field name="inherit_id" ref="project.view_task_search_form_base"/>
+			<field name="arch" type="xml">
+				<xpath expr="//search//filter[@name='unassigned']" position="after">
+					<!-- <filter name="today" string="Today and Tomorrow" domain="[('is_today_and_tomorrow', '=', True)]"/> -->
+					<filter name="postpone" string="Postponed" domain="[('state', '=', '05_postpone')]" />
+					<filter name="postpone" string="Postpone Requested" domain="[('state', '=', '06_postpone_requested')]" />
+					<filter name="continue_next_time" string="Continue Next Time" domain="[('state', '=', '07_continue_next_time')]" />
+					<filter name="continue_next_time_requested" string="Continue Next Time Requested" domain="[('state', '=', '08_continue_next_time_requested')]" />
+				</xpath>
+			</field>
+		</record>
+
+		<record id="xingfloor_custom_project_task_view_list_fsm_inherit" model="ir.ui.view">
+			<field name="name">xingfloor.custom.project.task.view.list.fsm.inherit</field>
+			<field name="model">project.task</field>
+			<field name="inherit_id" ref="industry_fsm.project_task_view_list_fsm" />
+			<field name="arch" type="xml">
+				<xpath expr="//tree//field[@name='partner_id']" position="after">
+					<field name="delivery_address" optional="hide"/>
+				</xpath>
+			</field>
+		</record>
+
+		<record id="view_project_task_view_search_fsm_custom" model="ir.ui.view">
+			<field name="name">project.task.view.search.fsm.custom</field>
+			<field name="model">project.task</field>
+			<field name="inherit_id" ref="industry_fsm.project_task_view_search_fsm"/>
+			<field name="arch" type="xml">
+				<xpath expr="//search//field[@name='name']" position="attributes">
+					<attribute name="filter_domain">['|', '|', '|', ('name', 'ilike', self), ('partner_id', 'child_of', self), ('jobsite_address', 'ilike', self), ('delivery_address', 'ilike', self)]</attribute>
+				</xpath>
+			</field>
+		</record>
+
+		<record id="xf_view_task_form_postpone" model="ir.ui.view">
+			<field name="name">project.task.postpone.form</field>
+			<field name="model">project.task</field>
+			<field name="arch" type="xml">
+				<form string="Postpone Approval">
+					<sheet>
+						<group class="mt-2">
+							<field name="name" readonly="1"/>
+							<field name="postpone_requestor" readonly="1" />
+							<field name="is_rejected_work_permit" readonly="1" />
+							<field name="salesperson_id" readonly="1" />
+							<field name="installation_date" readonly="1" />
+							<field name="previous_state" readonly="1" />
+							<field name="state" readonly="1" invisible="1" />
+							<field name="postpone_reason" readonly="1"/>
+							<field name="postpone_request_date" class="text-danger" invisible="not is_postpone_date_red" />
+							<field name="postpone_request_date" invisible="is_postpone_date_red" />
+							<field name="is_postpone_date_red" invisible="1" />
+						</group>
+						<group class="mt-4" style="gap: 5px;">
+							<button name="action_approve_postpone" type="object" string="Approve" class="btn btn-primary" style="margin-right: 10px;" />
+							<button name="action_reject_postpone" type="object" string="Reject" class="btn btn-secondary" />
+						</group>
+					</sheet>
+					<div class="oe_chatter">
+						<field name="message_ids" widget="mail_thread" />
+					</div>
+				</form>
+			</field>
+		</record>
+
+		<record id="xf_view_task_form_continue_next_time" model="ir.ui.view">
+			<field name="name">project.task.continue.next.time.form</field>
+			<field name="model">project.task</field>
+			<field name="arch" type="xml">
+				<form string="Continue Next Time Approval">
+					<sheet>
+						<group class="mt-2">
+							<field name="name" readonly="1"/>
+							<field name="continue_next_time_requestor" readonly="1" />
+							<field name="salesperson_id" readonly="1" />
+							<field name="installation_date" readonly="1" />
+							<field name="continue_next_time_reason" readonly="1"></field>
+							<field name="state" readonly="1" invisible="1" />
+							<field name="continue_next_time_request_date" required="state == '08_continue_next_time_requested'"></field>
+						</group>
+						<group class="mt-4" style="gap: 5px;">
+							<button name="action_approve_continue_next_time" type="object" string="Approve" class="btn btn-primary" style="margin-right: 10px;" />
+							<button name="action_reject_continue_next_time" type="object" string="Reject" class="btn btn-secondary" />
+						</group>
+					</sheet>
+					<div class="oe_chatter">
+						<field name="message_ids" widget="mail_thread" />
+					</div>
+				</form>
+			</field>
+		</record>
+	</data>
+</odoo>

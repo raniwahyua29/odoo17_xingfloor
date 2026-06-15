@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="rebrand_custom" inherit_id="point_of_sale.index">
+        <xpath expr="//head/title" position="replace">
+            <!-- As the following link does not end with '.js', it's not loaded when
+                 placed in __manifest__.py. The following declaration fix this problem -->
+            <!-- <script src="https://js.stripe.com/terminal/v1/"></script> -->
+            <title>SGEEDE ERP POS</title>            
+        </xpath>
+        <xpath expr="//head/link[@href='/point_of_sale/static/src/img/touch-icon-196.png']" position="replace">
+            <link rel="shortcut icon" href="/sgeede_rebrand/static/src/img/fav.png" type="image/x-icon"/>
+        </xpath>
+        <xpath expr="//head/link[@href='/point_of_sale/static/src/img/touch-icon-128.png']" position="replace">
+            <link rel="shortcut icon" href="/sgeede_rebrand/static/src/img/fav.png" type="image/x-icon"/>
+        </xpath>
+        <xpath expr="//head/link[@href='/point_of_sale/static/src/img/favicon.ico']" position="replace">
+            <link rel="shortcut icon" href="/sgeede_rebrand/static/src/img/fav.png" type="image/x-icon"/>
+        </xpath>
+    </template>
+
+</odoo>

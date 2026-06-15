@@ -1,0 +1,417 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_base_res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">xf.base.res.config.settings.view.form</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Xingfloors Configuration" string="Xingfloors Configuration" name="xingfloor_custom" logo="/xingfloor_custom/static/description/icon.png">
+                    <h2>Xingfloors Configuration</h2>
+                    <block title="Security" name="xf_security_config_container">
+                        <setting id="xf_token_config">
+                            <label for="xf_vital_signature_file_upload" string="Signature File Upload" />
+                            <br />
+                            <field name="xf_vital_signature_file_upload" password="True" />
+                            <br />
+                            <label for="xf_vital_signature_token" string="Signature Access Token" />
+                            <br />
+                            <field name="xf_vital_signature_token" password="True" />
+                            <br />
+                            <label for="xf_vital_signature_refresh_token" string="Signature Refresh Token" />
+                            <br />
+                            <field name="xf_vital_signature_refresh_token" password="True" />
+                            <br />
+                            <span>
+                                <span class="text-warning">
+                                    Warning:
+                                </span>
+                                Generate Token action will cause all system users to be logged out </span>
+                            <br />
+                            <br />
+                            <button name="set_signature_token" type="object" string="Generate Token" />
+                        </setting>
+                        <setting id="xf_sales_namecard_security_setting">
+                            <br />
+                            <field name="xf_sales_namecard_security"/>
+                            <label for="xf_sales_namecard_security" string="Sales Only Allowed to See Their Namecard Company"/>
+                        </setting>
+                    </block>
+                    <block title="Sales" name="xf_sales_config">
+                        <setting id="xf_team_config">
+                            <span class="text-muted">This product used for auto fill in delivery and
+                                installation product on sales lines</span>
+                            <br />
+                            <label for="xf_installation_product_tmpl_id" string="Installation Product" />
+                            <br />
+                            <field name="xf_installation_product_tmpl_id" options="{'no_quick_create': True, 'no_create_edit' : True}" />
+                            <br />
+                            <br />
+                            <label for="xf_supply_product_tmpl_id" string="Supply Product" />
+                            <br />
+                            <field name="xf_supply_product_tmpl_id" options="{'no_quick_create': True, 'no_create_edit' : True}" />
+                            <br/>
+                            <br />
+                            <br />
+                            <field name="xf_use_installationdate_validation"/>
+                            <label for="xf_use_installationdate_validation" string="Configuration to activate installation date validation" />
+                            <br />
+                            <field name="xf_is_mandatory_floor_plan" />
+                            <label for="xf_is_mandatory_floor_plan" string="Configuration to activate floor plan validation" />
+                            <br />
+                            <field name="xf_sales_penalty_validation" />
+                            <label for="xf_sales_penalty_validation" string="Configuration to activate sales penalty validation" />
+                            <br />
+                            <field name="xf_activate_stock_forecast_validation" />
+                            <label for="xf_activate_stock_forecast_validation" string="Configuration to activate stock forecast validation" />
+                            <br />
+                            <field name="xf_activate_credit_limit_validation" />
+                            <label for="xf_activate_credit_limit_validation" string="Configuration to activate credit limit validation" />
+                            <br />
+                            <field name="xf_activate_less_pricelist_validation" />
+                            <label for="xf_activate_less_pricelist_validation" string="Configuration to activate less pricelist validation" />
+                            <br />
+                        </setting>
+
+                        <setting id="xf_delivery_fee_config">
+                            <span class="text-muted">This product and amount used for auto fill in
+                                delivery fee in sales lines</span>
+                            <br />
+                            <label for="xf_delivery_fee_product_id" string="Product" />
+                            <br />
+                            <field name="xf_delivery_fee_product_id" options="{'no_quick_create': True, 'no_create_edit' : True}" />
+                            <br />
+                            <br />
+                            <label for="xf_delivery_fee" string="Maximum Amount" />
+                            <br />
+                            <field name="xf_delivery_fee" />
+                            <br />
+                            <br />
+                            <label for="xf_delivery_amount" string="Default Amount" />
+                            <br />
+                            <field name="xf_delivery_amount"/>
+                        </setting>
+
+                        <setting id="xf_touchup_config">
+                            <span class="text-muted">This configuration for setup touch up product</span>
+                            <br />
+                            <label for="xf_touchup_product_id" string="Product" />
+                            <br />
+                            <field name="xf_touchup_product_id" options="{'no_quick_create': True, 'no_create_edit' : True}" />
+                            <br />
+                            <br />
+                            <label for="xf_touchup_amount" string="Default Amount" />
+                            <br />
+                            <field name="xf_touchup_amount" />
+                            <br />
+                            <label for="xf_touchup_minimum_amount" string="Minimum Amount" />
+                            <br />
+                            <field name="xf_touchup_minimum_amount" />
+                            <br />
+                            <br />
+                            <label for="xf_touch_up_range" string="Range" />
+                            <br />
+                            <div class="oe_inline">
+                                <field name="xf_touch_up_range" />
+                                <span class="oe_inline">Days</span>
+                            </div>
+                        </setting>
+
+                        <setting id="xf_repair_config">
+                            <span class="text-muted">This configuration for setup repair product</span>
+                            <br />
+                            <label for="xf_repair_product_id" string="Product" />
+                            <br />
+                            <field name="xf_repair_product_id" options="{'no_quick_create': True, 'no_create_edit' : True}" />
+                            <br />
+                            <br />
+                            <label for="xf_repair_amount" string="Default Amount" />
+                            <br />
+                            <field name="xf_repair_amount" />
+                            <br />
+                            <label for="xf_repair_minimum_amount" string="Minimum Amount" />
+                            <br />
+                            <field name="xf_repair_minimum_amount" />
+                            <br/>
+                            <br/>
+                            <span class="text-muted">Configuration for repair supply install type</span>
+                            <br/>
+                            <label for="xf_base_price_supply_install_repair" string="Base Price" />
+                            <br/>
+                            <field name="xf_base_price_supply_install_repair" />
+                        </setting>
+                        
+                        <setting id="xf_rejected_work_permit_config">
+                            <span class="text-muted">This configuration for setup rejected work permit product</span>
+                            <br/>
+                            <label for="xf_rejected_work_permit_product_id" string="Product"/>
+                            <br/>
+                            <field name="xf_rejected_work_permit_product_id" options="{'no_quick_create': True, 'no_create_edit': True}"></field>
+                            <br/>
+                            <label for="xf_rejected_work_permit_amount" string="Amount"/>
+                            <br/>
+                            <field name="xf_rejected_work_permit_amount" options="{'no_quick_create': True, 'no_create_edit': True}"></field>
+                        </setting>
+
+                        <setting id="xf_rubbish_task_config">
+                            <span class="text-muted">This configuration for setup labour product</span>
+                            <br/>
+                            <label for="xf_rubbish_task_product_id" string="Product"/>
+                            <br/>
+                            <field name="xf_rubbish_task_product_id" options="{'no_quick_create': True, 'no_create_edit': True}"></field>
+                            <br/>
+                            <label for="xf_rubbish_task_amount" string="Amount"/>
+                            <br/>
+                            <field name="xf_rubbish_task_amount" options="{'no_quick_create': True, 'no_create_edit': True}"></field>
+                        </setting>
+
+                        <setting id="xf_default_driver_config">
+                            <span class="text-muted">This will changed default value for Surveyor, Driver, and Installer in Sales Order</span>
+                            <br />
+                            <label for="xf_get_default_surveyor_user_id" string="Default Surveyor" />
+                            <br />
+                            <field name="xf_get_default_surveyor_user_id" options="{'no_quick_create': True, 'no_create_edit' : True}" domain="[('xf_user_type_ids.type', 'in', ['surveyor'])]" />
+                            <br />
+                            <label for="xf_get_default_driver_user_id" string="Default Driver" />
+                            <br />
+                            <field name="xf_get_default_driver_user_id" options="{'no_quick_create': True, 'no_create_edit' : True}" domain="[('xf_user_type_ids.type', 'in', ['driver'])]" />
+                            <br />
+                            <label for="xf_get_default_helper_user_ids" string="Default Helper" />
+                            <br />
+                            <field name="xf_get_default_helper_user_ids" options="{'no_quick_create': True, 'no_create_edit' : True}" domain="[('xf_user_type_ids.type', 'in', ['driver'])]" />
+                            <br />
+                            <label for="xf_get_default_installer_user_id" string="Default Installer" />
+                            <br />
+                            <field name="xf_get_default_installer_user_id" options="{'no_quick_create': True, 'no_create_edit' : True}" domain="[('xf_user_type_ids.type', 'in', ['installer'])]" />
+                        </setting>
+
+                        <setting id="xf_default_max_daily_config">
+                            <span class="text-muted">This will changed default max value for installation and delivery created from Sales Order</span>
+                            <br />
+                            <label for="xf_max_daily_deliveries" string="Default Maximum Daily Delivery" />
+                            <br />
+                            <field name="xf_max_daily_deliveries" />
+                            <br />
+                            <label for="xf_max_daily_installations" string="Default Maximum Daily Installation" />
+                            <br />
+                            <field name="xf_max_daily_installations"/>
+                            <br />
+                            <label for="xf_max_site_survey" string="Default Maximum Daily Site Survey" />
+                            <br />
+                            <field name="xf_max_site_survey"/>
+                        </setting>
+
+                        <setting id="xf_remark_format_config">
+                            <span class="text-muted">This configuration used for set default remark format</span>
+                            <br />
+                            <label for="xf_remark_format_for_prepare" string="Prepare Format" />
+                            <br />
+                            <field name="xf_remark_format_for_prepare" />
+                            <br />
+                        </setting>
+
+                        <setting id="xf_sales_auto_price_unit_config">
+                            <span class="text-muted">This will use Product Sales Price as default</span>
+                            <br />
+                            <field name="xf_sales_auto_price_unit" />
+                            <label for="xf_sales_auto_price_unit" string="Sales Auto Price Unit" />
+                        </setting>
+
+                        <setting id="xf_soft_reservation_config">
+                            <span class="text-muted">Set the cut-off date for Soft Reservation validation</span>
+                            <br />
+                            <label for="xf_soft_reservation_cutoff_date" string="Soft Reservation Cut-off Date" />
+                            <br />
+                            <field name="xf_soft_reservation_cutoff_date" />
+                        </setting>
+                    </block>
+                    <block title="Installation" name="xf_installation_config_container">
+                        <setting id="xf_installation_config">
+                            <field name="xf_material_usage_validation" />
+                        </setting>
+                        <setting id="xf_installer_admin">
+                            <field name="xf_installer_admin" />
+                        </setting>
+                        <setting id="xf_contractor_internal_and_external">
+                            <field name="xf_contractor_internal_and_external" />
+                        </setting>
+                    </block>
+                    <block title="Access Right" name="xf_access_right_config">
+                        <setting id="xf_portal_user">
+                            <field name="xf_activate_portal_user"/>
+                        </setting>
+                        <setting id="xf_verification_contact">
+                            <field name="xf_activate_verification_contact"/>
+                        </setting>
+                    </block>
+                    <block title="Accounting" name="xf_accounting_config">
+                        <setting id="xf_account_config">
+<!--                             <span class="text-muted">The selected account will be automatically assigned to the payable field of new customers.</span>
+                            <br />
+                            <label for="xf_account_payable_id" string="Account Payable" />
+                            <br />
+                            <field name="xf_account_payable_id" options="{'no_quick_create': True, 'no_create_edit' : True}" />
+                            <br />
+                            <br />
+                            <span class="text-muted">The selected account will be automatically assigned to the receivable field of new customers.</span>
+                            <br />
+                            <label for="xf_account_receivable_id" string="Account Receivable" />
+                            <br />
+                            <field name="xf_account_receivable_id" options="{'no_quick_create': True, 'no_create_edit' : True}" />
+                            <br />
+                            <br /> -->
+                            <label for="xf_default_followup_email_template_id" string="Default Followup Email Template" />
+                            <field name="xf_default_followup_email_template_id" options="{'no_quick_create': True, 'no_create_edit' : True}" />
+                        </setting>
+                        <setting id="xf_credit_limit_config">
+                            <span class="text-muted">This amount to auto fill credit limit when create new contact</span>
+                            <br/>
+                            <label for="xf_person_credit_limit" string="Individual Credit Limit"/>
+                            <br/>
+                            <field name="xf_person_credit_limit"></field>
+                            <br/>
+                            <label for="xf_company_credit_limit" string="Company Credit Limit"/>
+                            <br/>
+                            <field name="xf_company_credit_limit"></field>
+                            <br/>
+                            <br/>
+                        </setting>
+                        <setting id="xf_rebate_config">
+                            <span class="text-muted">The selected payment term will be assigned to the payment term field of new customer with the company type "Individual" </span>
+                            <br/>
+                            <label for="xf_person_payment_term_id" string="Individual Payment Term"/>
+                            <br/>
+                            <field name="xf_person_payment_term_id" options="{'no_quick_create': True, 'no_create_edit': True}"></field>
+                            <br/>
+                            <br/>
+                            <span class="text-muted">The selected payment term will be assigned to the payment term field of new customer with the company type "Company" </span>
+                            <br/>
+                            <label for="xf_company_payment_term_id" string="Company Payment Term"/>
+                            <br/>
+                            <field name="xf_company_payment_term_id" options="{'no_quick_create': True, 'no_create_edit': True}"></field>
+                            <br/>
+                            <br/>
+                            <span class="text-muted">The selected payment term should be 'Immediate Payment' to ensure smooth system operation without errors.</span>
+                            <br/>
+                            <label for="xf_default_immediate_payment_term_id" string="Default Immediate Payment Term"/>
+                            <br/>
+                            <field name="xf_default_immediate_payment_term_id" options="{'no_quick_create': True, 'no_create_edit': True}"></field>
+                            <br/>
+                            <br/>
+                            <!-- <label for="xf_rebate_account_id" string="Default Rebate Account"/>
+                            <br/>
+                            <field name="xf_rebate_account_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                            <br/>
+                            <br/>
+                            <span class="text-muted">This configuration is use to set discount account for invoice from sponsor order.</span>
+                            <br/>
+                            <label for="xf_sponsor_order_discount_account_label" string="Discount Label"></label>
+                            <br/>
+                            <field name="xf_sponsor_order_discount_account_label" can_create="False" can_write="False"/>
+                            <br/>
+                            <br/>
+                            <label for="xf_sponsor_order_discount_account_id" string="Discount Account"></label>
+                            <br/>
+                            <field name="xf_sponsor_order_discount_account_id" can_create="False" can_write="False"/> -->
+                        </setting>
+                        <!-- <setting id="xf_account_journal_config">
+                            <span class="text-muted">This configuration is use to get the right account journal for each order type.</span>
+                            <br/>
+                            <div class="content-group">
+                                <div class="row mt8">
+                                    <label for="xf_topup_journal_id" class="col-lg-5 o_light_label"/>
+                                    <field name="xf_topup_journal_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="xf_touchup_journal_id" class="col-lg-5 o_light_label"/>
+                                    <field name="xf_touchup_journal_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="xf_repair_journal_id" class="col-lg-5 o_light_label"/>
+                                    <field name="xf_repair_journal_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="xf_sponsor_journal_id" class="col-lg-5 o_light_label"/>
+                                    <field name="xf_sponsor_journal_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="xf_exchange_journal_id" class="col-lg-5 o_light_label"/>
+                                    <field name="xf_exchange_journal_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                                </div>
+                            </div>
+                        </setting> -->
+                        <setting id="xf_trip_fee_config">
+                            <div class="content-group">
+                                <span class="text-muted">Labour &amp; Trip Fee Configuration.</span><br/><br/>
+                                <field name="xf_activate_labour_fee_by_uom"/>
+                                <label for="xf_activate_labour_fee_by_uom" string="Activate Labour Fee by UoM"/>
+                                <br/>
+                                <div class="row mt8">
+                                    <label for="xf_default_journal_entry_id" string="Default Journal"/>
+                                    <field name="xf_default_journal_entry_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="xf_trip_fee" string="Trip Fee"/>
+                                    <br/>
+                                    <field name="xf_trip_fee"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="xf_touchup_trip_fee" string="Touch Up Trip Fee"/>
+                                    <br/>
+                                    <field name="xf_touchup_trip_fee"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="xf_trip_fee_cogs_account_id" string="Trip Fee COGS Account"/>
+                                    <br/>
+                                    <field name="xf_trip_fee_cogs_account_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="xf_trip_fee_account_id" string="Trip Fee Account"/>
+                                    <field name="xf_trip_fee_account_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="xf_labour_fee_account_id" string="Labour Fee Account"/>
+                                    <field name="xf_labour_fee_account_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="xf_labour_fee_cogs_account_id" string="Labour Fee COGS Account"/>
+                                    <field name="xf_labour_fee_cogs_account_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="File Upload" name="xf_file_upload_config_container">
+                        <setting id="xf_token_config">
+                            <label for="xf_file_upload_memory_percentage" string="Upload Limit Percentage" />
+                            <br />
+                            <div class="o_row">
+                                <field name="xf_file_upload_memory_percentage"/><span>%</span>
+                            </div>
+                            <br />
+                            <label for="xf_file_upload_memory_mb" string="Upload Limit Megabytes" />
+                            <br />
+                            <div class="o_row">
+                                <field name="xf_file_upload_memory_mb"/><span>MB</span>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Site Survey" name="xf_site_survey_config_container">
+                        <setting id="xf_token_config">
+                            <label for="xf_file_upload_memory_mb" string="Mobile Site Survey Default Customer" />
+                            <br />
+                            <div class="o_row">
+                                <field name="xf_default_site_survey_customer_id"/>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+            <!-- <xpath expr="//form//app[@name='account']" position="inside">
+                <div class="row mt-8">
+                    <label for="xf_sponsor_order_discount_account_id" class="col-lg-5 o_light_label" string="Customer Invoices (Sponsor Order)"></label>
+                    <field name="xf_sponsor_order_discount_account_id" can_create="False" can_write="False"/>
+                </div>
+            </xpath> -->
+        </field>
+    </record>
+</odoo>

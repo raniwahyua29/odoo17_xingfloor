@@ -1,0 +1,527 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="xf_soa_report_document" name="SOA Report Data">
+        <style>
+            
+        </style>
+        <div class="page">
+            <table width="100%">
+                <tr>
+                    <td width="100%" style="font-weight: bold; text-align: center;">
+                        <span t-esc="doc.company_id.xf_report_xlsx_header"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td width="100%" style="font-weight: bold; text-align: center; padding-bottom: 0; padding-top: 1rem;">
+                        <span style="font-size: 20px !important;" t-esc="doc.company_id.xf_soa_report_xlsx_details"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td width="100%" style="text-align: center; font-size: 13px; padding-top: 0;"><span>View Detail</span></td>
+                </tr>
+                <tr>
+                    <td width="100%" style="text-align: center; font-size: 13px;">
+                        <span>From Date</span>
+                        [<span t-esc="doc.start_date.strftime('%d/%m%Y')"/>]
+                        <span>To</span>
+                        [<span t-esc="doc.end_date.strftime('%d/%m%Y')"/>]
+                    </td>
+                </tr>
+            </table>
+            <table class="table table-striped pt-5" width="100%">
+                <thead>
+                    <th width="6%" style="vertical-align: bottom; font-size: 13px; font-weight: bold; text-align: left;">Date</th>
+                    <th width="13%" style="vertical-align: bottom; font-size: 13px; font-weight: bold; text-align: left;">Bill No.</th>
+                    <th width="18%" style="vertical-align: bottom; font-size: 13px; font-weight: bold; text-align: left;">Description</th>
+                    <th width="6%" style="vertical-align: bottom; font-size: 13px; font-weight: bold; text-align: left;">Due Date</th>
+                    <th width="7%" style="vertical-align: bottom; font-size: 13px; font-weight: bold; text-align: left;">Agent</th>
+                    <th width="10%" style="vertical-align: bottom; font-size: 13px; font-weight: bold; text-align: right;">Bill Amount</th>
+                    <th width="10%" style="vertical-align: bottom; font-size: 13px; font-weight: bold; text-align: right;">C/N</th>
+                    <th width="10%" style="vertical-align: bottom; font-size: 13px; font-weight: bold; text-align: right;">Previously Paid</th>
+                    <th width="10%" style="vertical-align: bottom; font-size: 13px; font-weight: bold; text-align: right;">Current Payment</th>
+                    <th width="10%" style="vertical-align: bottom; font-size: 13px; font-weight: bold; text-align: right;">Outstanding Balance</th>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="10">
+                            <div style="border-top: 1px solid black; padding-bottom: 0.5rem;" class="w-100"/>
+                            
+                        </td>
+                    </tr>
+                    <t t-if="doc.report_type == 'summary'">
+                        <t t-set="datas" t-value="doc._get_soa_values()"/>
+                        <t t-foreach="datas.items()" t-as="item">
+                            <t t-set="customer_invoices" t-value="item[1]"/>
+                            <t t-if="customer_invoices">
+                                <t t-set="customer_code" t-value="customer_invoices[0]['customer_code']"/>
+                                <t t-set="currency_name" t-value="customer_invoices[0]['currency_id']"/>
+                                <tr>
+                                    <td width="6%" style="vertical-align: center; font-size: 12px; font-weight: bold; text-align: left;">
+                                        <span t-esc="customer_code"/>
+                                    </td>
+                                    <td width="50%" colspan="4" style="vertical-align: center; font-size: 12px; font-weight: bold; text-align: left;">
+                                        <span t-esc="item[0]"/>
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; font-weight: bold; text-align: right;">
+                                        <span t-esc="currency_name"/>
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; font-weight: bold; text-align: right;">
+                                        <span t-esc="currency_name"/>
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; font-weight: bold; text-align: right;">
+                                        <span t-esc="currency_name"/>
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; font-weight: bold; text-align: right;">
+                                        <span t-esc="currency_name"/>
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; font-weight: bold; text-align: right;">
+                                        <span t-esc="currency_name"/>
+                                    </td>
+                                </tr>
+                                <t t-set="total_bill" t-value="0"/>
+                                <t t-set="total_cn" t-value="0"/>
+                                <t t-set="total_paid" t-value="0"/>
+                                <t t-set="total_payment" t-value="0"/>
+                                <t t-set="total_oustanding" t-value="0"/>
+                                <t t-foreach="customer_invoices" t-as="get_total">
+                                    <t t-set="total_bill" t-value="total_bill + float(get_total['amount'])"/>
+                                    <t t-set="total_cn" t-value="total_cn + float(get_total['cn'])"/>
+                                    <t t-set="total_paid" t-value="total_paid + float(get_total['current_paid'])"/>
+                                    <t t-set="total_payment" t-value="total_payment + float(get_total['payment_amount'])"/>
+                                    <t t-set="total_oustanding" t-value="total_oustanding +float(get_total['balance'])"/>
+                                </t>
+
+                                <t t-foreach="customer_invoices" t-as="line">
+                                    <tr style="height: 2rem;">
+                                        <td width="6%" style="vertical-align: middle; font-size: 12px; text-align: left;">
+                                            <span t-esc="line['invoice_date']"/>
+                                        </td>
+                                        <td width="13%" style="vertical-align: middle; font-size: 12px; text-align: center; border-left: 1px solid black;">
+                                            <span t-esc="line['name']"/>
+                                        </td>
+                                        <td width="18%" style="vertical-align: middle; font-size: 12px; text-align: left;">
+                                            <span t-esc="line['description']"/>
+                                        </td>
+                                        <td width="6%" style="vertical-align: middle; font-size: 12px; text-align: left;">
+                                            <span t-esc="line['invoice_date_due']"/>
+                                        </td>
+                                        <td width="7%" style="vertical-align: middle; font-size: 12px; text-align: left;">
+                                            <span t-esc="line['agent']"/>
+                                        </td>
+                                        <td width="10%" style="vertical-align: middle; font-size: 12px; text-align: right;">
+                                            <span t-esc="'{:,.2f}'.format(line['amount'])"/>
+                                        </td>
+                                        <td width="10%" style="vertical-align: middle; font-size: 12px; text-align: right;">
+                                            <span t-esc="'{:,.2f}'.format(line['cn'])"/>
+                                        </td>
+                                        <td width="10%"  style="vertical-align: middle; font-size: 12px; text-align: right;">
+                                            <span t-esc="'{:,.2f}'.format(line['current_paid'])"/>
+                                        </td>
+                                        <td width="10%" style="vertical-align: middle; font-size: 12px; text-align: right;">
+                                            <span t-esc="'{:,.2f}'.format(line['payment_amount'])"/>
+                                        </td>
+                                        <td width="10%" style="vertical-align: middle; font-size: 12px; text-align: right;">
+                                            <span t-esc="'{:,.2f}'.format(line['balance'])"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <tr style="margin-top: 3rem !important;">
+                                    <td colspan="10" style="vertical-align: center; font-size: 12px; text-align: left; border-bottom: 1px dashed black;" width="100%"/>
+                                </tr>
+                                <tr style="margin-top: 3rem !important;">
+                                    <td width="50%" colspan="5" style="vertical-align: center; font-size: 12px; text-align: left;">
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; text-align: right;">
+                                        <span t-esc="'{:,.2f}'.format(total_bill)"/>
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; text-align: right;">
+                                        <span t-esc="'{:,.2f}'.format(total_cn)"/>
+                                    </td>
+                                    <td width="10%"  style="vertical-align: center; font-size: 12px; text-align: right;">
+                                        <span t-esc="'{:,.2f}'.format(total_paid)"/>
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; text-align: right;">
+                                        <span t-esc="'{:,.2f}'.format(total_payment)"/>
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; text-align: right;">
+                                        <span t-esc="'{:,.2f}'.format(total_oustanding)"/>
+                                    </td>
+                                </tr>
+                                <tr style="margin-top: 3rem !important;">
+                                    <td colspan="10" style="vertical-align: center; font-size: 12px; text-align: left; padding-bottom: 1rem;" width="100%"/>
+                                </tr>
+                            </t>
+                        </t>
+                    </t>
+                    <t t-else="">
+                        <t t-set="datas" t-value="doc._get_soa_salesperson_values()"/>
+                        <t t-foreach="datas.items()" t-as="item">
+                            <t t-set="customer_invoices" t-value="item[1]"/>
+                            <t t-if="customer_invoices">
+                                <t t-set="customer_code" t-value="customer_invoices[0]['customer_code']"/>
+                                <t t-set="currency_name" t-value="customer_invoices[0]['currency_id']"/>
+                                <tr>
+                                    <td width="6%" style="vertical-align: center; font-size: 12px; font-weight: bold; text-align: left;">
+                                        <span t-esc="customer_code"/>
+                                    </td>
+                                    <td width="50%" colspan="4" style="vertical-align: center; font-size: 12px; font-weight: bold; text-align: left;">
+                                        <span t-esc="item[0]"/>
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; font-weight: bold; text-align: right;">
+                                        <span t-esc="currency_name"/>
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; font-weight: bold; text-align: right;">
+                                        <span t-esc="currency_name"/>
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; font-weight: bold; text-align: right;">
+                                        <span t-esc="currency_name"/>
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; font-weight: bold; text-align: right;">
+                                        <span t-esc="currency_name"/>
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; font-weight: bold; text-align: right;">
+                                        <span t-esc="currency_name"/>
+                                    </td>
+                                </tr>
+                                <t t-set="total_bill" t-value="0"/>
+                                <t t-set="total_cn" t-value="0"/>
+                                <t t-set="total_paid" t-value="0"/>
+                                <t t-set="total_payment" t-value="0"/>
+                                <t t-set="total_oustanding" t-value="0"/>
+                                <t t-foreach="customer_invoices" t-as="get_total">
+                                    <t t-set="total_bill" t-value="total_bill + float(get_total['amount'])"/>
+                                    <t t-set="total_cn" t-value="total_cn + float(get_total['cn'])"/>
+                                    <t t-set="total_paid" t-value="total_paid + float(get_total['current_paid'])"/>
+                                    <t t-set="total_payment" t-value="total_payment + float(get_total['payment_amount'])"/>
+                                    <t t-set="total_oustanding" t-value="total_oustanding +float(get_total['balance'])"/>
+                                </t>
+
+                                <t t-foreach="customer_invoices" t-as="line">
+                                    <tr style="height: 2rem;">
+                                        <td width="6%" style="vertical-align: middle; font-size: 12px; text-align: left;">
+                                            <span t-esc="line['invoice_date']"/>
+                                        </td>
+                                        <td width="13%" style="vertical-align: middle; font-size: 12px; text-align: center; border-left: 1px solid black;">
+                                            <span t-esc="line['name']"/>
+                                        </td>
+                                        <td width="18%" style="vertical-align: middle; font-size: 12px; text-align: left;">
+                                            <span t-esc="line['description']"/>
+                                        </td>
+                                        <td width="6%" style="vertical-align: middle; font-size: 12px; text-align: left;">
+                                            <span t-esc="line['invoice_date_due']"/>
+                                        </td>
+                                        <td width="7%" style="vertical-align: middle; font-size: 12px; text-align: left;">
+                                            <span t-esc="line['agent']"/>
+                                        </td>
+                                        <td width="10%" style="vertical-align: middle; font-size: 12px; text-align: right;">
+                                            <span t-esc="'{:,.2f}'.format(line['amount'])"/>
+                                        </td>
+                                        <td width="10%" style="vertical-align: middle; font-size: 12px; text-align: right;">
+                                            <span t-esc="'{:,.2f}'.format(line['cn'])"/>
+                                        </td>
+                                        <td width="10%"  style="vertical-align: middle; font-size: 12px; text-align: right;">
+                                            <span t-esc="'{:,.2f}'.format(line['current_paid'])"/>
+                                        </td>
+                                        <td width="10%" style="vertical-align: middle; font-size: 12px; text-align: right;">
+                                            <span t-esc="'{:,.2f}'.format(line['payment_amount'])"/>
+                                        </td>
+                                        <td width="10%" style="vertical-align: middle; font-size: 12px; text-align: right;">
+                                            <span t-esc="'{:,.2f}'.format(line['balance'])"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <tr style="margin-top: 3rem !important;">
+                                    <td colspan="10" style="vertical-align: center; font-size: 12px; text-align: left; border-bottom: 1px dashed black;" width="100%"/>
+                                </tr>
+                                <tr style="margin-top: 3rem !important;">
+                                    <td width="50%" colspan="5" style="vertical-align: center; font-size: 12px; text-align: left;">
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; text-align: right;">
+                                        <span t-esc="'{:,.2f}'.format(total_bill)"/>
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; text-align: right;">
+                                        <span t-esc="'{:,.2f}'.format(total_cn)"/>
+                                    </td>
+                                    <td width="10%"  style="vertical-align: center; font-size: 12px; text-align: right;">
+                                        <span t-esc="'{:,.2f}'.format(total_paid)"/>
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; text-align: right;">
+                                        <span t-esc="'{:,.2f}'.format(total_payment)"/>
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; text-align: right;">
+                                        <span t-esc="'{:,.2f}'.format(total_oustanding)"/>
+                                    </td>
+                                </tr>
+                                <tr style="margin-top: 3rem !important;">
+                                    <td colspan="10" style="vertical-align: center; font-size: 12px; text-align: left; padding-bottom: 1rem;" width="100%"/>
+                                </tr>
+                            </t>
+                        </t>
+                    </t>
+                </tbody>
+            </table>
+        </div>
+        <div class="footer">
+            <table width="100%" style="border: 0px solid white;">
+                <tr>
+                    <td width="50%">
+                        <t t-set="print_date" t-value="doc.today_date.strftime('%d/%m/%Y')"/>
+                        <span style="font-size: 12px; vertical-align: middle; text-align: left;">Printed on </span>
+                        <span style="font-size: 12px; vertical-align: middle; text-align: left;" t-esc="print_date"/>
+                    </td>
+                    <td style="text-align: right; font-size: 12px; font-weight: bold;" width="50%">
+                        <p>Page <span class="page" /></p>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </template>
+
+    <template id="xf_partner_soa_report_document" name="SOA Report Data">
+        <t t-call="web.basic_layout">
+            <style>
+                @font-face {
+                    font-family: Arial;
+                    src: url('/xingfloor_custom/static/src/font/times.ttf') format("truetype");
+                }
+            </style>
+            <t t-if="doc.partner_ids">
+                <t t-set="total_balance" t-value="0"/>
+                <t t-set="count_page" t-value="0"/>
+                <t t-foreach="doc.partner_ids" t-as="partner">
+                    <t t-set="row_count" t-value="0"/>
+                    <t t-set="lines" t-value="doc._get_lines(partner)"/>
+                    <t t-set="values" t-value="lines['value']"/>
+                    <t t-set="total_balance" t-value="lines['total_balance']"/>
+                    <t t-set="range1" t-value="lines['more_than_150_days']"/>
+                    <t t-set="range2" t-value="lines['121_to_150_days']"/>
+                    <t t-set="range3" t-value="lines['91_to_120_days']"/>
+                    <t t-set="range4" t-value="lines['61_to_90_days']"/>
+                    <t t-set="range5" t-value="lines['31_to_60_days']"/>
+                    <t t-set="range6" t-value="lines['current']"/>
+                    <t t-set="count_page" t-value="count_page + 1"/>
+                    <div class="page">
+                        <div class="row">
+                            <table width="100%" style="border: 0px solid white;">
+                                <tr>
+                                    <td width="65%" style="text-align: center; vertical-align: bottom; font-size: 22px; font-weight: bold;;">
+                                        <b>XING TEK FLOORING PTE LTD</b>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div style="padding-top: 0.5rem;"/>
+                        <t t-if="doc.company_id and doc.company_id.xf_report_header and doc.company_id.xf_report_header_logo">
+                            <table width="100%" style="border: 0px solid white; font-size:12px;">
+                                <tr>
+                                    <td style="text-align: center;">
+                                        <span t-esc="doc.company_id.vat"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center;">
+                                        <span t-esc="doc.company_id.street"/>,
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center;">
+                                        <span t-esc="doc.company_id.street2"/>.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center;">
+                                        Tel No. : <span t-esc="doc.company_id.phone"/> 
+                                    </td>
+                                </tr>
+                            </table>
+                        </t>
+                        <t t-else="">
+                            
+                        </t>
+
+                        <div style="padding-top: 1rem;"/>
+                        <table width="100%" style="border: 0px solid white;">
+                            <tr>
+                                <td width="70%" style="line-height: 1.4; font-family: 'Times';">
+                                    <span style="font-size: 18px; font-weight: bold;"> 
+                                        <t t-esc="partner.name"/>
+                                    </span><br/>
+                                    <span style="font-size: 12px;">
+                                        <t t-if="partner.street">
+                                            <t t-esc="partner.street"/><br/>
+                                        </t>
+                                        <t t-if="partner.street2">
+                                            <t t-esc="partner.street2"/><br/>
+                                        </t>
+                                        <t t-if="partner.country_id">
+                                            <t t-esc="partner.country_id.name"/>
+                                        </t>
+                                        <t t-if="partner.zip">
+                                            &#160;<t t-esc="partner.zip"/>
+                                        </t>
+                                    </span>
+                                </td>
+                                <td width="30%" style="font-size: 18px; font-weight: bold; text-align: right !important; vertical-align: top !important; font-family: 'Times';">STATEMENT OF ACCOUNT
+                                </td>
+                            </tr>
+                        </table>
+                        <br/>
+                        <br/>
+                        <table width="100%" style="border: 0px solid white; font-size: 12px; margin-bottom: 0.5rem;">
+                            <tr style="height: 25px;">
+                                <td width="55%" style="text-align: center;"></td>
+                                <td width="10%" style="text-align: center;">TERM</td>
+                                <td width="12%" style="text-align: center;">MONTH</td>
+                                <td width="8%" style="text-align: center;">PAGE</td>
+                                <td width="9%" style="text-align: center;">DATE</td>
+                            </tr>
+                            <tr style="height: 25px;">
+                                <t t-set="end_date" t-value="doc.end_date.strftime('%d/%m/%Y')"/>
+                                <t t-if="doc.date">
+                                    <t t-set="end_date" t-value="doc.date.strftime('%d/%m/%Y')"/>
+                                </t>
+                                <t t-set="month" t-value="doc.end_date.strftime('%b %Y')"/>
+                                <td width="55%" style="text-align: center;"><t t-esc="partner.customer_code"/></td>
+                                <td width="10%" style="text-align: center;"><t t-esc="partner.property_payment_term_id.name"/></td>
+                                <td width="12%" style="text-align: center;"><t t-esc="month"/></td>
+                                <td width="8%" style="text-align: center;"><t t-esc="count_page"/></td>
+                                <td width="9%" style="text-align: center;"><t t-esc="end_date"/></td>
+                            </tr>
+                        </table>
+                        <table width="100%" style="border: 0px solid white; font-size: 12px;">
+                            <thead>
+                                <tr style="border-top: 1px solid black; border-bottom: 1px solid black; height: 1.5rem;">
+                                    <th width="8%" style="font-family: 'Times'; text-align: left; font-weight: 400; vertical-align: middle;">DATE</th>
+                                    <th width="16%" style="font-family: 'Times'; text-align: left; font-weight: 400; vertical-align: middle;">REF NO.</th>
+                                    <th width="48%" style="font-family: 'Times'; text-align: left; font-weight: 400; vertical-align: middle;">DESCRIPTION</th>
+                                    <th style="font-family: 'Times'; text-align: right; font-weight: 400; vertical-align: middle;">DEBIT</th>
+                                    <th style="font-family: 'Times'; text-align: right; font-weight: 400; vertical-align: middle;">CREDIT</th>
+                                    <th style="font-family: 'Times'; text-align: right; font-weight: 400; vertical-align: middle;">BALANCE</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="height: 1.5rem;">
+                                    <td width="8%"></td>
+                                    <td width="16%"></td>
+                                    <td width="48%"></td>
+                                    <td style="font-family: 'Times'; text-align: right; vertical-align: middle;">
+                                        <t t-esc="doc.company_id.currency_id.name"/>
+                                    </td>
+                                    <td style="font-family: 'Times'; text-align: right; vertical-align: middle;">
+                                        <t t-esc="doc.company_id.currency_id.name"/>
+                                    </td>
+                                    <td style="font-family: 'Times'; text-align: right; vertical-align: middle;">
+                                        <t t-esc="doc.company_id.currency_id.name"/>
+                                    </td>
+                                </tr>
+                                <t t-foreach="values" t-as="line">
+                                    <tr style="height: 1.5rem; page-break-inside: avoid;">
+                                        <t t-set="row_count" t-value="row_count+1"/>
+                                        <td width="8%" style="font-family: 'Times'; text-align: left; vertical-align: middle;"><t t-esc="line['date']"/></td>
+                                        <td width="16%" style="font-family: 'Times'; text-align: left; vertical-align: middle;"><t t-esc="line['ref_no']"/></td>
+                                        <td width="48%" style="font-family: 'Times'; text-align: left; vertical-align: middle;"><t t-esc="line['description']"/></td>
+                                        <td style="font-family: 'Times'; text-align: right; vertical-align: middle;">
+                                            <t t-if="line['debit'] > 0">
+                                                <t t-esc="'{:,.2f}'.format(line['debit'])"/>
+                                            </t>
+                                            <t t-else="">
+                                                -
+                                            </t>
+                                        </td>
+                                        <td style="font-family: 'Times'; text-align: right; vertical-align: middle;">
+                                            <t t-if="line['credit'] > 0">
+                                                <t t-esc="'{:,.2f}'.format(line['credit'])"/>
+                                            </t>
+                                            <t t-else="">
+                                                -
+                                            </t>
+                                        </td>
+                                        <td style="font-family: 'Times'; text-align: right; vertical-align: middle;">
+                                            <t t-esc="'{:,.2f}'.format(line['balance'])"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                    <t t-if="row_count == 19">
+                        <div style="page-break-after: always;"/>
+                    </t>
+                    <t t-set="total_balance_str" t-value="doc._get_total_balance_string(total_balance)"/>
+                    <table style="border: 0px solid white; width: 100%;">
+                        <tr style="height: 3.5rem;">
+                            <td width="24%" style="border-bottom: 1px solid black; font-size: 12px; vertical-align: middle;">
+                                <b>SINGAPORE DOLLAR : </b>
+                            </td>
+                            <td width="74%" style="border-bottom: 1px solid black; font-size: 12px; vertical-align: middle;">
+                                <t t-esc="total_balance_str"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td width="100%" style="font-size: 12px; vertical-align: middle; text-align: right;">
+                                <t t-esc="'{:,.2f}'.format(total_balance)"/>
+                            </td>
+                        </tr>
+                    </table>
+                    <br/>
+                    <table width="90%" style="margin-left: auto; margin-right: auto; border: 0px solid white; font-size:12px;">
+                        <tr style="height: 2.5rem;">
+                            <td width="18%" style="border-top: 1px solid black; border-right: 1px solid black; border-bottom: 1px solid black; border-left: 1px solid black; text-align: right; vertical-align: middle; padding-right: 5px; font-family: 'Times'; white-space: nowrap;">> 150 DAYS</td>
+                            <td width="18%" style="border-top: 1px solid black; border-right: 1px solid black; border-bottom: 1px solid black; text-align: right; vertical-align: middle; padding-right: 5px; font-family: 'Times'; white-space: nowrap;">121 - 150 DAYS</td>
+                            <td width="18%" style="border-top: 1px solid black; border-right: 1px solid black; border-bottom: 1px solid black; text-align: right; vertical-align: middle; padding-right: 5px; font-family: 'Times'; white-space: nowrap;">91 - 120 DAYS</td>
+                            <td width="18%" style="border-top: 1px solid black; border-right: 1px solid black; border-bottom: 1px solid black; text-align: right; vertical-align: middle; padding-right: 5px; font-family: 'Times'; white-space: nowrap;">61 - 90 DAYS</td>
+                            <td width="14%" style="border-top: 1px solid black; border-right: 1px solid black; border-bottom: 1px solid black; text-align: right; vertical-align: middle; padding-right: 5px; font-family: 'Times'; white-space: nowrap;">31 - 60 DAYS</td>
+                            <td width="14%" style="border-top: 1px solid black; border-right: 1px solid black; border-bottom: 1px solid black; text-align: right; vertical-align: middle; padding-right: 5px; font-family: 'Times'; white-space: nowrap;">CURRENT</td>
+                        </tr>
+                        <tr style="height: 2.5rem;">
+                            <td width="18%" style="border-top: 1px solid black; border-right: 1px solid black; border-bottom: 1px solid black; border-left: 1px solid black; text-align: right; vertical-align: middle; padding-right: 5px; font-family: 'Times';">
+                                <t t-esc="'{:,.2f}'.format(range1)"/>
+                            </td>
+                            <td width="18%" style="border-top: 1px solid black; border-right: 1px solid black; border-bottom: 1px solid black; border-left: 1px solid black; text-align: right; vertical-align: middle; padding-right: 5px; font-family: 'Times';">
+                                <t t-esc="'{:,.2f}'.format(range2)"/>
+                            </td>
+                            <td width="18%" style="border-top: 1px solid black; border-right: 1px solid black; border-bottom: 1px solid black; border-left: 1px solid black; text-align: right; vertical-align: middle; padding-right: 5px; font-family: 'Times';">
+                                <t t-esc="'{:,.2f}'.format(range3)"/>
+                            </td>
+                            <td width="18%" style="border-top: 1px solid black; border-right: 1px solid black; border-bottom: 1px solid black; border-left: 1px solid black; text-align: right; vertical-align: middle; padding-right: 5px; font-family: 'Times';">
+                                <t t-esc="'{:,.2f}'.format(range4)"/>
+                            </td>
+                            <td width="14%" style="border-top: 1px solid black; border-right: 1px solid black; border-bottom: 1px solid black; border-left: 1px solid black; text-align: right; vertical-align: middle; padding-right: 5px; font-family: 'Times';">
+                                <t t-esc="'{:,.2f}'.format(range5)"/>
+                            </td>
+                            <td width="14%" style="border-top: 1px solid black; border-right: 1px solid black; border-bottom: 1px solid black; border-left: 1px solid black; text-align: right; vertical-align: middle; padding-right: 5px; font-family: 'Times';">
+                                <t t-esc="'{:,.2f}'.format(range6)"/>
+                            </td>
+                        </tr>
+                    </table>
+                    <div class="pt-3"/>
+                    <table width="100%" style="border: 0px solid white;">
+                        <tr>
+                            <td width="100%" style="font-size: 12px;">
+                                <p><t t-raw="(doc.company_id.xf_soa_note or '').replace('\n', '&lt;br/&gt;')"/></p>
+                            </td>
+                        </tr>
+                    </table>
+                    <div style="page-break-after: always;"/>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="xf_soa_pdf_report" name="SOA Report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="xingfloor_custom.xf_soa_report_document"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="xf_partner_soa_pdf_report" name="SOA Report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="xingfloor_custom.xf_partner_soa_report_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

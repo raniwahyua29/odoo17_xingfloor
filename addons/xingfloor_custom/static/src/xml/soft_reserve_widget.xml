@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="xingfloor_custom.SoftReservePopover" owl="1">
+        <div class="popover-body p-3" style="min-width: 300px;">
+            <h5 class="mb-3 text-center">Soft Reservation Status</h5>
+            <table class="table table-sm table-borderless">
+                <tbody>
+                    <t t-if="!props.record.data.soft_reservation_id">
+                        <tr>
+                            <td class="text-muted">Forecast Qty</td>
+                            <td class="text-end"><t t-esc="props.calcData.forecast_qty"/></td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">Effective Qty</td>
+                            <td class="text-end"><t t-esc="props.calcData.effective_qty"/></td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">Soft Reserve Qty</td>
+                            <td class="text-end"><t t-esc="props.calcData.soft_reserve_qty"/></td>
+                        </tr>
+                        <tr class="border-bottom">
+                            <td class="fw-bold">At Risk Qty</td>
+                            <td t-attf-class="text-end text-{{ props.calcData.at_risk_qty &lt; 0 ? 'danger' : 'success' }} fw-bold">
+                                <t t-esc="props.calcData.at_risk_qty"/>
+                            </td>
+                        </tr>
+                    </t>
+                    <t t-else="">
+                        <tr>
+                            <td class="fw-bold">Status</td>
+                            <td class="text-end">
+                                <span t-attf-class="badge text-bg-{{ props.calcData.status === 'Fully Enough' ? 'success' : (props.calcData.status === 'Partial Enough' ? 'warning' : 'danger') }}">
+                                    <t t-esc="props.calcData.status"/>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr class="border-bottom">
+                            <td class="fw-bold">At Risk Qty</td>
+                            <td t-attf-class="text-end text-{{ props.calcData.at_risk_qty &lt; 0 ? 'danger' : 'success' }} fw-bold">
+                                <t t-esc="props.calcData.at_risk_qty"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">Soft Reserve Qty</td>
+                            <td class="text-end"><t t-esc="props.calcData.soft_reserve_qty"/></td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">Effective Qty</td>
+                            <td class="text-end"><t t-esc="props.calcData.effective_qty"/></td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">Queue No.</td>
+                            <td class="text-end fw-bold text-info"><t t-esc="props.calcData.queue"/></td>
+                        </tr>
+                        <tr class="border-bottom">
+                            <td class="text-muted">Total Reserve Orders</td>
+                            <td class="text-end"><t t-esc="props.calcData.total_reserve_order"/></td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">Forecast Qty</td>
+                            <td class="text-end"><t t-esc="props.calcData.forecast_qty"/></td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">Incoming Qty</td>
+                            <td class="text-end"><t t-esc="props.calcData.incoming_qty"/></td>
+                        </tr>
+                        <tr t-if="props.calcData.eta">
+                            <td class="text-muted">ETA</td>
+                            <td class="text-end"><t t-esc="props.calcData.eta"/></td>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+        </div>
+    </t>
+
+    <t t-name="xingfloor_custom.SoftReserveWidget" owl="1">
+        <div class="o_field_widget" t-if="calcData and Object.keys(calcData).length > 0 and props.record.data.state != 'cancel'">
+            <button type="button" class="btn btn-link text-action p-0" t-on-click.stop="showPopup" title="Soft Reserve Info">
+                <i t-attf-class="fa fa-fw fa-cubes text-{{ calcData.at_risk_qty &lt; 0 ? 'danger' : 'success' }}"/>
+            </button>
+        </div>
+    </t>
+</templates>

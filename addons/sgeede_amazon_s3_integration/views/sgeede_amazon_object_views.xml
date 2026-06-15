@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sgeede_amazon_object_form" model="ir.ui.view">
+        <field name="name">sgeede.amazon.object.form</field>
+        <field name="model">sgeede.amazon.object</field>
+        <field name="arch" type="xml">
+            <form string="Amazon S3 Object">
+                <header>
+                    <button name="action_restore_object" string="Restore Object" type="object" class="oe_highlight" />
+                </header>
+                <sheet>
+                    <group>
+                        <field name="bucket_id" required="1" readonly="1" />
+                        <field name="object_name" required="1" readonly="1" />
+                        <field name="name" required="1" readonly="1" />
+                        <field name="res_model" required="1" readonly="1" />
+                        <field name="res_id" required="1" readonly="1" />
+                        <field name="mime_type" required="1" readonly="1" />
+                        <field name="object_name" required="1" readonly="1" />
+                        <field name="file_size" readonly="1" />
+                        <field name="presigned_url" readonly="1" />
+                        <field name="environment" readonly="1" />
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sgeede_amazon_object_tree" model="ir.ui.view">
+        <field name="name">sgeede.amazon.object.tree</field>
+        <field name="model">sgeede.amazon.object</field>
+        <field name="arch" type="xml">
+            <tree string="Amazon S3 Object">
+                <field name="bucket_id" optional="show" />
+                <field name="object_name" optional="show" />
+                <field name="name" optional="show" />
+                <field name="res_model" optional="show" />
+                <field name="res_id" optional="show" />
+                <field name="mime_type" optional="show" />
+                <field name="object_name" required="1" optional="hide" />
+                <field name="file_size" optional="hide" />
+                <field name="presigned_url" optional="hide" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_sgeede_amazon_object_search" model="ir.ui.view">
+        <field name="name">sgeede.amazon.object.search</field>
+        <field name="model">sgeede.amazon.object</field>
+        <field name="arch" type="xml">
+            <search string="Search Amazon S3 Object">
+                <field name="bucket_id"/>
+                <field name="object_name"/>
+                <field name="name"/>
+                <field name="res_model"/>
+                <field name="res_id"/>
+                <field name="mime_type"/>
+                <field name="file_size"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sgeede_amazon_object" model="ir.actions.act_window">
+        <field name="name">Files</field>
+        <field name="res_model">sgeede.amazon.object</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Manage your Amazon S3 Object here.
+            </p>
+        </field>
+    </record>
+</odoo>

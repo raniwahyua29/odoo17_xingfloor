@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates id="template" xml:space="preserve">
+     <t t-name="purchase_stock.ForecastedDetails" t-inherit="stock.ForecastedDetails" t-inherit-mode="extension">
+         <xpath expr="//thead/tr/td[text()='Delivery']" position="after">
+            <td>Installation Date</td>
+        </xpath>
+         <xpath expr="//thead/tr/td[text()='Delivery']" position="before">
+            <td>Address</td>
+            <td>Customer</td>
+            <td>Salesperson</td>
+        </xpath>
+        <xpath expr="//table" position="before">
+            <div class="form-check form-switch mb-2">
+                <input class="form-check-input" type="checkbox" id="reserveOrderSwitch" 
+                    t-att-checked="props.show_reserve_order"
+                    t-on-click="() => this.onClickChangeReserve('stock.picking', props.docs.lines)"
+                    name="change_reserve_link"/>
+                <label class="form-check-label" for="reserveOrderSwitch">Reserve Order</label>
+            </div>
+        </xpath>
+        <xpath expr="//tbody/tr[@t-key='line_index']" position="attributes">
+            <attribute name="t-attf-class">
+                #{line.is_matched and 'o_grid_match' or line.document_out.is_reserve_order ? 'o_line_row reserve' : 'o_line_row not-reserve'}
+            </attribute>
+        </xpath>
+        <xpath expr="//tr[@t-foreach='props.docs.lines']" position="replace">
+            <tr t-foreach="props.docs.lines" t-as="line" t-key="line_index" t-attf-class="#{line.is_matched and 'o_grid_match'}">
+                <td t-attf-class="#{line.is_late and 'o_grid_warning'}">
+                    <a t-if="line.document_in and line.document_in.is_manager"
+                        href="#"
+                        t-on-click.prevent="() => this.props.openView(line.document_in._name, 'form', line.document_in.id)"
+                        t-out="line.document_in.name"
+                        class="fw-bold"/>
+                    <a t-elif="line.document_in"
+                        href="#"
+                        
+                        t-out="line.document_in.name"
+                        class="fw-bold text-muted"/>
+
+                    <t t-elif="line.reservation">
+                        <a t-out="line.reservation.name" href="#" class="fw-bold"
+                           t-on-click.prevent="() => this.props.openView(line.reservation._name, 'form', line.reservation.id)"
+                            /> reserved
+                        <button t-if="displayReserve(line)"
+                            class="btn btn-sm btn-primary o_report_replenish_unreserve"
+                            name="unreserve_link"
+                            t-on-click="() => this._unreserve(line.move_out.id)">
+                            Unreserve
+                        </button>
+                    </t>
+                    <t t-elif="line.in_transit">
+                        <t t-if="line.move_out">
+                            <span>Stock In Transit</span>
+                        </t>
+                        <t t-else="">
+                            <span>Free Stock in Transit</span>
+                        </t>
+                    </t>
+                    <t t-elif="line.replenishment_filled">
+                        <t t-if="line.document_out">Inventory On Hand
+                            <button t-if="displayReserve(line)"
+                                class="btn btn-sm btn-primary"
+                                name="reserve_link"
+                                t-on-click="() => this._reserve(line.move_out.id)">
+                                Reserve
+                            </button>
+                        </t>
+                        <t t-else="">Free Stock</t>
+                    </t>
+                    <span t-else="" class="text-muted">Not Available</span>
+                </td>
+                <td t-out="line.receipt_date or ''"
+                    t-attf-class="#{line.is_late and 'o_grid_warning'}"/>
+                <td t-if="props.docs.multiple_product" t-out="line.product.display_name"/>
+                <td class="text-end"><t t-if="! line.replenishment_filled">- </t><t t-out="_formatFloat(line.quantity)"/></td>
+                <td t-attf-class="#{! line.replenishment_filled and 'o_grid_warning'}" name="usedby_cell">
+                    <button t-if="line.move_out and line.move_out.picking_id"
+                        t-attf-class="o_priority o_priority_star me-1 fa fa-star#{line.move_out.picking_id.priority=='1' ? '' : '-o'}"
+                        t-on-click="() => this._onClickChangePriority('stock.picking', line.move_out.picking_id)"
+                        name="change_priority_link"/>
+                    <a t-if="line.document_out"
+                        href="#"
+                        t-on-click.prevent="() => this.props.openView(line.document_out._name, 'form', line.document_out.id)"
+                        t-out="line.document_out.name"
+                        class="fw-bold"/>
+                </td>
+                <td t-out="line.delivery_date or ''"
+                    t-attf-class="#{! line.replenishment_filled and 'o_grid_warning'}" class="delivery_date" />
+            </tr>
+        </xpath>
+        <xpath expr="//thead[tr/td[text()='Forecasted Inventory']]" position="after">
+            <thead>
+                <tr class="o_forecasted_row bg-200">
+                    <td colspan="2">Reserve Quantity</td>
+                    <t t-set="reserveQty" t-value="this.props.docs.reserve_qty or 0"/>
+                    <td t-out="_formatFloat(reserveQty)" class="text-end"/>
+                </tr>
+            </thead>
+        </xpath>
+
+        <xpath expr="//tbody/tr/td[@class='delivery_date']" position="after">
+            <td t-attf-class="#{! line.replenishment_filled and 'o_grid_warning'}">
+                <t t-if="line.document_out.is_manager">
+                    <t t-out="line.installation_date or 'TBA'" />
+                </t>
+                <t t-elif="line.document_out.user_id == line.document_out.uid">
+                    <t t-out="line.installation_date or ''" />
+                </t>
+                <t t-else="">
+                    <t t-out="''" />
+                </t>
+            </td>
+        </xpath>
+        <xpath expr="//tbody/tr/td[@class='delivery_date']" position="before">
+            <td t-attf-class="#{! line.replenishment_filled and 'o_grid_warning'}">
+                <t t-if="line.document_out.is_manager">
+                    <t t-out="line.document_out.address or ''" />
+                </t>
+                <t t-elif="line.document_out.user_id == line.document_out.uid">
+                    <t t-out="line.document_out.address or ''" />
+                </t>
+                <t t-else="">
+                    <t t-out="''" />
+                </t>
+            </td>
+            <td t-attf-class="#{! line.replenishment_filled and 'o_grid_warning'}" >
+                <t t-if="line.document_out.is_manager">
+                    <t t-out="line.document_out.customer_name or ''" />
+                </t>
+                <t t-elif="line.document_out.user_id == line.document_out.uid">
+                    <t t-out="line.document_out.customer_name or ''" />
+                </t>
+                <t t-else="">
+                    <t t-out="''" />
+                </t>
+            </td>
+            <td t-attf-class="#{! line.replenishment_filled and 'o_grid_warning'}" t-out="line.document_out.user_id or ''" />
+        </xpath>
+    </t>
+</templates>

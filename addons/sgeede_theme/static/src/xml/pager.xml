@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="sgeede_theme.Pager" t-inherit="web.Pager" t-inherit-mode="extension">
+    <xpath expr="//nav[hasclass('o_pager')]" position="attributes">
+      <attribute name="class">o_pager d-flex gap-2</attribute>
+    </xpath>
+
+    <xpath expr="//button[hasclass('oi-chevron-left')]" position="attributes">
+      <attribute name="class">oi oi-chevron-left btn btn-secondary o_pager_previous rounded-start</attribute>
+    </xpath>
+
+    <xpath expr="//button[hasclass('oi-chevron-right')]" position="attributes">
+      <attribute name="class">oi oi-chevron-right btn btn-secondary o_pager_next rounded-end</attribute>
+    </xpath>
+  </t>
+</templates>

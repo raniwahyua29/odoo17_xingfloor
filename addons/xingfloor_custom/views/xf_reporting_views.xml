@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- PIVOT SALES REPORT -->
+    <record id="xf_invoice_report_view_pivot" model="ir.ui.view">
+        <field name="name">xf.invoice.report.view.pivot</field>
+        <field name="model">account.move</field>
+        <field name="arch" type="xml">
+            <pivot string="Sales Report - Invoice">
+                <field name="partner_id" type="row"/>
+                <field name="name" type="row"/>
+                <field name="invoice_date" type="col"/>
+                <field name="total_balance" type="measure" string="Total Sales"/>
+                <field name="rounding_adjustment_amount" type="measure" string="Adjustment"/>
+                <field name="total_cn" type="measure" string="Total CN"/>
+                <field name="total_dn" type="measure" string="Total DN"/>
+                <field name="net_sales" type="measure" string="Net Sales"/>
+                <field name="net_gst" type="measure" string="Net GST"/>
+                <field name="total_balance_gst" type="measure" string="Net amount after GST"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="xf_sales_order_report_view_pivot" model="ir.ui.view">
+        <field name="name">xf.sales.order.report.view.pivot</field>
+        <field name="model">sale.order</field>
+        <field name="arch" type="xml">
+            <pivot string="Sales Report - Sales Order">
+                <field name="partner_id" type="row"/>
+                <field name="name" type="row"/>
+                <field name="date_order" type="col"/>
+                <field name="total_balance" type="measure" string="Total Sales"/>
+                <field name="rounding_adjustment_amount" type="measure" string="Adjustment"/>
+                <field name="total_cn" type="measure" string="Total CN"/>
+                <field name="total_dn" type="measure" string="Total DN"/>
+                <field name="net_sales" type="measure" string="Net Sales"/>
+                <field name="net_gst" type="measure" string="Net GST"/>
+                <field name="total_balance_gst" type="measure" string="Net amount after GST"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- PIVOT REBATE REPORT -->
+    <record id="xf_rebate_report_view_pivot" model="ir.ui.view">
+        <field name="name">xf.rebate.report.view.pivot</field>
+        <field name="model">account.move</field>
+        <field name="arch" type="xml">
+            <pivot string="Sales Report">
+                <field name="partner_id" type="row"/>
+                <field name="name" type="row"/>
+                <field name="invoice_date" type="col"/>
+                <field name="rebate_percentage" type="measure" string="Rebate %" widget="percentage"/>
+                <field name="rebate_amount" type="measure" string="Rebate Amount"/>
+                <field name="amount_untaxed_signed" type="measure" string="Untaxed Amount"/>
+                <field name="amount_total_signed" type="measure" string="Net Amount"/>
+                <field name="amount_tax_signed" type="measure" string="GST Amount"/>
+                <field name="deducted_margin" type="measure" string="Margin - Rebate"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- PIVOT SPONSOR REPORT -->
+    <record id="xf_sponsor_report_view_pivot" model="ir.ui.view">
+        <field name="name">xf.sponsor.report.view.pivot</field>
+        <field name="model">account.move</field>
+        <field name="arch" type="xml">
+            <pivot string="Sales Report">
+                <field name="partner_id" type="row"/>
+                <field name="invoice_user_id" type="row"/>
+                <field name="name" type="row"/>
+                <field name="invoice_date" type="col"/>
+                <field name="amount_total_signed" type="measure" string="Invoice Amount"/>
+            </pivot>
+        </field>
+    </record>
+</odoo>

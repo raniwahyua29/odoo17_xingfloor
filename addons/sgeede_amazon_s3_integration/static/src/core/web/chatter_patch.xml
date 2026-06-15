@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="sgeede_amazon_s3_integration.Chatter" t-inherit="mail.Chatter" t-inherit-mode="extension">
+        <xpath expr="//*[contains(@t-on-click, 'onClickSearch')]" position="after">
+            <div style="position:relative;display:inline-block;">
+                <button t-if="state.isShowAmazonS3Button" class="btn btn-link text-action px-1 d-flex align-items-center my-2" t-on-click="toggleAmazonS3Files" style="position:relative;">
+                    <i class="fa fa-amazon fa-lg me-1"/>
+                </button>
+                <t t-if="state.sgeedeAmazonStorageFiles.length">
+                    <span style="
+                        position:absolute;
+                        top:10px;
+                        right:2px; /* move badge closer to the icon, less space to the right */
+                        min-width:12px;
+                        height:12px;
+                        background:#d9534f;
+                        color:#fff;
+                        font-size:0.62rem;
+                        font-weight:600;
+                        border-radius:50%;
+                        display:flex;
+                        align-items:center;
+                        justify-content:center;
+                        box-shadow:0 2px 8px rgba(0,0,0,0.12);
+                        z-index:2;
+                        padding:1px 3px;
+                        pointer-events:none;
+                        line-height:1;
+                    ">
+                        <t t-esc="state.sgeedeAmazonStorageFiles.length"/>
+                    </span>
+                </t>
+            </div>
+        </xpath>
+        <xpath expr="//*[contains(@class, 'o-mail-AttachmentBox')]" position="before">
+            <t t-if="state.isAmazonS3FilesVisible">
+                <div class="o-mail-AttachmentBox position-relative" t-ref="attachment-box">
+                    <div class="d-flex align-items-center">
+                        <hr class="flex-grow-1"/>
+                        <span class="p-3 fw-bold">
+                            Amazon S3 Files
+                        </span>
+                        <hr class="flex-grow-1"/>
+                    </div>
+                    <div class="d-flex flex-column" style="overflow-x: auto; max-width: 100%;">
+                        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-1 w-100" style="flex-wrap: wrap; row-gap: 0;">
+                            <t t-foreach="state.sgeedeAmazonStorageFiles" t-as="attachment" t-key="attachment.id">
+                                <div class="col" style="min-width: 0; max-width: 260px;">
+                                    <div class="o-mail-AttachmentCard s3-attachment-card d-flex flex-column px-2 py-1"
+                                        t-att-class="{
+                                            'o-viewable': attachment.isViewable,
+                                            'o-isUploading': attachment.uploading,
+                                        }"
+                                        t-att-title="attachment.name"
+                                        t-on-click="() => this.openAmazonS3File(attachment)"
+                                        style="background: #f5f6fa; border: 1px solid #e0e0e0; border-radius: 6px; min-height: 40px; cursor: pointer; max-width: 250px; color: #111;"
+                                    >
+                                        <div class="d-flex align-items-center" style="font-size:1.15rem;">
+                                            <!-- Icon at left, vertically centered with filename and extension -->
+                                            <t t-set="ext" t-value="attachment.name and attachment.name.split('.') and attachment.name.split('.').length &gt; 1 and attachment.name.split('.').pop().toLowerCase() or ''"/>
+                                            <div class="d-flex flex-column align-items-center justify-content-center" style="height:100%;">
+                                                <t t-if="['jpg','jpeg','png','gif','bmp','webp','svg'].includes(ext)">
+                                                    <i class="fa fa-file-image-o fa-lg text-primary" style="font-size: 1.35rem; margin-right:8px;"/>
+                                                </t>
+                                                <t t-elif="['mp4','webm','ogg','mov','avi','mkv'].includes(ext)">
+                                                    <i class="fa fa-file-video-o fa-lg text-info" style="font-size: 1.35rem; margin-right:8px;"/>
+                                                </t>
+                                                <t t-elif="['pdf'].includes(ext)">
+                                                    <i class="fa fa-file-pdf-o fa-lg text-danger" style="font-size: 1.35rem; margin-right:8px;"/>
+                                                </t>
+                                                <t t-elif="['doc','docx'].includes(ext)">
+                                                    <i class="fa fa-file-word-o fa-lg text-primary" style="font-size: 1.35rem; margin-right:8px;"/>
+                                                </t>
+                                                <t t-elif="['xls','xlsx','csv'].includes(ext)">
+                                                    <i class="fa fa-file-excel-o fa-lg text-success" style="font-size: 1.35rem; margin-right:8px;"/>
+                                                </t>
+                                                <t t-elif="['ppt','pptx'].includes(ext)">
+                                                    <i class="fa fa-file-powerpoint-o fa-lg text-warning" style="font-size: 1.35rem; margin-right:8px;"/>
+                                                </t>
+                                                <t t-elif="['zip','rar','7z','tar','gz'].includes(ext)">
+                                                    <i class="fa fa-file-archive-o fa-lg text-secondary" style="font-size: 1.35rem; margin-right:8px;"/>
+                                                </t>
+                                                <t t-elif="['txt','md','rtf','log'].includes(ext)">
+                                                    <i class="fa fa-file-text-o fa-lg text-muted" style="font-size: 1.35rem; margin-right:8px;"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <i class="fa fa-file-o fa-lg text-muted" style="font-size: 1.35rem; margin-right:8px;"/>
+                                                </t>
+                                            </div>
+                                            <div class="d-flex flex-column justify-content-center" style="min-width:0;">
+                                                <div class="fw-semibold text-truncate"
+                                                     style="max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size:0.97rem;"
+                                                     t-esc="attachment.name"/>
+                                                <div class="text-muted small" style="font-size:0.85rem;">
+                                                    <span t-esc="ext" style="color:#111; font-weight:500;"/>
+                                                    <t t-if="attachment.file_size !== undefined and attachment.file_size !== null">
+                                                        &#45; <span style="color:#111;"><t t-esc="formatFileSize(attachment.file_size)"/></span>
+                                                    </t>
+                                                    <br />
+                                                    <span>By: <t t-esc="attachment.create_uid" /></span>
+                                                    <br />
+                                                    <span>Date: <t t-esc="attachment.create_date" /></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex flex-row align-items-center justify-content-end mt-1" style="gap: 6px; align-self: flex-end;">
+                                            <i class="fa fa-spinner fa-spin" t-if="attachment.uploading" style="font-size:1rem;"/>
+                                            <button class="btn btn-xs btn-outline-primary p-0"
+                                                    t-on-click.stop="() => this.onClickDownload(attachment)"
+                                                    title="Download"
+                                                    type="button"
+                                                    style="width: 22px; height: 22px; display: flex; align-items: center; justify-content: center;">
+                                                <i class="fa fa-download" style="font-size:1rem;"/>
+                                            </button>
+                                            <button class="btn btn-xs btn-outline-success p-0"
+                                                    t-on-click.stop="() => this.onClickShareLink(attachment)"
+                                                    title="Share Link"
+                                                    type="button"
+                                                    style="width: 22px; height: 22px; display: flex; align-items: center; justify-content: center;">
+                                                <i class="fa fa-link" style="font-size:1rem;"/>
+                                            </button>
+                                            <t t-if="!attachment.readonly">
+                                                <button class="btn btn-xs btn-outline-danger p-0"
+                                                        t-on-click.stop="() => this.onClickUnlink(attachment)"
+                                                        title="Remove"
+                                                        type="button"
+                                                        style="width: 22px; height: 22px; display: flex; align-items: center; justify-content: center;">
+                                                    <i class="fa fa-trash" style="font-size:1rem;"/>
+                                                </button>
+                                            </t>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                        
+                        <button class="btn btn-link" type="button" t-on-click="onClickAttachFiles">
+                            <i class="fa fa-plus-square"/>
+                            Attach files
+                        </button>
+                        <input type="file" t-ref="s3-upload-file-input" style="display:none" multiple="multiple" t-on-change="onFileInputChange"/>
+                    </div>
+                </div>
+            </t>
+            <!-- S3 Preview Modal -->
+            <t t-if="state.s3PreviewFile">
+                <div t-attf-class="s3-preview-backdrop s3-preview-backdrop-visible">
+                    <!-- Top bar with file name (left) and close button (right) -->
+                    <div class="s3-preview-topbar">
+                        <span class="s3-preview-filename" t-esc="state.s3PreviewFile.name"/>
+                        <div style="display:flex;align-items:center;">
+                            <button type="button"
+                                class="s3-preview-download-btn"
+                                t-on-click="() => this.onClickDownload(state.s3PreviewFile)"
+                                aria-label="Download"
+                                style="margin-right:8px;background:none;border:none;color:#fff;height:32px;display:flex;align-items:center;justify-content:center;font-size:1rem;cursor:pointer;border-radius:6px;transition:background 0.15s;padding:0 12px;"
+                                onmouseover="this.style.background='rgba(0,0,0,0.13)'" onmouseout="this.style.background='none'">
+                                Download
+                            </button>
+                            <button type="button"
+                                class="s3-preview-close-btn"
+                                t-on-click="closeAmazonS3Preview"
+                                aria-label="Close">
+                                <svg class="s3-preview-close-svg" viewBox="0 0 22 22">
+                                    <line x1="5" y1="5" x2="17" y2="17"/>
+                                    <line x1="17" y1="5" x2="5" y2="17"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="s3-preview-modal-content" style="position:relative; max-width:90vw; max-height:90vh; background:transparent; box-shadow:none; border:none; display:flex; align-items:center; flex-direction: row;">
+                        <!-- Preview Content -->
+                        <div class="s3-preview-player-container" style="display:flex; align-items:center; justify-content:center;">
+                            <div style="width:70vw; max-width:70vw; height:80vh; max-height:80vh; display:flex; align-items:center; justify-content:center; position:relative; background:#222; border-radius:8px;">
+                                <t t-if="state.s3PreviewFile.mimetype.startsWith('image/')">
+                                    <img t-att-src="state.s3PreviewFile.url"
+                                         style="max-width:100%; max-height:100%; width:100%; height:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.2); position:absolute; left:0; top:0;"
+                                         t-att-alt="state.s3PreviewFile.name"
+                                         onerror="this.style.display='none';document.getElementById('s3-preview-error').style.display='flex';"/>
+                                    <div id="s3-preview-error" style="display:none; align-items:center; justify-content:center; width:100%; height:100%; color:#fff; background:rgba(0,0,0,0.7); border-radius:8px; font-size:1.2rem; text-align:center; position:absolute; left:0; top:0;">
+                                        <div style="width:100%;">
+                                            <i class="fa fa-exclamation-triangle" style="font-size:2rem; margin-bottom:8px; display:block;"/><br/>
+                                            Unable to load image preview.<br/>
+                                            The file may be missing or there is a network problem.
+                                        </div>
+                                    </div>
+                                </t>
+                                <t t-if="state.s3PreviewFile.mimetype.startsWith('video/')">
+                                    <video
+                                        t-att-src="state.s3PreviewFile.url"
+                                        t-att-controls="true"
+                                        t-att-autoplay="true"
+                                        disablepictureinpicture="true"
+                                        style="max-width:100%; max-height:100%; width:100%; height:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.2); position:absolute; left:0; top:0;"
+                                        onerror="this.style.display='none';document.getElementById('s3-preview-error-video').style.display='flex';"/>
+                                    <div id="s3-preview-error-video" style="display:none; align-items:center; justify-content:center; width:100%; height:100%; color:#fff; background:rgba(0,0,0,0.7); border-radius:8px; font-size:1.2rem; text-align:center; position:absolute; left:0; top:0;">
+                                        <div style="width:100%;">
+                                            <i class="fa fa-exclamation-triangle" style="font-size:2rem; margin-bottom:8px; display:block;"/><br/>
+                                            Unable to load video preview.<br/>
+                                            The file may be missing or there is a network problem.
+                                        </div>
+                                    </div>
+                                </t>
+                                <t t-if="state.s3PreviewFile.mimetype === 'application/pdf'">
+                                    <iframe
+                                        t-att-src="state.s3PreviewFile.url"
+                                        style="width:100%;height:100%;border:none;background:#222;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.2);"
+                                        t-att-title="state.s3PreviewFile.name"
+                                        allowfullscreen="allowfullscreen"
+                                    ></iframe>
+                                </t>
+                            </div>
+                        </div>
+                        <!-- Unified Sidebar File List for all views -->
+                        <div class="s3-preview-sidebar">
+                            <t t-foreach="state.sgeedeAmazonStorageFiles" t-as="file" t-key="file.id">
+                                <button
+                                    class="s3-preview-next-item"
+                                    t-att-class="{'selected': file.id === state.s3PreviewFileId}"
+                                    t-on-click="() => this.openAmazonS3File(file)"
+                                    type="button"
+                                    t-att-title="file.name">
+                                    <span class="s3-preview-next-icon">
+                                        <t t-set="ext" t-value="file.name and file.name.split('.') and file.name.split('.').length &gt; 1 and file.name.split('.').pop().toLowerCase() or ''"/>
+                                        <t t-if="['jpg','jpeg','png','gif','bmp','webp','svg'].includes(ext)">
+                                            <i class="fa fa-file-image-o"/>
+                                        </t>
+                                        <t t-elif="['mp4','webm','ogg','mov','avi','mkv'].includes(ext)">
+                                            <i class="fa fa-file-video-o"/>
+                                        </t>
+                                        <t t-elif="['pdf'].includes(ext)">
+                                            <i class="fa fa-file-pdf-o"/>
+                                        </t>
+                                        <t t-elif="['doc','docx'].includes(ext)">
+                                            <i class="fa fa-file-word-o"/>
+                                        </t>
+                                        <t t-elif="['xls','xlsx','csv'].includes(ext)">
+                                            <i class="fa fa-file-excel-o"/>
+                                        </t>
+                                        <t t-elif="['ppt','pptx'].includes(ext)">
+                                            <i class="fa fa-file-powerpoint-o"/>
+                                        </t>
+                                        <t t-elif="['zip','rar','7z','tar','gz'].includes(ext)">
+                                            <i class="fa fa-file-archive-o"/>
+                                        </t>
+                                        <t t-elif="['txt','md','rtf','log'].includes(ext)">
+                                            <i class="fa fa-file-text-o"/>
+                                        </t>
+                                        <t t-else="">
+                                            <i class="fa fa-file-o"/>
+                                        </t>
+                                    </span>
+                                    <span class="s3-preview-next-filename" t-esc="file.name"/>
+                                </button>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </t>
+</templates>

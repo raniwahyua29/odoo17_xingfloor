@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_xf_assign_schedule_wizard_form" model="ir.ui.view">
+        <field name="name">xf.assign.schedule.wizard.form</field>
+        <field name="model">xf.assign.schedule.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Assign Schedule">
+                <sheet>
+                    <field name="line_ids" nolabel="1">
+                        <tree editable="bottom" create="0" delete="0" edit="1">
+                            <field name="type" readonly="1" force_save="1"/>
+                            <field name="reference" readonly="1" force_save="1"/>
+                            <field name="selected_date"/>
+                            <field name="hours_from" widget="float_time"/>
+                            <field name="hours_to" widget="float_time"/>
+                            <field name="installer_ids" widget="many2many_tags"/>
+                            <field name="date_type" readonly="1" force_save="1"/>
+                        </tree>
+                    </field>
+                </sheet>
+                <footer>
+                    <button name="action_save_schedule" string="Confirm" type="object" class="btn-primary"/>
+                    <button name="action_save_schedule" type="object" string="Discard" class="btn-secondary" context="{'user_cancel': True}"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ACCOUNT MOVE -->
+    <record id="xf_account_payment_search" model="ir.ui.view">
+        <field name="name">xf.account.payment.search</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search//field[@name='name']" position="after">
+                <field name="ref" string="Memo"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_invoice_search" model="ir.ui.view">
+        <field name="name">account.move.search</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search/field[@name='invoice_user_id']" position="replace"/>
+
+            <xpath expr="//search/field[@name='name']" position="after">
+                <field name="invoice_user_id" string="Salesperson"/>
+            </xpath>
+            
+            <xpath expr="//search" position="inside">
+                <field name="jobsite_address"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- SALE ORDER -->
+    <record id="xf_reserve_view_sale_order_search" model="ir.ui.view">
+        <field name="name">xf.reserve.sale.order.search</field>
+        <field name="model">sale.order</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Order" filter_domain="['|', '|', ('name', 'ilike', self), ('client_order_ref', 'ilike', self), ('partner_id', 'child_of', self)]"/>
+                <field name="partner_id" operator="child_of"/>
+                <field name="user_id"/>
+                <field name="team_id" string="Sales Team"/>
+                <field name="order_line" string="Product" filter_domain="[('order_line.product_id', 'ilike', self)]"/>
+                <field name="analytic_account_id" groups="analytic.group_analytic_accounting"/>
+                <filter string="My Orders" domain="[('user_id', '=', uid)]" name="my_sale_orders_filter"/>
+                
+                <separator/>
+                <filter string="To Invoice" name="to_invoice" domain="[('invoice_status','=','to invoice')]"/>
+                <filter string="To Upsell" name="upselling" domain="[('invoice_status','=','upselling')]"/>
+                <separator/>
+                <filter string="Order Date" name="order_date" date="date_order"/>
+                <separator/>
+                <filter string="Recurring" name="recurring" domain="[('is_subscription', '=', True)]"/>
+                <filter string="Not Recurring" name="not_recurring" domain="[('is_subscription', '=', False)]"/>
+                <separator/>
+                <filter string="Empty Req Delivery Date" name="req_delivery_date" domain="[('delivery_date', '=', False)]" />
+                <filter string="Archived" name="active_false" domain="[('active','=',False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Salesperson" name="salesperson" domain="[]" context="{'group_by': 'user_id'}"/>
+                    <filter name="customer" string="Customer" domain="[]" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Order Date" name="order_month" domain="[]" context="{'group_by': 'date_order'}"/>
+                    <filter string="Reserve Status" name="reserve_state" domain="[]" context="{'group_by': 'reserve_state'}"/>
+                    <separator/>
+                    <filter string="Jobsite Address" name="jobsite_address" domain="[]" context="{'group_by': 'jobsite_address'}"/>
+                    <filter string="Delivery Address" name="delivery_address" domain="[]" context="{'group_by': 'delivery_address'}"/>
+                    <filter string="Contractor" name="contractor" domain="[]" context="{'group_by': 'contractor_id'}"/>
+                    <filter string="Surveyor" name="surveyor" domain="[]" context="{'group_by': 'surveyor_id'}"/>
+                    <filter string="Driver" name="driver" domain="[]" context="{'group_by': 'driver_id'}"/>
+                    <separator/>
+                    <filter string="Surveyor Date" name="survey_date" domain="[]" context="{'group_by': 'survey_date'}"/>
+                    <filter string="Delivery Date" name="delivery_date" domain="[]" context="{'group_by': 'delivery_date'}"/>
+                    <filter string="Installation Date" name="installation_date" domain="[]" context="{'group_by': 'installation_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="xf_quo_view_sale_order_search" model="ir.ui.view">
+        <field name="name">xf.sale.order.search</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_view_search_inherit_quotation"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search//filter[@name='sales']" position="after">
+                <filter string="Reserve Orders" name="reserve_order" domain="[('is_reserve_order', '=', True)]"/>
+                <!-- <filter string="LH Orders" name="lh_order" domain="[('is_lh_order', '=', True)]" invisible="state != 'draft'"/> -->
+                <!-- <separator/>
+                <filter string="Synced" name="synced" domain="[('livinghut_reference', '!=', False)]"/>
+                <filter string="Not Synced" name="not_synced" domain="[('livinghut_reference', '=', False),('is_lh_order','=',True)]"/> -->
+            </xpath>
+            <xpath expr="//search" position="inside">
+                <field name="xf_contractor_id"/>
+                <field name="surveyor_id"/>
+                <field name="driver_id"/>
+            </xpath>
+            <!-- <xpath expr="//field[@name='name']" position="replace">
+                <field name="name" string="Order Reference"
+                    filter_domain="['|', ('name', 'ilike', self), ('delivery_address', 'ilike', self)]"/>
+            </xpath> -->
+            <xpath expr="//group" position="inside">
+                <!-- <separator/>
+                <filter string="Contractor" name="contractor" domain="[]" context="{'group_by': 'contractor_id'}"/>
+                <filter string="Surveyor" name="surveyor" domain="[]" context="{'group_by': 'surveyor_id'}"/>
+                <filter string="Driver" name="driver" domain="[]" context="{'group_by': 'driver_id'}"/>
+                <separator/> -->
+                <!-- <filter string="Surveyor Date" name="survey_date" domain="[]" context="{'group_by': 'survey_date'}"/> -->
+                <!-- <filter string="Delivery Date" name="delivery_date" domain="[]" context="{'group_by': 'delivery_date'}"/> -->
+                <!-- <filter string="Installation Date" name="installation_date" domain="[]" context="{'group_by': 'installation_date'}"/> -->
+            </xpath>
+        </field>
+    </record>
+
+    <record id="xf_sale_view_sale_order_search" model="ir.ui.view">
+        <field name="name">xf.sale.order.list.select</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//search/field[@name='user_id']" position="replace"/>
+
+            <!-- TAMBAHKAN ulang sebelum name -->
+            <xpath expr="//search/field[@name='name']" position="after">
+                <field name="other_user_ids" string="Main Salesperson"/>
+                <field name="user_id" string="Other Salesperson"/>
+            </xpath>
+            
+            
+            <xpath expr="//search//field[@name='name']" position="after">
+                <field name="quotation_number" filter_domain="['|',('quotation_number', 'ilike', self),('name', 'ilike', self)]"/>
+            </xpath>
+            <xpath expr="//search" position="inside">
+                <field name="jobsite_address"/>
+                <field name="delivery_address"/>
+                <field name="xf_contractor_id"/>
+                <field name="surveyor_id"/>
+                <field name="driver_id"/>
+                <filter string="LH Orders" name="lh_order" domain="[('is_lh_order', '=', True)]"/>
+                <separator/>
+                <filter string="Partial Invoiced" name="partial_invoice" domain="[('is_partial_invoice', '=', True)]"/>
+                <separator/>
+                <filter string="Synced" name="synced" domain="[('livinghut_reference', '!=', False)]"/>
+                <filter string="Not Synced" name="not_synced" domain="[('livinghut_reference', '=', False),('is_lh_order','=',True)]"/>
+                <separator/>
+                <!-- <filter string="Empty Request Date" name="filter_request_date" domain="[('delivery_date', '=', False)]"/>
+                <separator/> -->
+                <filter string="Have Touch Up Order" name="touch_up_count" domain="[('touch_up_count', '>', 0)]" />
+                <filter string="Exchange Order" name="is_exchange_order" domain="[('is_exchange_order', '=', True)]" />
+                <filter string="Continue Next Time" domain="[('is_continue_next_time', '=', True)]" name="is_continue_next_time"/>
+                <separator/>
+                <filter string="Empty Req Delivery Date" name="req_delivery_date" domain="[('delivery_date', '=', False)]" />
+                <filter string="Archived" name="active_false" domain="[('active','=',False)]"/>
+                <separator/>
+                <filter string="Has Soft Reservation" name="has_soft_reservation" domain="[('has_soft_reservation', '=', True)]"/>
+                <filter string="My Reservations" name="my_reservations" domain="[('has_soft_reservation', '=', True), ('user_id', '=', uid)]"/>
+            </xpath>
+            <xpath expr="//group" position="inside">
+                <separator/>
+                <filter string="Jobsite Address" name="jobsite_address" domain="[]" context="{'group_by': 'jobsite_address'}"/>
+                <filter string="Delivery Address" name="delivery_address" domain="[]" context="{'group_by': 'delivery_address'}"/>
+                <filter string="Contractor" name="contractor" domain="[]" context="{'group_by': 'contractor_id'}"/>
+                <filter string="Surveyor" name="surveyor" domain="[]" context="{'group_by': 'surveyor_id'}"/>
+                <filter string="Driver" name="driver" domain="[]" context="{'group_by': 'driver_id'}"/>
+                <separator/>
+                <filter string="Surveyor Date" name="survey_date" domain="[]" context="{'group_by': 'survey_date'}"/>
+                <filter string="Delivery Date" name="delivery_date" domain="[]" context="{'group_by': 'delivery_date'}"/>
+                <filter string="Installation Date" name="installation_date" domain="[]" context="{'group_by': 'installation_date'}"/>
+            </xpath>
+            <xpath expr="//search//field[@name='name']" position="attributes">
+                <attribute name="filter_domain">['|', '|', '|', '|', ('name', 'ilike', self), ('client_order_ref', 'ilike', self), ('partner_id', 'child_of', self), ('jobsite_address', 'ilike', self), ('delivery_address', 'ilike', self)]</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="xf_sale_order_search_view" model="ir.ui.view">
+        <field name="name">xf.sale.order.search</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group//filter[@name='salesperson']" position="after">
+                <filter name="group_by_installation_delivery_state" string="Task Status" domain="[]" context="{'group_by': 'installation_delivery_state'}" />
+            </xpath>
+        </field>
+    </record>
+
+    <!-- CONTACTS -->
+    <record id="xf_view_res_partner_filter" model="ir.ui.view">
+        <field name="name">xf.res.partner.select</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="jobsite_address"/>
+                <filter string="Blacklist" name="is_blacklist" domain="[('is_blacklist', '=', True)]" />
+                <filter string="Installment" name="is_installment" domain="[('is_installment', '=', True)]" />
+                <filter string="Has Salesperson" name="has_salesperson" domain="[('has_salesperson', '=', True)]" />
+                <separator/>
+                <filter string="No Request" name="not_requested" domain="[('installment_request_state', '=', 'not_requested')]" />
+                <filter string="Waiting Approval" name="waiting" domain="[('installment_request_state', 'in', ['waiting','waiting_unset'])]" />
+                <filter string="Approved" name="approved" domain="[('installment_request_state', '=', 'approved')]" />
+            </xpath>
+        </field>
+    </record>
+
+    <!-- INSTALLATION -->
+    <record id="xf_installation_type_search" model="ir.ui.view">
+        <field name="name">xf.installation.type.search</field>
+        <field name="model">xf.installation.type</field>
+        <field name="arch" type="xml">
+            <search string="XF installation Type Search">
+                <field name="name"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- SURVEY -->
+    <record id="xf_view_site_survey_search" model="ir.ui.view">
+        <field name="name">site.survey.search</field>
+        <field name="model">xf.site.survey</field>
+        <field name="arch" type="xml">
+            <search string="Site Surveys">
+                <field name="name" string="Order Reference" filter_domain="['|', '|', ('name', 'ilike', self), ('customer_id','ilike',self),('jobsite_address', 'ilike', self)]"/>
+
+                <filter string="Update Customer" name="is_default_cust" domain="[('is_default_customer', '=', True)]"/>
+                <field name="customer_id"/>
+                <field name="salesperson_id"/>
+                <field name="survey_date"/>
+                <field name="jobsite_address_id"></field>
+                <field name="sale_id"/>
+                <group expand="0" string="Group By">
+                    <filter string="Salesperson" name="salesperson" domain="[]" context="{'group_by': 'salesperson_id'}"/>
+                    <separator/>
+                    <filter string="Surveyor" name="surveyor" domain="[]" context="{'group_by': 'surveyor_id'}"/>
+                    <filter string="House Type" name="house_type" domain="[]" context="{'group_by': 'house_type'}"/>
+                    <separator/>
+                    <filter string="Date &amp; Time" name="date" domain="[]" context="{'group_by': 'survey_date'}"/>
+                    <filter string="Installation Date" name="installation_date" domain="[]" context="{'group_by': 'installation_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- USER TYPE -->
+    <record id="xf_user_type_search" model="ir.ui.view">
+        <field name="name">xf.user.type.search</field>
+        <field name="model">xf.user.type</field>
+        <field name="arch" type="xml">
+            <search string="XF user Type Search">
+                <field name="name"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- INVOICE -->
+    <record id="xf_account_move_search_view" model="ir.ui.view">
+        <field name="name">xf.account.move.search</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search//filter[@name='myinvoices']" position="after">
+                <filter string="To Register Payment" name="not_paid_and_file_attached" domain="[('not_paid_and_file_attached', '=', True)]"/>
+                <filter string="LH Orders" name="lh_order" domain="[('is_lh_order', '=', True)]"/>
+                <separator/>
+                <filter string="Synced" name="synced" domain="[('livinghut_reference', '!=', False)]"/>
+                <filter string="Not Synced" name="not_synced" domain="[('livinghut_reference', '=', False),('is_lh_order','=',True)]"/>
+                <separator/>
+                <filter string="Rebate" name="rebate" domain="[('cn_rebate_type', '=', 'rebate')]"/>
+                <filter string="Return Stock" name="return" domain="[('cn_rebate_type', '=', 'return')]"/>
+                <filter string="Discount" name="discount" domain="[('cn_rebate_type', '=', 'discount')]"/>
+
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_picking_search_custom" model="ir.ui.view">
+        <field name="name">stock.picking.search.custom</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+        <field name="priority">35</field>
+        <field name="arch" type="xml">
+            <xpath expr="//search//filter[@name='starred']" position="after">
+                <filter name="lh_order" string="LH Orders" domain="[('is_lh_order','=',True)]"/>
+                <separator/>
+                <filter name="not_cancelled" string="Not Cancelled" domain="[('state', '!=', 'cancel')]" />
+                <separator/>
+                <filter name="to_acknowledge" string="To Acknowledge" domain="[('acknowledge','=',False),('state','=','done')]"/>
+                <filter name="acknowledge" string="Acknowledge" domain="[('acknowledge','=',True)]"/>
+            </xpath>
+            <xpath expr="//filter[@name='backorder']" position="after">
+                <filter name="today" string="Today and Tomorrow" domain="[('is_today_and_tomorrow', '=', True)]"/>
+                <filter name="unscheduled" string="Unscheduled" domain="[('scheduled_date', '=', False)]"/>
+            </xpath>
+            
+            <xpath expr="//filter[@name='waiting']" position="after">
+                <filter name="postponed" string="Postponed" domain="[('state', '=', 'postponed')]"/>
+                <filter name="postpone_requested" string="Postpone Requested" domain="[('state', '=', 'postpone_requested')]"/>
+            </xpath>
+            <xpath expr="//search" position="inside">
+                <filter name="scheduled_date_range"
+                        string="Scheduled Date Range"
+                        domain="[
+                            ('scheduled_date', '&gt;=', context.get('default_date_from')),
+                            ('scheduled_date', '&lt;=', context.get('default_date_to'))
+                        ]"
+                        context="{'search_default_scheduled_date_range': 1}" />
+            </xpath>
+            <xpath expr="//search//field[@name='name']" position="attributes">
+                <attribute name="filter_domain">['|', '|', '|', ('name', 'ilike', self), ('partner_id', 'child_of', self), ('jobsite_address', 'ilike', self), ('delivery_address', 'ilike', self)]</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="xf_api_log_search_view" model="ir.ui.view">
+        <field name="name">xf.api.log.search</field>
+        <field name="model">xf.api.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="res_id"/>
+                <field name="res_name"/>
+                <filter string="Today" name="today" domain="[('create_date','&gt;=', datetime.datetime.combine(context_today(), datetime.time(0,0,0))), ('create_date','&lt;=', datetime.datetime.combine(context_today(), datetime.time(23,59,59)))]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Status" name="status" domain="[]" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="xf_purchase_quo_select" model="ir.ui.view">
+        <field name="name">xf.purchase.quo.select</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.view_purchase_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search//filter[@name='starred']" position="after">
+                <filter string="LH Orders" name="lh_order" domain="[('is_lh_order', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="xf_purchase_oder_search_view" model="ir.ui.view">
+        <field name="name">xf.purchase.search.view</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search//filter[@name='starred']" position="after">
+                <filter string="LH Orders" name="lh_order" domain="[('is_lh_order', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="xf_soft_reservation_search_view" model="ir.ui.view">
+        <field name="name">xf.soft.reservation.search.view</field>
+        <field name="model">xf.soft.reservation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Reference"/>
+                <field name="partner_id"/>
+                <field name="jobsite_address"/>
+                <field name="product_id"/>
+                <field name="product_id"/>
+                <field name="salesperson_id"/>
+                <field name="status" invisible="1"/>
+                <field name="reserve_date" invisible="1"/>
+                <field name="delivery_date" invisible="1"/>
+                <field name="eta_date" invisible="1"/>
+                <filter string="Reserved" name="reserved" domain="[('status', '=', 'reserved')]"/>
+                <filter string="In Queue" name="in_queue" domain="[('status', '=', 'waiting')]"/>
+                <filter string="Partial Queue" name="partial_queue" domain="[('status', '=', 'partial')]"/>
+                <separator/>
+                <filter string="My Reservations" name="my_reservations" domain="[('salesperson_id', '=', uid)]"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter string="Status" name="status" domain="[]" context="{'group_by': 'status'}"/>
+                    <filter string="Reserve Date" name="reserve_date" domain="[]" context="{'group_by': 'reserve_date'}"/>
+                    <filter string="Delivery Date" name="delivery_date" domain="[]" context="{'group_by': 'delivery_date'}"/>
+                    <filter string="ETA Date" name="eta_date" domain="[]" context="{'group_by': 'eta_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

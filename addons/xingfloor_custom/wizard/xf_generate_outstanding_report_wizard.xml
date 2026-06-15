@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_generate_outstanding_balance_report_wizard_form" model="ir.ui.view">
+        <field name="name">xf.generate.outstanding.balance.report.wizard.form</field>
+        <field name="model">xf.generate.outstanding.balance.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Outstanding Balance Report" class="oe_form">
+                <group>
+                    <group>
+                        <field name="company_id" force_save="1" invisible="1"/>
+                        <field name="start_date" required="1"/>
+                        <field name="end_date" required="1"/>
+                    </group>
+                    <group>
+                        <field name="is_salesperson" invisible="1"/>
+                        <field name="report_type" required="1"/>
+                        <field name="salesperson_ids" widget="many2many_tags" options="{'no_quick_create': True, 'no_create_edit' : True}" invisible="is_salesperson or report_type != 'salesperson'"/>
+                        <field name="include_rebate" widget="boolean_toggle" readonly="1" force_save="1" />
+                    </group>
+                </group>
+                <notebook>
+                    <page string="Lines" invisible="not xf_ouststanding_reportline_wiz_ids or report_type != 'summary'">
+                        <field name="xf_ouststanding_reportline_wiz_ids"/>
+                    </page>
+                </notebook>
+                <footer>
+                    <button string="View Invoices" type="object" name="action_view_invoices" class="btn btn-primary"  invisible="report_type != 'summary'"/>
+                    <button string="Print PDF" type="object" name="action_print_soa_pdf" class="btn btn-primary" />
+                    <button string="Print Xlsx" type="object" name="action_print_soa_xlsx" class="btn btn-primary" invisible="report_type != 'summary'"/>
+                    <button string="Close" class="btn btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="xf_generate_outstanding_balance_line_report_wizard_tree" model="ir.ui.view">
+        <field name="name">xf.generate.outstanding.balance.line.report.wizard.tree</field>
+        <field name="model">xf.generate.outstanding.balance.line.report.wizard</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom" edit="0" create="0" delete="0" decoration-danger="is_due">
+                <field name="invoice_date"/>
+                <field name="partner_id"/>
+                <field name="invoice_name"/>
+                <field name="jobsite_address"/>
+                <field name="invoice_amount"/>
+                <field name="invoice_amount_before_rebate"/>
+                <field name="outstanding_amount"/>
+                <field name="payment_term_id"/>
+                <field name="expiry_date" class="oe_inline_field red-text"/>
+                <field name="invoice_date_due" optional="hide"/>
+                <field name="is_due" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="xf_generate_outstanding_balance_line_report_wizard_search" model="ir.ui.view">
+        <field name="name">xf.generate.outstanding.balance.line.report.wizard.search</field>
+        <field name="model">xf.generate.outstanding.balance.line.report.wizard</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="salesperson_id"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_salesperson" string="Salesperson" domain="[]" context="{'group_by': 'salesperson_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_generate_soa_line_report_wizard">
+        <field name="name">Outstanding Balance Lines Report</field>
+        <field name="res_model">xf.generate.outstanding.balance.line.report.wizard</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{'group_by': 'salesperson_id'}</field>
+        <field name="search_view_id" ref="xf_generate_outstanding_balance_line_report_wizard_search"/>
+        <field name="target">new</field>
+    </record>
+
+    <record model="ir.actions.act_window" id="xf_outstanding_balance_report_action">
+        <field name="name">Outstanding Balance Report</field>
+        <field name="res_model">xf.generate.outstanding.balance.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

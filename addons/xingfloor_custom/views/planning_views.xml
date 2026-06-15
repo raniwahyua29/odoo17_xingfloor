@@ -1,0 +1,735 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="xf_view_planning_form_inherit" model="ir.ui.view">
+        <field name="name">xf.view.planning.form.inherit</field>
+        <field name="model">planning.slot</field>
+        <field name="inherit_id" ref="planning.planning_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group//group//field[@name='resource_id']" position="before">
+                <field name="is_delivery" widget="boolean_toggle" invisible="is_installation or is_order" string="Delivery" readonly="1"/>
+                <field name="is_installation" widget="boolean_toggle" invisible="is_delivery or is_order" string="Installation" readonly="1" force_save="1"/>
+                <field name="is_order" widget="boolean_toggle" invisible="is_delivery or is_installation" string="Sale Order" readonly="1" force_save="1"/>
+                <!-- <field name="subtask_id"/> -->
+                <field name="picking_id" options="{'no_quick_create': True, 'no_create_edit' : True}" required="is_delivery" force_save="1" readonly="1" invisible="not is_delivery" string="Delivery" domain="[('picking_type_code','=','outgoing')]"/>
+                <field name="xf_jobsite_address_name" invisible="1"/>
+                <field name="xf_jobsite_address_id" invisible="id or not is_installation" readonly="id" string="Jobsite Address Filter" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                <field name="task_id" options="{'no_quick_create': True, 'no_create_edit' : True}" readonly="id" required="(is_installation and not is_order) and not is_manual_creation"   force_save="1" invisible="not is_installation" domain="[('state','not in', ['1_done','1_canceled']), ('jobsite_address', 'ilike', xf_jobsite_address_name)]"/>
+                <field name="subtask_id" readonly="1" force_save="1" invisible="not subtask_id" options="{'no_open': False}"/>
+            </xpath>
+            <xpath expr="//group//group//field[@name='resource_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//group//group//field[@name='resource_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//group//group//field[@name='resource_id']" position="after">
+                <field name="installer_ids" widget="many2many_tags" readonly="0" force_save="1" string="Installer" invisible="not is_installation" options="{'no_create_edit': True, 'no_quick_create': True}"  required="(is_installation and not is_order) and not is_manual_creation"/>
+                <field name="state" invisible="1"/>
+                <field name="driver_domain" invisible="1"/>
+                <field name="subtask_driver_id" domain="[('id', 'in', driver_domain)]" widget="many2one_avatar_user" readonly="0" force_save="1" string="Driver" invisible="not is_installation" options="{'no_create_edit': True, 'no_quick_create': True}"  required="(is_installation and not is_order) and not is_manual_creation"/>
+                <!-- <field name="user_id" readonly="0" force_save="1" string="Installer" invisible="not is_installation" options="{'no_create_edit': True, 'no_quick_create': True}" domain="[('id','in',installer_ids)]" required="is_installation"/> -->
+                <field name="user_id" readonly="1" force_save="1" string="Driver" invisible="not is_delivery" options="{'no_create_edit': True, 'no_quick_create': True}" required="is_delivery"/>
+                <field name="helper_ids" widget="many2many_tags" readonly="1" force_save="1" invisible="not is_delivery" options="{'no_create_edit': True, 'no_quick_create': True}" required="is_delivery"/>
+            </xpath>
+            <xpath expr="//group//group//field[@name='company_id']" position="replace">
+                <field name="customer_id" string="Company"/>
+            </xpath>
+            <xpath expr="//group//group//field[@name='company_id']" position="after">
+                <field name="contact" readonly="1" force_save="1"/>
+                <field name="site_address" readonly="1" force_save="1"/>
+                <field name="directions" readonly="1" force_save="1"/>
+                <field name="sqft_area" readonly="1" force_save="1"/>
+                <field name="padlock_no" readonly="1" force_save="1"/>
+                <field name="code" readonly="1" force_save="1"/>
+            </xpath>
+            <xpath expr="//group//group[@name='slot_info_right']//field[@name='start_datetime']" position="before">
+                <field name="date_type" required="not is_manual_creation" readonly="is_delivery" force_save="1"/>
+            </xpath>
+            <xpath expr="//group//group[@name='slot_info_right']" position="inside">
+                <field name="house_type" readonly="1" force_save="1"/>
+                <field name="trim_door" readonly="1" force_save="1" invisible="1"/>
+                <field name="service_product_info" readonly="1" force_save="1"/>
+                <!-- <field name="protection_sheet" readonly="1" force_save="1" widget="boolean_toggle"/> -->
+                <field name="is_postpone" force_save="1" widget="boolean_toggle"/>
+                <field name="postpone_reason" invisible="not is_postpone" required="is_postpone"/>
+<!--                 <field name="leveling_date" invisible="not is_installation"/>
+                <field name="screeding_date" invisible="not is_installation"/>
+                <field name="dismantle_date" invisible="not is_installation"/> -->
+            </xpath>
+            <xpath expr="//group//group[@name='slot_info_right']" position="after">
+                <group>
+                </group>
+            </xpath>
+            <xpath expr="//field[@name='role_id']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='role_id']" position="after">
+                <field name="sale_id" options="{'no_quick_create': True, 'no_create_edit' : True}" readonly="1" force_save="1"/>
+                <field name="salesperson_id" options="{'no_quick_create': True, 'no_create_edit' : True}" readonly="1" force_save="1"/>
+            </xpath>
+            <xpath expr="//div[@class='my-4']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//label[@for='template_creation']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='template_creation']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='sale_line_id']" position="replace">
+                <field name="sale_line_id" groups="!sales_team.group_sale_salesman" options="{'no_create': True, 'no_open': True}" context="{'with_planning_remaining_hours': True, 'with_price_unit': True}" invisible="1"/>
+                <field name="sale_line_id" groups="sales_team.group_sale_salesman" options="{'no_create': True}" context="{'with_planning_remaining_hours': True, 'with_price_unit': True}" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="replace">
+                <div class="w-100" invisible="is_manual_creation">
+                    <field name="name" nolabel="1" placeholder="Additional Note" class="w-100"/>
+                </div>
+                <div class="w-100 mt-3">
+                    <label for="is_manual_creation" string="Create Manual" readonly="state == 'published'"/>
+                    <field name="is_manual_creation" widget="boolean_toggle" string="Create Manual" readonly="state == 'published'"/>
+                </div>
+            </xpath>
+            <xpath expr="//button[@name='action_send']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_send'][2]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_unpublish']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="invisible">picking_id != False</attribute>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <group name="manual_mode_container" invisible="not is_manual_creation" priority="1">
+                    <field name="start_datetime" string="Date" widget="daterange" options="{'end_date_field': 'end_datetime'}" required="is_manual_creation"/>
+                    <field name="end_datetime" invisible="1" />
+                    <field name="planning_message" placeholder="Type your manual planning narrative here..." required="is_manual_creation"/>
+                </group>
+            </xpath>
+
+            <xpath expr="//sheet/group[1]" position="attributes">
+                <attribute name="invisible">is_manual_creation</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="xf_planning_view_form_in_gantt" model="ir.ui.view">
+        <field name="name">xf.planning.view.form.in.gantt</field>
+        <field name="model">planning.slot</field>
+        <field name="inherit_id" ref="planning.planning_view_form_in_gantt"/>
+        <field name="arch" type="xml">
+            <xpath expr="//footer//button[@name='action_send'][@data-hotkey='v']" position="replace"/>
+            
+            <xpath expr="//footer//button[@name='action_send'][@data-hotkey='s']" position="replace"/>
+            
+            <xpath expr="//footer//button[@name='auto_plan_id']" position="replace"/>
+            
+            <xpath expr="//footer//button[@name='action_unpublish']" position="replace"/>
+        </field>
+    </record>
+
+    <record id="xf_planning_view_tree_inherit" model="ir.ui.view">
+        <field name="name">xf.planning.view.tree.inherit</field>
+        <field name="model">planning.slot</field>
+        <field name="inherit_id" ref="planning.planning_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_planning_publish_and_send']" position="attributes">
+                <attribute name="string">Publish</attribute>
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='end_datetime']" position="after">
+                <field name="planning_message" string="Planning Message" readonly="id" force_save="1" optional="hide"/>
+                <field name="sale_id"/>
+                <field name="site_address"/>
+                <field name="salesperson_id" widget="many2one_avatar_user"/>
+                <field name="subtask_id" string="Subtask" optional="show" readonly="id" force_save="1"/>
+                <field name="task_id" string="Task" readonly="id" force_save="1"/>
+                <field name="picking_id" string="Picking" readonly="id" force_save="1"/>
+            </xpath>
+            <xpath expr="//field[@name='allocated_hours']" position="attributes">
+                <attribute name="string">Time</attribute>
+            </xpath>
+            <xpath expr="//field[@name='resource_id']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='role_id']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='state']" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="xf_view_planning_gantt_inherit" model="ir.ui.view">
+        <field name="name">xf.view.planning.gantt.inherit</field>
+        <field name="model">planning.slot</field>
+        <field name="inherit_id" ref="planning.planning_view_gantt"/>
+        <field name="arch" type="xml">
+            <xpath expr="//gantt" position="attributes">
+                <attribute name="scales">day,week</attribute>
+                <attribute name="decoration-info">state == 'draft' or role_is_shaded == True</attribute>
+            </xpath>
+            <xpath expr="//gantt" position="inside">
+                <field name="is_installation"/>
+                <field name="is_delivery"/>
+                <field name="is_order"/>
+                <field name="is_planning_view"/>
+                <field name="salesperson_id"/>
+                <field name="customer_id"/>
+                <field name="contact"/>
+                <field name="site_address"/>
+                <field name="sqft_area"/>
+                <field name="padlock_no"/>
+                <field name="directions"/>
+                <field name="code"/>
+                <field name="trim_door"/>
+                <!-- <field name="protection_sheet"/> -->
+                <field name="delivery_date"/>
+                <field name="leveling_date"/>
+                <field name="screeding_date"/>
+                <field name="dismantle_date"/>
+                <field name="installation_date"/>
+                <field name="helper_ids"/>
+                <field name="user_id"/>
+                <field name="task_id"/>
+                <field name="picking_id"/>
+                <field name="subtask_installers"/>
+                <field name="date_type"/>
+                <field name="role_type"/>
+                <field name="start_datetime"/>
+                <field name="end_datetime"/>
+                <field name="name"/>
+                <field name="datetime_str"/>
+                <field name="other_users_str"/>
+                <field name="sale_id"/>
+                <!-- <field name="comment"/> -->
+                <field name="instruction_ids_str"/>
+                <field name="subtask_id"/>
+                <field name="is_bring_together_subtask"/>
+                <field name="subtask_user_installers_name"/>
+                <field name="subtask_driver_name"/>
+                <field name="is_postpone"/>
+                <field name="postpone_reason"/>
+                <field name="is_admin"/>
+                <field name="is_salesperson"/>
+                <field name="is_driver"/>
+                <field name="is_installer"/>
+                <field name="installer_ids"/>
+                <field name="subtask_user_installers_name"/>
+                <field name="subtask_driver_name"/>
+                <field name="login_id"/>
+                <field name="house_type"/>
+                <field name="service_product_info"/>
+                <field name="is_manual_creation"/>
+                <field name="planning_message"/>
+                <field name="role_is_shaded"/>
+            </xpath>
+            <xpath expr="//templates/div[@t-name='gantt-popover']" position="replace">
+                <div t-name="gantt-popover">
+                    <t t-if="is_manual_creation">
+                        <div style="padding: 5px;">
+                            <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                                <span style="background-color: #224a6f; color: #fff; padding: 3px 8px; border-radius: 12px; font-weight: 800; font-size: 11px; margin-right: 8px; text-transform: uppercase;">Manual</span>
+                                <span style="font-size: 14px; font-weight: bold; letter-spacing: 0.5px;">PLANNING</span>
+                            </div>
+                            
+                            <div style="font-size: 13px; line-height: 1.5; white-space: pre-wrap; margin-bottom: 12px; padding-bottom: 12px;">
+                                <t t-if="planning_message">
+                                    <t t-esc="planning_message"/>
+                                </t>
+                                <t t-else="">
+                                    <em style="color: #9e9e9e;">(No Message)</em>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+
+                    <t t-else="">
+                        <t t-if="is_salesperson and salesperson_id and salesperson_id[0] != login_id">
+                            <div>
+                                <strong>Reference: </strong>-
+                            </div>
+                            <div t-if="task_id">
+                                <strong>Title: </strong>-
+                            </div>
+                            <div>
+                                <strong>Salesperson: </strong>-
+                            </div>
+                            <div>
+                                <t t-if="task_id">
+                                    <strong>Installers: </strong>-
+                                </t>
+                                <t t-elif="picking_id">
+                                    <strong>Driver: </strong>-
+                                </t>
+                            </div>
+                            <div>
+                                <strong>Company: </strong>-
+                            </div>
+                            <div>
+                                <strong>Contact: </strong>-
+                            </div>
+                            <div>
+                                <strong>Site Address: </strong>-
+                            </div>
+                            <div>
+                                <strong>Sqft/Area: </strong>-
+                            </div>
+                            <div>
+                                <strong>Lock No.: </strong>-
+                            </div>
+                            <div>
+                                <strong>Directions: </strong>-
+                            </div>
+                            <div>
+                                <strong>Code: </strong>-
+                            </div>
+                            <br/>
+                            <br/>
+                            <div>
+                                <strong>Note: </strong>-
+                            </div>
+                            <div>
+                                <strong>House Type: </strong>-
+                            </div>
+                            <div>
+                                <strong>Service: </strong>-
+                            </div>
+                            <div>
+                                <strong>Protection Sheet: </strong>-
+                            </div>
+                            <div>
+                                <t t-if="is_postpone and postpone_reason">
+                                    <strong>Postpone Reason: </strong>-
+                                </t>
+                            </div>
+                            <div>
+                                <t t-set="date_name" t-value="'Date: '"/>
+
+                                <t t-if="date_type == 'delivery'">
+                                    <t t-set="date_name" t-value="'Delivery Date: '"/>
+                                </t>
+                                <t t-elif="date_type == 'leveling'">
+                                    <t t-set="date_name" t-value="'Leveling Date: '"/>
+                                </t>
+                                <t t-elif="date_type == 'screeding'">
+                                    <t t-set="date_name" t-value="'Screeding Date: '"/>
+                                </t>
+                                <t t-elif="date_type == 'dismantle'">
+                                    <t t-set="date_name" t-value="'Dismantle Date: '"/>
+                                </t>
+                                <t t-elif="date_type == 'installation'">
+                                    <t t-set="date_name" t-value="'Installation Date: '"/>
+                                </t>
+
+                                <strong><t t-esc="date_name"/></strong>
+
+                                <t t-if="datetime_str">
+                                    <t t-esc="datetime_str"/>
+                                </t>
+                                <t t-else="">-</t>
+                            </div>
+                            <div>
+                                <t t-if="is_delivery">
+                                    <strong>Helpers: </strong>-
+                                </t>
+                            </div>
+                            <div>
+                                <strong>Instruction: </strong>-
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <div>
+                                <strong>Reference: </strong>
+                                <t t-if="picking_id">
+                                    <t t-esc="picking_id[1]"/>
+                                </t>
+                                <t t-elif="task_id">
+                                    <t t-esc="task_id[1]"/>
+                                </t>
+                                <t t-elif="sale_id">
+                                    <t t-esc="sale_id[1]"/>
+                                </t>
+                                <t t-else="">
+                                    -
+                                </t>
+                            </div>
+                            <div t-if="task_id">
+                                <strong>Title: </strong>
+                                <t t-if="subtask_id">
+                                    <t t-esc="subtask_id[1]"/>
+                                </t>
+                                <t t-else="">
+                                    -
+                                </t>
+                            </div>
+                            <div>
+                                <strong>Salesperson: </strong>
+                                <t t-if="salesperson_id">
+                                    <t t-esc="salesperson_id[1]"/>
+                                </t>
+                                <t t-else="">
+                                    -
+                                </t>
+                            </div>
+                            <div>
+                                <t t-if="picking_id">
+                                    <strong>Driver: </strong>
+                                    <t t-esc="user_id[1]"/>
+                                </t>
+                            </div>
+                            <div>
+                                <strong>Company: </strong>
+                                <t t-if="customer_id">
+                                    <t t-esc="customer_id[1]"/>
+                                </t>
+                                <t t-else="">
+                                    -
+                                </t>
+                            </div>
+                            <div>
+                                <strong>Contact: </strong>
+                                <t t-if="contact">
+                                    <t t-esc="contact"/>
+                                </t>
+                                <t t-else="">
+                                    -
+                                </t>
+                            </div>
+                            <div>
+                                <strong>Site Address: </strong>
+                                <t t-if="site_address">
+                                    <t t-esc="site_address"/>
+                                </t>
+                                <t t-else="">
+                                    -
+                                </t>
+                            </div>
+                            <div>
+                                <strong>Sqft/Area: </strong>
+                                <t t-if="sqft_area">
+                                    <t t-esc="sqft_area"/>
+                                </t>
+                                <t t-else="">
+                                    -
+                                </t>
+                            </div>
+                            <div>
+                                <strong>Lock No.: </strong>
+                                <t t-if="padlock_no">
+                                    <t t-esc="padlock_no"/>
+                                </t>
+                                <t t-else="">
+                                    -
+                                </t>
+                            </div>
+                            <div>
+                                <strong>Directions: </strong>
+                                <t t-if="directions">
+                                    <t t-esc="directions"/>
+                                </t>
+                                <t t-else="">
+                                    -
+                                </t>
+                            </div>
+                            <div>
+                                <strong>Code: </strong>
+                                <t t-if="code">
+                                    <t t-esc="code"/>
+                                </t>
+                                <t t-else="">
+                                    -
+                                </t>
+                            </div>
+                            <br/>
+                            <br/>
+                            <div t-if="!picking_id">
+                                <strong>Note: </strong>
+                                <t t-if="name">
+                                    <t t-esc="name"/>
+                                </t>
+                                <t t-else="">
+                                    -
+                                </t>
+                            </div>
+                            <div>
+                                <strong>House Type: </strong>
+                                <t t-if="house_type">
+                                    <t t-esc="house_type"/>
+                                </t>
+                                <t t-else="">
+                                    -
+                                </t>
+                            </div>
+                            <div>
+                                <strong>Service: </strong>
+                                <t t-if="service_product_info">
+                                    <t t-esc="service_product_info"/>
+                                </t>
+                                <t t-else="">
+                                    -
+                                </t>
+                            </div>
+                            <!-- <div>
+                                <strong>Protection Sheet: </strong>
+                                <t t-if="protection_sheet">
+                                    Yes
+                                </t>
+                                <t t-else="">
+                                    No
+                                </t>
+                            </div> -->
+                            <div>
+                                <strong>Postpone Reason: </strong>
+                                <t t-if="is_postpone and postpone_reason">
+                                    <t t-esc="postpone_reason"/>
+                                </t>
+                                <t t-else="">
+                                    -
+                                </t>
+                            </div>
+                            <div>
+                                <t t-set="date_name" t-value="'Date: '"/>
+
+                                <t t-if="date_type == 'delivery'">
+                                    <t t-set="date_name" t-value="'Delivery Date: '"/>
+                                </t>
+                                <t t-elif="date_type == 'leveling'">
+                                    <t t-set="date_name" t-value="'Leveling Date: '"/>
+                                </t>
+                                <t t-elif="date_type == 'screeding'">
+                                    <t t-set="date_name" t-value="'Screeding Date: '"/>
+                                </t>
+                                <t t-elif="date_type == 'dismantle'">
+                                    <t t-set="date_name" t-value="'Dismantle Date: '"/>
+                                </t>
+                                <t t-elif="date_type == 'installation'">
+                                    <t t-set="date_name" t-value="'Installation Date: '"/>
+                                </t>
+
+                                <strong><t t-esc="date_name"/></strong>
+
+                                <t t-if="datetime_str">
+                                    <t t-esc="datetime_str"/>
+                                </t>
+                                <t t-else="">-</t>
+                            </div>
+                            <div>
+                                <t t-if="is_delivery">
+                                    <strong>Helpers: </strong>
+                                    <t t-esc="other_users_str"/>
+                                </t>
+                            </div>
+                            <div>
+                                <t t-if="instruction_ids_str">
+                                    <t t-foreach="instruction_ids_str.split('\n')" t-as="line_index">
+                                        <t t-if="line_index_index == 0">
+                                            <div><strong>Instructions: </strong><t t-esc="line_index"/></div>
+                                        </t>
+                                        <t t-else="">
+                                            <div><t t-esc="line_index"/></div>
+                                        </t>
+                                    </t>
+                                </t>
+                                <t t-else="">
+                                    <div><strong>Instructions: </strong>-</div>
+                                </t>
+                            </div>
+                            <div t-if="task_id" style="margin-top: 15px; padding-top: 8px; font-size: 14px;">
+                                <div t-if="subtask_id">
+                                    <strong>Driver: </strong>
+                                    <span style="font-weight: bold;"><t t-esc="subtask_driver_name or '-'"/></span>
+                                </div>
+                                <div>
+                                    <strong>Installer: </strong>
+                                    <span style="font-weight: bold;"><t t-esc="subtask_user_installers_name"/></span>
+                                </div>
+                            </div>
+                        </t>
+                    </t>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="planning.planning_action_schedule_by_resource" model="ir.actions.act_window">
+        <field name="name">Schedule by Resource</field>
+        <field name="res_model">planning.slot</field>
+        <field name="view_mode">gantt,tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No shifts found. Let's create one!
+            </p>
+            <p>
+                Schedule your human and material resources across roles, projects and sales orders.
+            </p>
+        </field>
+    </record>
+
+    <record id="xf_planning_view_search_base" model="ir.ui.view">
+        <field name="name">xf.planning.slot.search.base</field>
+        <field name="model">planning.slot</field>
+        <field name="priority">1000</field>
+        <field name="inherit_id" ref="planning.planning_view_search_base"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='resource_id']" position="after">
+                <field name="sale_order_id" string="Reference" filter_domain="['|', '|', ('sale_id', 'ilike', self), ('picking_id', 'ilike', self),('task_id','ilike',self)]"/>
+                <field name="site_address"/>
+                <field name="user_id" string="Driver/Installer"/>
+                <field name="salesperson_id"/>
+                <field name="customer_id" string="Company/Partner"/>
+                <field name="installer_name" string="Installers" filter_domain="[('installer_name', 'ilike', self)]"/>
+                <field name="other_users_str" string="Driver / Helpers" filter_domain="[('other_users_str', 'ilike', self)]"/>
+            </xpath>
+            <xpath expr="//field[@name='resource_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='company_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='manager_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='department_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='job_title']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//group" position="inside">
+                <filter name="group_by_user" context="{'group_by':'user_id'}"/>
+            </xpath>
+            <xpath expr="//filter[@name='group_by_department']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='group_by_manager']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='group_by_resource']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='group_by_company']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='group_by_sale_order_line']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='unwanted_shifts']" position="after">
+                <separator/>
+                <field name="role_type" invisible="1"/>
+                <field name="is_subcon" invisible="1"/>
+                <filter name="inhouse_employee" string="Inhouse Employee Only" domain="[('is_subcon', '=', False)]"/>
+                <filter name="subcon_only" string="Subcon Only" domain="[('is_subcon', '=', True)]"/>
+                <filter name="postponed_only" string="Postponed Only" domain="[('is_postpone', '=', True)]"/>
+                <filter name="is_manual_creation_only" string="Manual Creation Only" domain="[('is_manual_creation', '=', True)]"/>
+                <separator/>
+                <filter name="installer" string="Installer" domain="[('role_type', '=', 'installer')]"/>
+                <filter name="driver" string="Driver" domain="[('role_type', '=', 'driver')]"/>
+                <filter name="booked" string="Booked" domain="[('role_type', '=', 'booked')]"/>
+            </xpath>
+            <xpath expr="//filter[@name='my_team_shifts']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='my_department_shifts']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='unwanted_shifts']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='my_role']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='shift_planned']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='conflict_shifts']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='employees']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='materials']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='role_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='my_shifts']" position="replace">
+                <filter name="my_shifts" string="My Shifts" domain="['|','|','|',('salesperson_id', '=', uid),('driver_id','=',uid),('user_id','=',uid),('installer_ids','in',[uid])]" />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="xf_planning_view_search_inherit_planning_hr_skills" model="ir.ui.view">
+        <field name="name">xf.planning.view.search.inherit.planning.hr.skills</field>
+        <field name="model">planning.slot</field>
+        <field name="inherit_id" ref="planning_hr_skills.planning_view_search_inherit_planning_hr_skills"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='employee_skill_ids']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="xf_planning_slot_view_search_inherit_sale_planning" model="ir.ui.view">
+        <field name="name">xf.planning.slot.search.inherit.sale.planning</field>
+        <field name="model">planning.slot</field>
+        <field name="inherit_id" ref="sale_planning.planning_slot_view_search_inherit_sale_planning"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='sale_order_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='my_sale_orders']" position="replace">
+                <filter string="My Sales Orders" name="my_sale_orders" domain="[('salesperson_id','=', uid)]" groups="sales_team.group_sale_salesman"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="xf_jobsite_address_view_tree" model="ir.ui.view">
+        <field name="name">xf.jobsite.address.tree</field>
+        <field name="model">xf.jobsite.address</field>
+        <field name="arch" type="xml">
+            <tree string="Jobsite Address List">
+                <field name="name"/>
+                <field name="task_list"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="xf_planning_role_view_tree_inherit" model="ir.ui.view">
+        <field name="name">xf.planning.role.tree.inherit</field>
+        <field name="model">planning.role</field>
+        <field name="inherit_id" ref="planning.planning_role_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="date_type" optional="show"/>
+                <field name="is_shaded" widget="boolean_toggle" optional="show"/>
+            </field>
+            <xpath expr="//field[@name='resource_ids']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="xf_planning_role_tree_inherit_sale_planning" model="ir.ui.view">
+        <field name="name">xf.planning.role.tree.inherit.sale.planning</field>
+        <field name="model">planning.role</field>
+        <field name="inherit_id" ref="sale_planning.planning_role_view_tree_inherit_sale_planning"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_ids']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

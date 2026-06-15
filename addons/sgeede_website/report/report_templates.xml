@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="sgeede_website.custom_layout_report" inherit_id="web.external_layout_standard">
+            <!-- Header -->
+            <xpath expr="//div[@t-attf-class='header o_company_#{company.id}_layout']" position="replace">
+                <!-- <img class="position-absolute" src="/sgeede_website/static/src/img/report/sgeede-transparent.png" style="margin-top:100px; left:5%; width:80%; height:auto; "/> -->
+                <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
+                    <div class="row position-relative sgeede_custom_header" style="">
+                        <div class="col-3 text-left" style="margin-top:140px; font-size:13px; line-height:13px;">
+                            <span class="text-sm">Contact us : </span>
+                            <br/>
+                            <span class="text-sm">Phone : </span><span class="text-sm" t-field="company.phone"/>
+                            <br/>
+                            <span class="text-sm">Email : </span><span class="text-sm" t-field="company.email"/>
+                            <br/>
+                            <span class="text-sm">Website : </span><span class="text-sm" t-field="company.website"/>
+                        </div>
+                        <div class="offset-6 col-3 text-right" style="margin-top:140px;text-align:right !important;font-size:13px; line-height:13px;">
+                            <t t-if="is_singapore_detail">
+                                <span t-field="company.singapore_details" />
+                            </t>
+                            <t t-else="">
+                                <span t-field="company.company_details" />
+                            </t>
+                        </div>
+                        <img src="/sgeede_website/static/src/img/report/sgeede-header.png" class="position-absolute" style="top:0; left:0; width:100%; height:auto; margin-top:40px"/>
+                        <img src="/sgeede_website/static/src/img/report/sgeede-header-top.png" class="position-absolute" style="top:0; left:0; width:100%; height:auto"/>
+                    </div>
+                </div>
+            </xpath>
+
+            <xpath expr="//div[@class='pt-5']" position="replace">
+                <div class="">
+                    <!-- This div ensures that the address is not cropped by the header. -->
+                    <t t-call="web.address_layout"/>
+                </div>
+            </xpath>
+
+            <!-- Footer -->
+            <xpath expr="//div[@t-attf-class='footer o_standard_footer o_company_#{company.id}_layout']" position="replace">
+                <div t-attf-class="footer o_standard_footer o_company_#{company.id}_layout">
+                    <div class="text-center position-relative" style="overflow:visible !important; height:40px; color:white; background: url('sgeede_website/static/src/img/report/sgeede-footer.png'); padding-top:8px">
+                        <!-- <img class="position-absolute" src="/sgeede_website/static/src/img/report/sgeede-footer.png" style="z-index:6; width:200%; height:100%;"/> -->
+                        <!-- <ul class="list-inline mb4" sytle="z-index:10">
+                            <div t-field="company.report_footer"/>
+                        </ul> -->
+
+                        <div t-if="report_type == 'pdf'" class="" sytle="z-index:10; color:white; margin-top:10px">
+                            Page: <span class="page"/> / <span class="topage"/>
+                        </div>
+                        <!-- <div t-if="report_type == 'pdf' and display_name_in_footer" class="text-muted" sytle="z-index:10">
+                            <span t-out="o.name">(document name)</span>
+                        </div> -->
+                    </div>
+                </div>
+            </xpath>
+        </template>
+
+        <template id="sgeede_website.report_saleorder_document_inherit_custom" inherit_id="sale.report_saleorder_document">
+            <xpath expr="//table[@class='table table-sm o_main_table table-borderless mt-4']" position="attributes">
+                <attribute name="class">table table-sm o_main_table mt-4</attribute>
+            </xpath>
+        </template>
+
+        <template id="sgeede_website.report_invoice_document_inherit_custom" inherit_id="account.report_invoice_document">
+            <xpath expr="//table[@class='table table-sm o_main_table table-borderless']" position="attributes">
+                <attribute name="class">table table-sm o_main_table</attribute>
+            </xpath>
+
+            <xpath expr="//p[@name='payment_communication']" position="after">
+                <span t-if="o.company_id.invoice_payment_details" t-field="o.company_id.invoice_payment_details" />
+            </xpath>
+        </template>
+
+        <record id="action_report_saleorder_singapore" model="ir.actions.report">
+            <field name="name">PDF Quote SG</field>
+            <field name="model">sale.order</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">sgeede_website.report_saleorder_custom</field>
+            <field name="report_file">sgeede_website.report_saleorder_custom</field>
+            <field name="print_report_name">(object.state in ('draft', 'sent') and 'Quotation - %s' % (object.name)) or 'Order - %s' % (object.name)</field>
+            <field name="binding_model_id" ref="sale.model_sale_order"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <template id="report_saleorder_custom">
+            <t t-call="sale.report_saleorder_raw">
+                <t t-set="is_singapore_detail" t-value="True"/>
+            </t>
+        </template>
+    </data>
+</odoo>

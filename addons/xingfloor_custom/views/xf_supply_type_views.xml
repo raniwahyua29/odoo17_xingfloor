@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_supply_type_tree_view" model="ir.ui.view">
+        <field name="name">xf.supply.type.tree.view</field>
+        <field name="model">xf.supply.type</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" />
+                <field name="supply_type" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="xf_supply_type_form_view" model="ir.ui.view">
+        <field name="name">xf.supply.type.form.view</field>
+        <field name="model">xf.supply.type</field>
+        <field name="arch" type="xml">
+            <form string="Supply Type">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" required="1"/>
+                        </group>
+                        <group>
+                            <field name="supply_type" />
+                            <field name="is_supply" />
+                            <field name="is_install" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="xf_supply_type_action" model="ir.actions.act_window">
+        <field name="name">Xingfloor Supply Type</field>
+        <field name="res_model">xf.supply.type</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+    </record>
+</odoo>

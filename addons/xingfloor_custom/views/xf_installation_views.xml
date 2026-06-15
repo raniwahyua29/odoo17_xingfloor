@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_installation_type_tree" model="ir.ui.view">
+        <field name="name">xf.installation.type.tree</field>
+        <field name="model">xf.installation.type</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom" create="1" edit="1" delete="1">
+                <field name="name" required="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_xf_installation_type" model="ir.actions.act_window">
+        <field name="name">Installation Type</field>
+        <field name="res_model">xf.installation.type</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new Installation Type
+            </p>
+        </field>
+    </record>
+</odoo>

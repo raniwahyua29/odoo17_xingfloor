@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="room.RoomBookingView" t-inherit-mode="extension">
+        <xpath expr="//RoomBookingForm" position="replace">
+            <RoomBookingForm bookings="state.bookings" createBooking.bind="scheduleBooking" cancel.bind="resetBookingForm" editBooking.bind="editBooking" bookingName="state.bookingName" attendeeIds="state.attendeeIds" bookingToEdit="state.bookingToEdit"/>
+        </xpath>
+        <xpath expr="//input[1]" position="after">
+            <input t-if="!nextBooking || nextBooking.interval.start > now.plus({minutes: 15})" t-model.lazy.trim="state.attendeeIds" id="quick_attendee_ids" class="form-control flex-grow-1 mt-3" name="quick_attendee_ids" type="hidden" t-ref="attendees"/>
+        </xpath>
+        <xpath expr="//RoomBookingRemainingTime" position="before">
+            <div class="attendee_tags">
+                <t t-foreach="state.currentBooking.attendee_ids" t-as="attendee" t-key="attendee.id">
+                    <span class="badge rounded-pill bg-primary mx-1" t-esc="attendee.text"/>
+                </t>
+            </div>
+        </xpath>
+    </t>
+</templates>

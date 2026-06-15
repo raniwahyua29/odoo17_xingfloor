@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_add_delivery_fee_wizard_form" model="ir.ui.view">
+        <field name="name">xf.add.delivery.fee.wizard.form</field>
+        <field name="model">xf.add.delivery.fee.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Add Delivery Amount" class="oe_form">
+                <group>
+                    <group>
+                        <field name="sale_id" readonly="1" force_save="1" invisible="1"/>
+                        <field name="product_id" readonly="1" force_save="1" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                    </group>
+                    <group>
+                        <field name="amount" required="1" force_save="1"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="Add" type="object" name="action_confirm_delivery_fee" class="btn btn-primary"/>
+                    <button string="Close" class="btn btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

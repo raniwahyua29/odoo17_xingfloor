@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_request_postpone_wizard_form" model="ir.ui.view">
+        <field name="name">xf.request.postpone.wizard.form</field>
+        <field name="model">xf.request.postpone.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Request Postpone">
+                <group>
+                    <field name="task_id" readonly="1" invisible="not task_id" />
+                    <field name="is_rejected_work_permit" invisible="not task_id"/>
+                    <field name="picking_id" readonly="1" invisible="not picking_id" />
+                    <field name="postpone_reason" required="1" />
+                    <field name="is_request_date" invisible="hide_is_request_date"/>
+                    <field name="postpone_request_date" invisible="not is_request_date and not show_postpone_request_date" required="is_request_date or picking_id"/>
+                    <field name="hide_is_request_date" invisible="1" />
+                    <field name="show_postpone_request_date" invisible="1" />
+                </group>
+                <footer>
+                    <button string="Submit" type="object" name="action_submit_postpone_request" class="btn-primary"/>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="xf_image_gallery_form" model="ir.ui.view">
+        <field name="name">xf.image.gallery.form</field>
+        <field name="model">xf.image.gallery</field>
+        <field name="arch" type="xml">
+            <form string="Images Gallery">
+                <div class="d-flex gap-2">
+                    <div>
+                        <field name="image" widget="image" options="{'size': [300, 300]}" />
+                    </div>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="xf_image_gallery_kanban_view" model="ir.ui.view">
+        <field name="name">xf.image.gallery.kanban</field>
+        <field name="model">xf.image.gallery</field>
+        <field name="arch" type="xml">
+          <kanban string="Images Gallery" create="0" delete="1" edit="1">
+                <field name="id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="card oe_kanban_global_click p-0">
+                            <div class="o_squared_image">
+                                <img class="card-img-top" t-att-src="kanban_image('xf.image.gallery', 'image', record.id.raw_value)" alt="Image Gallery" />
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="xf_image_gallery_kanban_view_2" model="ir.ui.view">
+        <field name="name">xf.image.gallery.kanban2</field>
+        <field name="model">xf.image.gallery</field>
+        <field name="arch" type="xml">
+          <kanban string="Images Gallery" create="1" delete="1" edit="1">
+                <field name="id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="card oe_kanban_global_click p-0">
+                            <div class="o_squared_image">
+                                <img class="card-img-top" t-att-src="kanban_image('xf.image.gallery', 'image', record.id.raw_value)" alt="Image Gallery" />
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+</odoo>

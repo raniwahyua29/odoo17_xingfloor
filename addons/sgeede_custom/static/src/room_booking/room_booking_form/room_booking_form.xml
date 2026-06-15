@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="room.RoomBookingForm" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('input-group')]" position="after">
+            <div class="input-group o_sgeede_room_attendee">
+                <span class="input-group-text">
+                    <i class="fa fa-users"/>
+                </span>
+                <input id="attendee_ids" class="form-control flex-grow-1" name="attendee_ids" type="hidden"/>
+            </div>
+        </xpath>
+    </t>
+</templates>

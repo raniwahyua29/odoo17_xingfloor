@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="xf_view_site_survey_tree" model="ir.ui.view">
+        <field name="name">xf.site.survey.tree</field>
+        <field name="model">xf.site.survey</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" optional="show" />
+                <field name="customer_id" optional="show" context="{'xf_width': '500px'}" />
+                <field name="address" optional="hide" />
+                <field name="jobsite_address" optional="show" context="{'xf_width': '500px'}" />
+                <field name="contact" optional="show" />
+                <field name="salesperson_id" optional="show" />
+                <field name="survey_date" optional="show" />
+                <field name="survey_date_to" optional="show" invisible="1" />
+                <field name="surveyor_id" optional="show" />
+                <field name="activity_ids" widget="kanban_activity" optional="show" />
+                <field name="invoice_status" widget='badge' decoration-info="invoice_status == 'to invoice'" decoration-success="invoice_status == 'invoiced'" optional="show" />
+                <field name="state" widget='badge' decoration-success="state == 'completed'" decoration-danger="state == 'delayed'" decoration-muted="state == 'cancelled'" decoration-warning="state == 'ongoing'" decoration-info="state == 'posted'" optional="show" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="xf_view_site_survey_form" model="ir.ui.view">
+        <field name="name">xf.site.survey.form</field>
+        <field name="model">xf.site.survey</field>
+        <field name="arch" type="xml">
+            <form string="Site Survey">
+                <header>
+                    <button name="action_create_sale_order_id" string="Create Quotation" class="btn-primary" type="object" invisible="state == 'cancelled' or sale_id != False"/>
+                    <button name="action_cancel" t-attf-class="btn-primary" string="Cancel" type="object" invisible="state in ['cancelled'] or not sale_id"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state in ['cancelled'] or sale_id"/>
+                    <field name="state" widget="statusbar" options="{'clickable': '1', 'fold_field': 'fold'}" statusbar_visible="posted,ongoing,completed,delayed" readonly="state == 'cancelled'" />
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box" invisible="not sale_id">
+                        <button name="linked_sale_order_id" type="object" class="oe_stat_button" icon="fa-pencil-square-o">
+                            <field name="sale_id" widget="statinfo" string="Sale Order"/>
+                        </button>
+                    </div>
+                    <div class="oe_title" style="margin-bottom: 20px;">
+                        <h1>
+                            <field name="name" class="o_form_field" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <label for="customer_id" string="Customer" class="oe_inline"/>
+                            <div class="o_row">
+                                <field name="partners" invisible="1"/>
+                                <field name="customer_id" widget="many2one" options="{'no_create': True}" domain="[('id','in',partners)]" context="{'res_partner_search_mode': 'customer', 'show_address': 1, 'show_vat': True}" readonly="state == 'cancelled'" required="1"/>
+                                <field name="is_partner_have_child" invisible="1"/>
+                                <button type="object" name="action_search_more_partner" class="bg-transparent" invisible="is_partner_have_child" context="{'is_from_survey': True}">
+                                    <span class="fa fa-search cursor-pointer" style="color: green;"></span>
+                                </button>
+                                <button type="object" name="action_search_more_partner" class="bg-transparent" invisible="not is_partner_have_child" context="{'is_from_survey': True}">
+                                    <span class="fa fa-search cursor-pointer" style="color: red;"></span>
+                                </button>
+                            </div>
+                            <field name="jobsite_address" readonly="state == 'cancelled'"/>
+                            <field name="delivery_address" readonly="state == 'cancelled'"/>
+                            <field name="other_details"></field>
+                            <field name="salesperson_id" options="{'no_create': True}" readonly="state == 'cancelled'" domain="[('xf_user_type_ids.type', '=', 'salesperson')]"/>
+                            <field name="sale_id" options="{'no_create': True}" readonly="1"/>
+                            <field name="show_reschedule_button" invisible="1"></field>
+                            <field name="order_state" invisible='1'></field>
+                            <field name="surveyor_remarks"></field>
+                        </group>
+                        <group>
+                            <group style="width: 95%; grid-template-columns: .65fr 2fr;">
+                                <field name="create_date" string="Create Date"></field>
+                            </group>
+                            <group style="width: 100%;">
+                                <group style="width: 95%; grid-template-columns: .7fr 2fr;" class="pe-2">
+                                <label for="survey_date" string="Survey Start Date &amp; Time" class="text-danger" invisible="survey_date"/>
+                                <label for="survey_date" string="Survey Start Date &amp; Time" invisible="not survey_date"/>
+                                    <field name="survey_date" readonly="state == 'cancelled'" string="Survey Start Date &amp; Time" nolabel="1"/>
+                                    <field name="survey_date_to" invisible="1" readonly="state == 'cancelled' or order_state == 'sale'" string="Survey End Date &amp; Time" widget="empty_danger_char"/>
+                                    <!-- <field name="survey_date" widget="daterange" options="{'end_date_field': 'survey_date_to', 'always_range': '1'}" onchange='1' readonly="state == 'cancelled' or order_state == 'sale'" required="1" string="Survey Date &amp; Time"/> -->
+                                    <!-- <field name="survey_date_to" widget="daterange" readonly="state == 'cancelled' or order_state == 'sale'" required="1" no_label='1' invisible='1'/> -->
+                                </group>
+                                <group style="width: 20px;" class="d-flex align-items-center ps-0 m-0">
+                                    <button type="object" name="action_reschedule" class="bg-transparent" context="{'reschedule_type': 'survey'}" invisible="state == 'cancelled' or order_state != 'sale' or not show_reschedule_button">
+                                        <span class="fa fa-repeat cursor-pointer"></span>
+                                    </button>
+                                </group>
+                                <group style="width: 95%; grid-template-columns: .7fr 2fr;" class="pe-2">
+                                    <field name="survey_day" readonly="1"></field>
+                                </group>
+                                <group style="width: 95%; grid-template-columns: .7fr 2fr;" class="pe-2">
+                                    <field name="surveyor_domain" invisible="1"></field>
+                                    <field name="surveyor_id" options="{'no_create': True}" readonly="state == 'cancelled' or order_state == 'sale'" required="1" domain="[('id', 'in', surveyor_domain)]"/>
+                                </group>
+                                <group style="width: 20px;" class="d-flex align-items-center ps-0 m-0">
+                                    <button type="object" name="action_reassign" class="bg-transparent" context="{'reassign_type': 'surveyor', 'surveyor_domain': surveyor_domain}" invisible="not show_reschedule_button or order_state != 'sale' or state == 'cancelled'">
+                                        <span class="fa fa-repeat cursor-pointer"></span>
+                                    </button>
+                                </group>
+                                <group style="width: 95%; grid-template-columns: .7fr 2fr;" class="pe-2">
+                                    <!-- <field name="installation_date" readonly="state == 'cancelled' or order_state == 'sale'" required="1"/> -->
+                                    <span class="fw-bold text-nowrap">Installation Date</span>
+                                    <div class="d-flex align-items-center w-100" style="gap: 10px;">
+                                        <field name="installation_date" readonly="state == 'cancelled' or order_state == 'sale'" class="oe_inline" style="width: 220px;" />
+                                        <span class="text-nowrap">To</span>
+                                        <field name="installation_date_to" readonly="state == 'cancelled' or order_state == 'sale'" class="oe_inline" style="width: 220px;" />
+                                    </div>
+                                </group>
+                                <group style="width: 20px;" class="d-flex align-items-center ps-0 m-0">
+                                    <button type="object" name="action_view_installation_list" class="bg-transparent" context="{'show_date': True }" invisible="state == 'cancelled' or order_state != 'sale' or not show_reschedule_button">
+                                        <span class="fa fa-repeat cursor-pointer"></span>
+                                    </button>
+                                </group>
+                                <group style="width: 95%; grid-template-columns: .7fr 2fr;" class="pe-2">
+                                    <field name="installation_day" readonly="1"></field>
+                                </group>
+                            </group>
+                            <group style="width: 95%; grid-template-columns: .65fr 2fr;">
+                                <field name="attention"></field>
+                                <field name="contact" string="Phone" readonly="1"/>
+                                <label for="padlock_no" class="text-danger" invisible="padlock_no"/>
+                                <label for="padlock_no" invisible="not padlock_no"/>
+                                <field name="padlock_no" readonly="state == 'cancelled'" nolabel="1"/>
+                                <field name="is_request_datetime"/>
+                                <field name="duration" invisible="not is_request_datetime" required="is_request_datetime"/>
+                                <!-- <field name="remark" readonly="state == 'cancelled'"/> -->
+                                <!-- <field name="is_floor_uneven" string="Floor Uneven"></field> -->
+                            </group>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Detail" readonly="state == 'cancelled'">
+                            <group col="2">
+                                <group string="House Type">
+                                    <field name="house_type" readonly="state == 'cancelled'"/>
+                                </group>
+                                <group string="Summary" col="2">
+                                    <group>
+                                        <field name="dismantle_vinyl" readonly="state == 'cancelled'"/>
+                                        <field name="dismantle_skirting" readonly="state == 'cancelled'"/>
+                                        <field name="bring_patty" readonly="state == 'cancelled'"/>
+                                        <field name="shifting_furniture" readonly="state == 'cancelled'"/>
+                                    </group>
+                                    <group>
+                                        <field name="bring_hand_cutter" readonly="state == 'cancelled'"/>
+                                        <field name="leveling" readonly="state == 'cancelled'"/>
+                                        <field name="is_grinder_machine" readonly="state == 'cancelled'"/>
+                                        <field name="is_dismantle_carpentry" readonly="state == 'cancelled'"/>
+                                        <field name="is_hand_cutter" readonly="state == 'cancelled'"/>
+                                    </group>
+                                </group>
+                            </group>
+                            <field string="" name="area_ids" readonly="state == 'cancelled'">
+                                <tree editable="bottom">
+                                    <field string="Type" name="area_id" options="{'no_create': True}" optional="show"/>
+                                    <field name="area_name" string="Type Name" optional="show" />
+                                    <field name="product_category_id" optional="show"/>
+                                    <field name="dismantle_vinyl" optional="show"/>
+                                    <field name="dismantle_skirting" optional="show"/>
+                                    <field name="leveling" optional="show"/>
+                                    <!-- <field name="is_floor_uneven" string="Floor Uneven"></field> -->
+                                    <field name="xf_site_survey_area_item_ids" column_invisible="1" />
+                                    <button name="action_open_measurement_item_form" type="object" icon="fa-bars" role="img" title="Add Measurement Item" invisible="not xf_site_survey_area_item_ids" />
+                                    <button name="action_open_measurement_item_form" type="object" icon="fa-bars" role="img" title="Add Measurement Item" class="xf-button-danger" invisible="xf_site_survey_area_item_ids" />
+                                </tree>
+                            </field>
+
+                            <group col="2">
+                                <group col='2'>
+                                    <group>
+                                        <field name="code_pvc_l" string="L" readonly="state == 'cancelled'"/>
+                                        <field name="code_pvc_t" string="T" readonly="state == 'cancelled'"/>
+                                        <field name="code_pvc_d" string="D" readonly="state == 'cancelled'"/>
+                                        <field name="trim_door" readonly="state == 'cancelled'"/>
+                                    </group>
+                                    <group>
+                                        <field name="alum_1" readonly="state == 'cancelled'"/>
+                                        <field name="alum_2" readonly="state == 'cancelled'"/>
+                                        <field name="edging" readonly="state == 'cancelled'"/>
+                                        <field name="metal_door"></field>
+                                    </group>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Platform" readonly="state == 'cancelled'">
+                            <group col="2">
+                                <group>
+                                    <field name="led_concept" readonly="state == 'cancelled'" />
+                                </group>
+                                <group>
+                                    <field name="estimate_total_plywood_needed" readonly="state == 'cancelled'" />
+                                </group>
+                            </group>
+                            <field string="" name="platform_ids" readonly="state == 'cancelled'">
+                                <tree editable="bottom">
+                                    <field name="thickness_of_plywood" optional="show" />
+                                    <field name="area" optional="show" />
+                                    <field name="height" optional="show" />
+                                    <field name="full_pcs" optional="show" />
+                                    <field name="half_pcs" optional="show" />
+                                    <field name="cut_pcs" optional="show" />
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Floor Plan" readonly="state == 'cancelled'">
+                            <field name="floor_plan_image_ids" class="o_website_sale_image_list" context="{'default_name': name, 'kanban_view_ref': 'xingfloor_custom.xf_image_gallery_kanban_view_2'}" mode="kanban" add-label="Add a Floor Plan" nolabel="1" />
+                        </page>
+                        <page string="Remark">
+                            <field colspan="2" name="remark" type="html" options="{'collaborative': true, 'resizable': false}" placeholder="Add details about this survey..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="xf_measurement_item_form" model="ir.ui.view">
+        <field name="name">xf.measurement.item.form</field>
+        <field name="model">xf.site.survey.area</field>
+        <field name="arch" type="xml">
+            <form string="Measurement Item">
+                <sheet>
+                    <field name="xf_site_survey_area_item_ids">
+                        <tree editable="bottom">
+                            <field name="xf_site_survey_area_id" column_invisible="1"/>
+                            <field name="measurement" />
+                        </tree>
+                    </field>
+                </sheet>
+                <footer>
+                    <button string="Save" class="btn-primary" special="save"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_xf_site_survey_tree" model="ir.actions.act_window">
+        <field name="name">Site Survey</field>
+        <field name="res_model">xf.site.survey</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <!-- <field name="domain">['|', ('salesperson_id','=',uid), ('surveyor_id', '=', uid)]</field> -->
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new Site Survey.
+            </p>
+        </field>
+    </record>
+
+    <record id="xf_view_floor_type_tree" model="ir.ui.view">
+        <field name="name">xf.floor.type.tree</field>
+        <field name="model">xf.floor.type</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom" edit="1" delete="1" create="1">
+                <field name="name"></field>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_xf_floor_type" model="ir.actions.act_window">
+        <field name="name">Floor Type</field>
+        <field name="res_model">xf.floor.type</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new Floor Type
+            </p>
+        </field>
+    </record>
+
+    <record id="xf_view_floor_wall_condition_tree" model="ir.ui.view">
+        <field name="name">xf.floor.condition.tree</field>
+        <field name="model">xf.floor.condition</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom" edit="1" delete="1" create="1">
+                <field name="name"></field>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_xf_floor_wall_condition" model="ir.actions.act_window">
+        <field name="name">Floor / Wall's Condition</field>
+        <field name="res_model">xf.floor.condition</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new Fall/Wall's Condition
+            </p>
+        </field>
+    </record>
+
+    <record id="xf_view_color_code_tree" model="ir.ui.view">
+        <field name="name">xf.color.code.tree</field>
+        <field name="model">xf.color.code</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom" edit="1" delete="1" create="1">
+                <field name="name"></field>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_xf_color_code" model="ir.actions.act_window">
+        <field name="name">Color Code</field>
+        <field name="res_model">xf.color.code</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create Color Code
+            </p>
+        </field>
+    </record>
+
+    <record id="xf_view_skirting_type_tree" model="ir.ui.view">
+        <field name="name">xf.skirting.type.tree</field>
+        <field name="model">xf.skirting.type</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom" edit="1" delete="1" create="1">
+                <field name="name"></field>
+                <field name="skirting_type"></field>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_xf_skirting_type" model="ir.actions.act_window">
+        <field name="name">Skirting Type</field>
+        <field name="res_model">xf.skirting.type</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create New Skirting Type</p>
+        </field>
+    </record>
+
+    <record id="xf_view_floor_length_tree" model="ir.ui.view">
+        <field name="name">xf.floor.length.tree</field>
+        <field name="model">xf.floor.length</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom" edit="1" delete="1" create="1">
+                <field name="name"></field>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_xf_floor_length" model="ir.actions.act_window">
+        <field name="name">Floor Length (ft)</field>
+        <field name="res_model">xf.floor.length</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create New Length</p>
+        </field>
+    </record>
+
+    <record id="xf_view_floor_width_tree" model="ir.ui.view">
+        <field name="name">xf.floor.width.tree</field>
+        <field name="model">xf.floor.width</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom" edit="1" delete="1" create="1">
+                <field name="name"></field>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_xf_floor_width" model="ir.actions.act_window">
+        <field name="name">Floor Width (ft)</field>
+        <field name="res_model">xf.floor.width</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create New Width</p>
+        </field>
+    </record>
+
+    <record id="action_xf_measurement_item_form" model="ir.actions.act_window">
+        <field name="name">Measurement Item</field>
+        <field name="res_model">xf.site.survey.area</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="xf_measurement_item_form"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

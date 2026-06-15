@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="mail.Message" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o-mail-Message-header')]//small[hasclass('o-mail-Message-date')]" position="attributes">
+            <attribute name="style">display: none</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('o-mail-Message-header')]//small[hasclass('o-mail-Message-date')]" position="after">
+            <small t-if="!message.is_transient" class="o-mail-Message-date text-muted opacity-75" t-att-class="{ 'me-2': !isAlignedRight }" t-att-title="message.datetimeShort">
+                <t t-set="formatted_datetime"
+                    t-value="[
+                        ('0' + new Date(message.datetime).getDate()).slice(-2), 
+                        ('0' + (new Date(message.datetime).getMonth() + 1)).slice(-2), 
+                        new Date(message.datetime).getFullYear(),
+                    ].join('-') + ' ' + [
+                        ('0' + new Date(message.datetime).getHours()).slice(-2),
+                        ('0' + new Date(message.datetime).getMinutes()).slice(-2)
+                    ].join(':') + ' '"/>
+                <span class="pr-4"><t t-esc="formatted_datetime"/></span>
+                (<RelativeTime datetime="message.datetime"/>)
+            </small>
+        </xpath>
+    </t>
+</templates>

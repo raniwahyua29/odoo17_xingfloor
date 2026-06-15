@@ -1,0 +1,1111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Action Server -->
+    <record id="action_sync_to_lh" model="ir.actions.server">
+        <field name="name">Sync to LH</field>
+        <field name="model_id" ref="account.model_account_move" />
+        <field name="binding_model_id" ref="account.model_account_move" />
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_sync_to_living_hut()
+        </field>
+    </record>
+
+    <record id="action_download_worker_calendar" model="ir.actions.server">
+        <field name="name">Download Worker Calendar</field>
+        <field name="model_id" ref="project.model_project_task" />
+        <field name="binding_model_id" ref="project.model_project_task" />
+        <field name="state">code</field>
+        <field name="code">
+            action = env['project.task'].action_print_template_xlsx()
+        </field>
+    </record>
+
+    <!-- History Action Server -->
+    <record id="action_open_messages_notification" model="ir.actions.server">
+        <field name="name">Messages</field>
+        <field name="model_id" ref="xingfloor_custom.model_mail_message" />
+        <field name="state">code</field>
+        <field name="code">
+            action = env['mail.message'].action_open_messages()
+        </field>
+    </record>
+
+    <record id="action_open_history_notification" model="ir.actions.server">
+        <field name="name">History</field>
+        <field name="model_id" ref="xingfloor_custom.model_mail_activity" />
+        <field name="state">code</field>
+        <field name="code">
+            action = env['mail.activity'].action_open_history()
+        </field>
+    </record>
+
+    <!-- multiple blacklist and unblacklist -->
+    <record id="action_partner_blacklist" model="ir.actions.server">
+        <field name="name">Blacklist</field>
+        <field name="model_id" ref="model_res_partner"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_set_blacklist()
+        </field>
+    </record>
+
+    <record id="action_partner_unblacklist" model="ir.actions.server">
+        <field name="name">Unset Blacklist</field>
+        <field name="model_id" ref="model_res_partner" />
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_unset_blacklist()
+        </field>
+    </record>
+
+    <!-- Open Site survey -->
+    <record id="action_server_site_survey" model="ir.actions.server">
+        <field name="name">Site Survey</field>
+        <field name="model_id" ref="xingfloor_custom.model_xf_site_survey" />
+        <field name="state">code</field>
+        <field name="code">
+            action = env['xf.site.survey'].action_open_site_survey()
+        </field>
+    </record>
+
+    <!-- Print statement of account -->
+    <record model="ir.actions.server" id="action_print_statement_of_account">
+        <field name="name">Print SOA</field>
+        <field name="model_id" ref="model_res_partner"/>
+        <field name="binding_model_id" ref="model_res_partner"/>
+        <field name="binding_view_types">form,list</field>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_print_soa()
+        </field>
+    </record>
+    
+    <!-- TO Invoice Overdue -->
+    <record id="action_open_xf_to_invoice_overdue" model="ir.actions.server">
+        <field name="name">To Invoice Overdue</field>
+        <field name="model_id" ref="model_xf_to_invoice_overdue"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_config()</field>
+    </record>
+
+    <!--  ACTION -->
+    <record id="view_task_driver_calendar" model="ir.ui.view">
+        <field name="name">project.driver.task.calendar</field>
+        <field name="model">stock.picking</field>
+        <field name="arch" type="xml">
+            <calendar date_start="create_date" string="Tasks" mode="month" color="partner_id"
+                event_open_popup="1" form_view_id="%(project.view_task_form2)d" quick_create="0"
+                >
+                <field name="name" />
+                <field name="partner_id" filters="1" />
+                <!-- <field name="user_ids" widget="many2many_avatar_user" invisible="not user_ids"
+                    domain="[('xf_user_type_ids.type','=','driver')]" />
+                <field name="partner_id" widget="res_partner_many2one" context="{'show_address': 1}" />
+                <field name="partner_phone" widget="phone" invisible="not partner_phone" />
+                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"
+                    invisible="not tag_ids" /> -->
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_task_worker_calendar" model="ir.ui.view">
+        <field name="name">project.worker.task.calendar</field>
+        <field name="model">project.task</field>
+        <field name="arch" type="xml">
+            <calendar date_start="create_date" string="Tasks" mode="month" color="project_id"
+                event_open_popup="1" form_view_id="%(project.view_task_form2)d" quick_create="0"
+                show_unusual_days="True" js_class="fsm_task_calendar">
+                <field name="name" />
+                <field name="project_id" filters="1" />
+                <field name="user_ids" widget="many2many_avatar_user" invisible="not user_ids"
+                    domain="[('xf_user_type_ids.type','=','driver')]" />
+                <field name="partner_id" widget="res_partner_many2one" context="{'show_address': 1}" />
+                <field name="partner_phone" widget="phone" invisible="not partner_phone" />
+                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"
+                    invisible="not tag_ids" />
+            </calendar>
+        </field>
+    </record>
+
+    <record id="xingfloor_driver_action_dashboard" model="ir.actions.act_window">
+        <field name="name">Xingfloor Driver Overview</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">kanban,tree,map,calendar,activity</field>
+        <!-- <field name="view_mode">kanban,tree,map,calendar,gantt,pivot,graph,activity</field> -->
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new Project Task
+            </p>
+        </field>
+        <field name="context">{'from_driver_calendar_view': True, 'default_project_id':
+            21,'group_by': ['driver_id']}</field>
+        <field name="domain">[('picking_type_code', '=','outgoing')]</field>
+    </record>
+
+    <record id="xingfloor_driver_action_dashboard_view_kanban" model="ir.actions.act_window.view">
+        <field name="sequence" eval="5" />
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="xingfloor_custom.xf_stock_picking_kanban" />
+        <field name="act_window_id" ref="xingfloor_driver_action_dashboard" />
+    </record>
+
+    <record id="xingfloor_driver_action_dashboard_view_map" model="ir.actions.act_window.view">
+        <field name="sequence" eval="10" />
+        <field name="view_mode">map</field>
+        <field name="view_id" ref="stock_enterprise.stock_map_view" />
+        <field name="act_window_id" ref="xingfloor_driver_action_dashboard" />
+    </record>
+
+    <record id="xingfloor_driver_action_dashboard_view_calendar" model="ir.actions.act_window.view">
+        <field name="sequence" eval="20" />
+        <field name="view_mode">calendar</field>
+        <field name="view_id" ref="view_task_driver_calendar" />
+        <field name="act_window_id" ref="xingfloor_driver_action_dashboard" />
+    </record>
+
+    <!-- <record id="xingfloor_driver_action_dashboard_view_gantt" model="ir.actions.act_window.view">
+        <field name="sequence" eval="25" />
+        <field name="view_mode">gantt</field>
+        <field name="view_id" ref="project_enterprise.project_task_view_gantt" />
+        <field name="act_window_id" ref="xingfloor_driver_action_dashboard" />
+    </record> -->
+
+    <record id="xingfloor_driver_action_dashboard_view_tree" model="ir.actions.act_window.view">
+        <field name="sequence" eval="7" />
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="stock.vpicktree" />
+        <field name="act_window_id" ref="xingfloor_driver_action_dashboard" />
+    </record>
+
+    <record id="xingfloor_driver_action_dashboard_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="30" />
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="stock.view_picking_form" />
+        <field name="act_window_id" ref="xingfloor_driver_action_dashboard" />
+    </record>
+
+    <!-- <record id="xingfloor_driver_action_dashboard_view_pivot" model="ir.actions.act_window.view">
+        <field name="sequence" eval="33" />
+        <field name="view_mode">pivot</field>
+        <field name="view_id"
+            ref="industry_fsm.project_task_view_pivot_group_by_planned_date_begin_fsm" />
+        <field name="act_window_id" ref="xingfloor_driver_action_dashboard" />
+    </record> -->
+
+    <!-- <record id="xingfloor_driver_action_dashboard_view_graph" model="ir.actions.act_window.view">
+        <field name="sequence" eval="34" />
+        <field name="view_mode">graph</field>
+        <field name="view_id"
+            ref="industry_fsm.project_task_view_graph_group_by_planned_date_begin_fsm" />
+        <field name="act_window_id" ref="xingfloor_driver_action_dashboard" />
+    </record> -->
+
+    <record id="xingfloor_worker_action_dashboard" model="ir.actions.act_window">
+        <field name="name">Xingfloor Worker Overview</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">kanban,tree,map,calendar,gantt,pivot,graph,activity</field>
+        <field name="search_view_id" ref="xingfloor_custom.view_task_search_custom" />
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new Project Task
+            </p>
+        </field>
+        <field name="context">{'from_worker_calendar_view': True, 'default_project_id':
+            21,'group_by': ['installer_ids']}</field>
+        <field name="domain">[]</field>
+    </record>
+
+    <record id="xingfloor_worker_action_dashboard_view_kanban" model="ir.actions.act_window.view">
+        <field name="sequence" eval="5" />
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="industry_fsm.project_task_action_fsm_no_quick_create" />
+        <field name="act_window_id" ref="xingfloor_worker_action_dashboard" />
+    </record>
+
+    <record id="xingfloor_worker_action_dashboard_view_map" model="ir.actions.act_window.view">
+        <field name="sequence" eval="10" />
+        <field name="view_mode">map</field>
+        <field name="view_id" ref="industry_fsm.project_task_map_view_fsm" />
+        <field name="act_window_id" ref="xingfloor_worker_action_dashboard" />
+    </record>
+
+    <record id="xingfloor_worker_action_dashboard_view_calendar" model="ir.actions.act_window.view">
+        <field name="sequence" eval="20" />
+        <field name="view_mode">calendar</field>
+        <field name="view_id" ref="view_task_worker_calendar" />
+        <field name="act_window_id" ref="xingfloor_worker_action_dashboard" />
+    </record>
+
+    <record id="xingfloor_worker_action_dashboard_view_gantt" model="ir.actions.act_window.view">
+        <field name="sequence" eval="25" />
+        <field name="view_mode">gantt</field>
+        <field name="view_id" ref="project_enterprise.project_task_view_gantt" />
+        <field name="act_window_id" ref="xingfloor_worker_action_dashboard" />
+    </record>
+
+    <record id="xingfloor_worker_action_dashboard_view_tree" model="ir.actions.act_window.view">
+        <field name="sequence" eval="7" />
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="industry_fsm.project_task_view_list_fsm" />
+        <field name="act_window_id" ref="xingfloor_worker_action_dashboard" />
+    </record>
+
+    <record id="xingfloor_worker_action_dashboard_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="30" />
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="project.view_task_form2" />
+        <field name="act_window_id" ref="xingfloor_worker_action_dashboard" />
+    </record>
+
+    <record id="xingfloor_worker_action_dashboard_view_pivot" model="ir.actions.act_window.view">
+        <field name="sequence" eval="33" />
+        <field name="view_mode">pivot</field>
+        <field name="view_id"
+            ref="industry_fsm.project_task_view_pivot_group_by_planned_date_begin_fsm" />
+        <field name="act_window_id" ref="xingfloor_worker_action_dashboard" />
+    </record>
+
+    <record id="xingfloor_worker_action_dashboard_view_graph" model="ir.actions.act_window.view">
+        <field name="sequence" eval="34" />
+        <field name="view_mode">graph</field>
+        <field name="view_id"
+            ref="industry_fsm.project_task_view_graph_group_by_planned_date_begin_fsm" />
+        <field name="act_window_id" ref="xingfloor_worker_action_dashboard" />
+    </record>
+
+    <record id="xingfloor_driver_worker_action_dashboard" model="ir.actions.act_window">
+        <field name="name">Xingfloor Driver Worker Overview</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">kanban,tree,map,activity</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new Project Task
+            </p>
+        </field>
+        <field name="context">{'from_driver_calendar_view': True, 'default_project_id':
+            21,'group_by': ['combined_group_key']}</field>
+        <field name="domain">[('picking_type_code', '=', 'outgoing'), ('driver_id.xf_user_type_ids.type', '=', 'driver')]</field>
+        <field name="search_view_id" ref="stock.view_picking_internal_search"/>
+    </record>
+
+    <record id="xingfloor_driver_worker_action_dashboard_view_kanban" model="ir.actions.act_window.view">
+        <field name="sequence" eval="5" />
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="xingfloor_custom.xf_stock_picking_kanban_2" />
+        <field name="act_window_id" ref="xingfloor_driver_worker_action_dashboard" />
+    </record>
+
+    <record id="action_select_date_wizard" model="ir.actions.act_window">
+        <field name="name">Select Date Wizard</field>
+        <field name="res_model">xf.select.date.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_select_date_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+
+
+    <record id="xingfloor_wo_postpone_approval_view" model="ir.actions.act_window">
+        <field name="name">Xingfloor WO Postpone Approval Overview</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">kanban,tree</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+               There's nothing to approve...yet. 
+            </p>
+        </field>
+        <field name="context">{'group_by': ['installation_date']}</field>
+        <field name="domain">[('state', '=','06_postpone_requested')]</field>
+    </record>
+
+     <record id="xingfloor_wo_postpone_approval_view_kanban" model="ir.actions.act_window.view">
+        <field name="sequence" eval="10" />
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="industry_fsm.project_task_action_fsm_no_quick_create" />
+        <field name="act_window_id" ref="xingfloor_wo_postpone_approval_view" />
+    </record>
+
+    <record id="xingfloor_wo_postpone_approval_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="30" />
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="xingfloor_custom.xf_view_task_form_postpone" />
+        <field name="act_window_id" ref="xingfloor_wo_postpone_approval_view" />
+    </record>
+
+    <record id="xingfloor_do_postpone_approval_view" model="ir.actions.act_window">
+        <field name="name">Xingfloor DO Postpone Approval Overview</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">kanban,tree</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+               There's nothing to approve...yet. 
+            </p>
+        </field>
+        <field name="context">{'group_by': ['scheduled_date']}</field>
+        <field name="domain">[('state', '=','postpone_requested')]</field>
+    </record>
+
+     <record id="xingfloor_do_postpone_approval_view_kanban" model="ir.actions.act_window.view">
+        <field name="sequence" eval="10" />
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="xingfloor_custom.xf_stock_picking_kanban" />
+        <field name="act_window_id" ref="xingfloor_do_postpone_approval_view" />
+    </record>
+
+    <record id="xingfloor_do_postpone_approval_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="30" />
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="xingfloor_custom.xf_view_pick_form_postpone" />
+        <field name="act_window_id" ref="xingfloor_do_postpone_approval_view" />
+    </record>
+
+    <record id="xf_continue_next_time_approval_view" model="ir.actions.act_window">
+        <field name="name">Xingfloor WO Continue Next Time Approval</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">kanban,tree</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+               There's nothing to approve...yet. 
+            </p>
+        </field>
+        <field name="context">{'group_by': ['installation_date']}</field>
+        <field name="domain">[('state', '=','08_continue_next_time_requested')]</field>
+    </record>
+
+     <record id="xf_continue_next_time_approval_view_kanban" model="ir.actions.act_window.view">
+        <field name="sequence" eval="10" />
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="industry_fsm.project_task_action_fsm_no_quick_create" />
+        <field name="act_window_id" ref="xf_continue_next_time_approval_view" />
+    </record>
+
+    <record id="xf_continue_next_time_approval_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="30" />
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="xingfloor_custom.xf_view_task_form_continue_next_time" />
+        <field name="act_window_id" ref="xf_continue_next_time_approval_view" />
+    </record>
+
+    <record id="planning.planning_action_roles" model="ir.actions.act_window">
+        <field name="name">Color</field>
+    </record>
+
+    <record id="sale_planning.sale_planning_menu_schedule_by_sale_order" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+
+    <!-- <menuitem
+        id="xingfloor_reserve_order_menu"
+        name="Reserve Orders"
+        sequence="21"
+        action="xingfloor_custom.xf_action_open_reserve_order"
+        parent="sale.sale_order_menu"
+    /> -->
+
+<!--     <record id="action_xf_open_quotations" model="ir.actions.server">
+        <field name="name">All Quotation</field>
+        <field name="model_id" ref="sale.model_sale_order" />
+        <field name="state">code</field>
+        <field name="code">
+            action = model.action_open_quotations()
+        </field>
+    </record> -->
+
+    <menuitem id="sale.menu_sale_quotations"
+        action="sale.action_quotations_with_onboarding"
+        groups="sales_team.group_sale_salesman"
+        parent="sale.sale_order_menu"
+        sequence="10"/>
+
+    <!-- <menuitem id="sale.menu_sale_quotations"
+        action="xingfloor_custom.action_xf_open_quotations"
+        groups="sales_team.group_sale_salesman"
+        parent="sale.sale_order_menu"
+        sequence="10"/> -->
+
+    <!-- Installer Team menu -->
+    <menuitem
+        id="xingfloor_installer_team_menu"
+        name="Installer Teams"
+        sequence="21"
+        parent="sale.menu_sale_config"
+        action="xingfloor_custom.xf_installer_team_action"
+    />
+
+    <!-- API LOG -->
+    <menuitem
+        id="xingfloor_api_log_menu"
+        name="API Log"
+        sequence="4"
+        action="xingfloor_custom.action_xf_api_log"
+        web_icon="xingfloor_custom,static/src/img/api_log.png"
+    />
+
+    <!-- Notification History Menu -->
+    <menuitem
+        id="xingfloor_notification_history_menu"
+        name="History"
+        sequence="3"
+        action="xingfloor_custom.action_open_history_notification"
+        web_icon="xingfloor_custom,static/src/img/history.png"
+    />
+
+    <menuitem
+        id="xingfloor_history_menu"
+        name="History"
+        sequence="1"
+        parent="xingfloor_custom.xingfloor_notification_history_menu"
+        action="xingfloor_custom.action_open_history_notification"
+    />
+
+    <menuitem
+        id="xingfloor_message_menu"
+        name="Messages"
+        sequence="2"
+        parent="xingfloor_custom.xingfloor_notification_history_menu"
+        action="xingfloor_custom.action_open_messages_notification"
+    />
+
+
+    <!-- Invoices for salesperson -->
+    <menuitem
+        id="xingfloor_salesperson_invoices_menu"
+        name="Invoices"
+        parent="sale.sale_order_menu"
+        action="xingfloor_custom.action_xf_salesperson_invoices"
+        sequence="28"
+    />
+
+    <!-- XINGFLOOR ACCOUNTING REPORT -->
+    <menuitem
+        id="xingfloor_reporting_parent_menu"
+        name="Xingfloor Reports"
+        parent="account.menu_finance_reports"
+        sequence="3"
+    />
+
+    <menuitem
+        id="xingfloor_aging_report_menu"
+        name="Aging"
+        action="xingfloor_custom.action_generate_aging_report_wizard"
+        parent="xingfloor_custom.xingfloor_reporting_parent_menu"
+        groups="xingfloor_custom.xf_group_report_administrator"
+        sequence="1"
+    />
+
+    <menuitem
+        id="xingfloor_commission_report_menu"
+        name="Commission"
+        action="xingfloor_custom.action_generate_commission_report_wizard"
+        parent="xingfloor_custom.xingfloor_reporting_parent_menu"
+        groups="xingfloor_custom.xf_group_report_administrator"
+        sequence="2"
+    />
+
+    <menuitem
+        id="xingfloor_contractor_report_menu"
+        name="Contractor"
+        action="xingfloor_custom.xf_touch_up_order_action"
+        parent="xingfloor_custom.xingfloor_reporting_parent_menu"
+        groups="xingfloor_custom.xf_group_report_administrator"
+        sequence="3"
+    />
+
+    <menuitem
+        id="xingfloor_office_rental_report_menu"
+        name="Office Rental"
+        action="xingfloor_custom.xf_touch_up_order_action"
+        parent="xingfloor_custom.xingfloor_reporting_parent_menu"
+        groups="xingfloor_custom.xf_group_report_administrator"
+        sequence="4"
+    />
+
+    <menuitem
+        id="xingfloor_outstanding_balance_report"
+        name="Outstanding Balance Report"
+        action="xingfloor_custom.xf_outstanding_balance_report_action"
+        parent="xingfloor_custom.xingfloor_reporting_parent_menu"
+        sequence="5"
+    />
+
+    <menuitem
+        id="xingfloor_rebate_report_menu"
+        name="Rebate"
+        action="xingfloor_custom.action_generate_rebate_report_wizard"
+        parent="xingfloor_custom.xingfloor_reporting_parent_menu"
+        groups="xingfloor_custom.xf_group_report_administrator"
+        sequence="6"
+    />
+
+    <menuitem
+        id="xingfloor_sales_report_menu"
+        name="Sales"
+        action="xingfloor_custom.action_generate_sales_report_wizard"
+        parent="xingfloor_custom.xingfloor_reporting_parent_menu"
+        groups="xingfloor_custom.xf_group_report_administrator"
+        sequence="7"
+    />
+
+    <menuitem
+        id="xingfloor_sales_dashboard_report_menu"
+        name="Sales Dashboard"
+        action="xingfloor_custom.xf_touch_up_order_action"
+        parent="xingfloor_custom.xingfloor_reporting_parent_menu"
+        groups="xingfloor_custom.xf_group_report_administrator"
+        sequence="8"
+    />
+
+    <menuitem
+        id="xingfloor_sales_forecast_report_menu"
+        name="Sales Forecast"
+        action="xingfloor_custom.xf_sales_forecast_action"
+        parent="xingfloor_custom.xingfloor_reporting_parent_menu"
+        sequence="8"
+    />
+
+    <menuitem
+        id="xingfloor_soa_report_menu"
+        name="Statement of Account"
+        action="xingfloor_custom.action_generate_soa_report_wizard"
+        parent="xingfloor_custom.xingfloor_reporting_parent_menu"
+        sequence="9"
+    />
+
+    <menuitem
+        id="xingfloor_sponsor_report_menu"
+        name="Sponsor"
+        action="xingfloor_custom.action_generate_sponsor_report_wizard"
+        parent="xingfloor_custom.xingfloor_reporting_parent_menu"
+        groups="xingfloor_custom.xf_group_report_administrator"
+        sequence="9"
+    />
+
+    <menuitem
+        id="xingfloor_summary_report_menu"
+        name="Summary"
+        action="xingfloor_custom.xf_touch_up_order_action"
+        parent="xingfloor_custom.xingfloor_reporting_parent_menu"
+        groups="xingfloor_custom.xf_group_report_administrator"
+        sequence="10"
+    />
+
+    <menuitem
+        id="xingfloor_subcon_report_menu"
+        name="Subcon"
+        action="xingfloor_custom.action_generate_subcon_report_wizard"
+        parent="xingfloor_custom.xingfloor_reporting_parent_menu"
+        groups="xingfloor_custom.xf_group_report_administrator"
+        sequence="11"
+    />
+
+    <menuitem
+        id="xingfloor_sales_team_report_menu"
+        name="Sales Team"
+        action="xingfloor_custom.action_generate_sales_team_report_wizard"
+        parent="xingfloor_custom.xingfloor_reporting_parent_menu"
+        groups="xingfloor_custom.xf_group_report_administrator"
+        sequence="12"
+    />
+
+    <menuitem
+        id="xingfloor_wo_report_menu"
+        name="Installer Used Qty"
+        action="xingfloor_custom.action_generate_wo_report_wizard"
+        parent="xingfloor_custom.xingfloor_reporting_parent_menu"
+        sequence="13"
+    />
+
+    <menuitem
+        id="xingfloor_touch_up_order_report_menu"
+        name="Touch Up Report"
+        action="xingfloor_custom.action_generate_touch_up_order_report_wizard"
+        parent="xingfloor_custom.xingfloor_reporting_parent_menu"
+        sequence="14"
+    />
+
+    <menuitem id="account.account_reports_management_menu" name="Management" groups="xingfloor_custom.xf_group_report_administrator" sequence="4" parent="account.menu_finance_reports"/>
+
+    <record id="sale.menu_sale_order" model="ir.ui.menu">
+        <field name="name">Confirmation Orders</field>
+    </record>
+
+    <menuitem id="xingfloor_menu_sale_approval"
+              name="Needs Approval"
+              parent="sale.sale_menu_root"
+              sequence="80"
+              groups="sales_team.group_sale_manager"
+    />
+
+        <menuitem id="xingfloor_wo_postpone_request_menu"
+            name="WO Postpone Approval"
+            parent="xingfloor_menu_sale_approval"
+            action="xingfloor_custom.xingfloor_wo_postpone_approval_view"
+            sequence="81"
+            groups="xingfloor_custom.xf_group_admin" />
+
+        <menuitem id="xingfloor_do_postpone_request_menu"
+            name="DO Postpone Approval"
+            parent="xingfloor_menu_sale_approval"
+            action="xingfloor_custom.xingfloor_do_postpone_approval_view"
+            sequence="82"
+            groups="xingfloor_custom.xf_group_admin" />
+
+        <menuitem id="xingfloor_continue_next_time_request_menu" 
+            name="Continue Next Time Approval"
+            parent="xingfloor_menu_sale_approval"
+            action="xingfloor_custom.xf_continue_next_time_approval_view"
+            sequence="83"
+            groups="xingfloor_custom.xf_group_admin"/>
+
+    <menuitem
+        id="xingfloor_completed_orders_menu"
+        name="Completed Orders"
+        action="xingfloor_custom.action_complete_sale_orders"
+        parent="sale.sale_order_menu"
+        sequence="21"
+    />
+
+    <!-- <menuitem
+        id="xingfloor_touch_up_order_menu"
+        name="Touch Up Orders"
+        action="xingfloor_custom.xf_touch_up_order_action"
+        parent="sale.sale_order_menu"
+        sequence="21"
+    />
+
+    <menuitem
+        id="xingfloor_top_up_order_menu"
+        name="Add On Orders"
+        action="xingfloor_custom.xf_top_up_order_action"
+        parent="sale.sale_order_menu"
+        sequence="22"
+    />
+
+    <menuitem
+        id="xingfloor_repair_order_menu"
+        name="Repair Orders"
+        action="xingfloor_custom.xf_repair_order_action"
+        parent="sale.sale_order_menu"
+        sequence="23"
+    />
+
+    <menuitem
+        id="xingfloor_exchange_order_menu"
+        name="Exchange Orders"
+        action="xingfloor_custom.xf_exchange_order_action"
+        parent="sale.sale_order_menu"
+        sequence="24"
+    /> -->
+
+    <menuitem
+        id="xingfloor_sponsor_order_menu"
+        name="Sponsor Orders"
+        action="xingfloor_custom.xf_sponsor_order_action"
+        parent="sale.sale_order_menu"
+        sequence="25"
+    />
+
+    <!-- <menuitem
+        id="xingfloor_other_order_menu"
+        name="Other Orders"
+        action="xingfloor_custom.xf_other_order_action"
+        parent="sale.sale_order_menu"
+        sequence="26"
+    /> -->
+
+    <!-- <menuitem 
+        id="xingfloor_all_order_menu"
+        name="All Orders"
+        action="xingfloor_custom.xf_all_order_action"
+        parent="sale.sale_order_menu"
+        sequence="27"
+    /> -->
+
+    <!-- <menuitem 
+        id="xingfloor_warranty_order_menu"
+        name="Warranty Orders"
+        action="xingfloor_custom.xf_warranty_order_action"
+        parent="sale.sale_order_menu"
+        sequence="29"
+    /> -->
+
+    <menuitem
+        id="xingfloor_penalty_report_menu"
+        name="Penalty Report"
+        action="xf_action_open_penalty_report"
+        parent="account.account_reports_legal_statements_menu"
+    />
+
+    <menuitem
+        id="xingfloor_driver_and_worker_calendar_menu_root"
+        name="Driver Worker Calendar"
+        sequence="8"
+        web_icon="xingfloor_custom,static/src/img/diy.png" />
+
+    <menuitem
+        id="xingfloor_driver_calendar_menu"
+        name="Driver Calendar"
+        sequence="1"
+        action="xingfloor_driver_action_dashboard"
+        parent="xingfloor_driver_and_worker_calendar_menu_root"
+    />
+    <menuitem
+        id="xingfloor_worker_calendar_menu"
+        name="Worker Calendar"
+        sequence="2"
+        action="xingfloor_worker_action_dashboard"
+        parent="xingfloor_driver_and_worker_calendar_menu_root"
+    />
+
+    <!-- <menuitem
+        id="xingfloor_driver_calendar_download_menu"
+        name="Download Worker Calendar (XLSX)"
+        sequence="5"
+        action="action_download_worker_calendar"
+        parent="xingfloor_driver_and_worker_calendar_menu_root"
+    /> -->
+
+    <menuitem 
+        id="xingfloor_driver_worker_calendar_menu"
+        name="Driver Worker Calendar"
+        sequence="3"
+        action="xingfloor_driver_worker_action_dashboard"
+        parent="xingfloor_driver_and_worker_calendar_menu_root"
+    />
+
+    <menuitem id="menu_survey_site_root" name="Site Survey"
+        web_icon="xingfloor_custom,static/src/img/site-survey.png" sequence="100" />
+
+    <menuitem id="menu_site_survey"
+        action="xingfloor_custom.action_server_site_survey"
+        parent="menu_survey_site_root"
+        sequence="5" />
+
+    <menuitem id="menu_survey_configuration"
+        name="Configuration"
+        parent="menu_survey_site_root"
+        sequence="6" />
+
+    <menuitem id="menu_survey_area_master"
+        name="Type"
+        parent="menu_survey_configuration"
+        action="xingfloor_custom.action_area_master"
+        sequence="1" />
+
+    <menuitem id="menu_survey_floor_type"
+        name="Floor Type"
+        parent="menu_survey_configuration"
+        action="xingfloor_custom.action_xf_floor_type"
+        sequence="2" />
+
+    <menuitem id="menu_survey_floor_wall_condition"
+        name="Floor/Wall's Condition"
+        parent="menu_survey_configuration"
+        action="xingfloor_custom.action_xf_floor_wall_condition"
+        sequence="3" />
+
+    <menuitem id="menu_survey_color_code"
+        name="Color Code"
+        parent="menu_survey_configuration"
+        action="xingfloor_custom.action_xf_color_code"
+        sequence="4" />
+
+    <menuitem id="menu_survey_skirting_type"
+        name="Skirting Type"
+        parent="menu_survey_configuration"
+        action="xingfloor_custom.action_xf_skirting_type"
+        sequence="5" />
+
+    <menuitem id="menu_survey_floor_length"
+        name="Floor Length (ft)"
+        parent="menu_survey_configuration"
+        action="xingfloor_custom.action_xf_floor_length"
+        sequence="5" />
+
+    <menuitem id="menu_survey_floor_width"
+        name="Floor Width (ft)"
+        parent="menu_survey_configuration"
+        action="xingfloor_custom.action_xf_floor_width"
+        sequence="5" />
+
+     <menuitem id="menu_schedule_configuration" 
+        name="Schedule Configuration" 
+        action="xingfloor_custom.action_xf_schedule_configuration" 
+        parent="sale.menu_sale_config" 
+        sequence="71"
+        groups="xingfloor_custom.xf_group_admin"/>
+
+
+    <menuitem id="menu_reason_list_master"
+        name="Reason List"
+        parent="sale.menu_sale_config"
+        sequence="73"
+        action="xingfloor_custom.action_xf_reason_list_master" />
+
+        
+    <menuitem id="menu_xf_contractor"
+        name="Contractor"
+        parent="sale.menu_sale_config"
+        sequence="75"
+        action="xingfloor_custom.xf_contractor_action"
+    />
+
+    <menuitem id="menu_xf_terms_and_conditions" 
+        name="Terms and Conditions" 
+        action="xingfloor_custom.action_xf_terms_and_conditions_configuration" 
+        parent="sale.menu_sale_config" 
+        sequence="76"
+        groups="base.group_system"/>
+
+    <menuitem id="menu_xf_to_invoice_overdue" 
+        name="To Invoice Overdue" 
+        action="action_open_xf_to_invoice_overdue"
+        parent="account.menu_finance_configuration" 
+        sequence="100"
+        groups="base.group_system"/>
+
+    <menuitem id="menu_xf_supply_install_parent"
+        name="Supply &amp; Install"
+        parent="sale.menu_sale_config"
+        sequence="59"
+        groups="sales_team.group_sale_manager"/>
+
+    <menuitem id="menu_supply_and_installation_type" 
+        name="Supply &amp; Installation Type" 
+        action="xingfloor_custom.xf_supply_and_installation_type_action" 
+        parent="xingfloor_custom.menu_xf_supply_install_parent" 
+        sequence="1"
+        groups="base.group_system"/>
+
+    <menuitem id="menu_xf_supply_type"
+        name="Supply Type"
+        parent="xingfloor_custom.menu_xf_supply_install_parent"
+        sequence="2"
+        action="xingfloor_custom.xf_supply_type_action"
+        groups="sales_team.group_sale_manager"/>
+
+    <menuitem id="menu_installation_type"
+        name="Installation Type"
+        action="xingfloor_custom.action_xf_installation_type"
+        parent="xingfloor_custom.menu_xf_supply_install_parent"
+        sequence="3" />
+
+    <menuitem id="menu_installation_group"
+        name="Installation Group"
+        action="xingfloor_custom.action_xf_installation_group"
+        parent="xingfloor_custom.menu_xf_supply_install_parent"
+        sequence="4" />
+
+    <!-- <menuitem id="menu_survey_area_master"
+        name="Area Type"
+        parent="sale.menu_sale_config"
+        action="xingfloor_custom.action_area_master"
+        sequence="75" /> -->
+
+    <menuitem id="xf_token_menu"
+        name="XF Token"
+        parent="base.menu_administration"
+        sequence="10"
+        groups="base.group_system" />
+
+    <menuitem id="xf_access_token_menu"
+        name="Access Token"
+        parent="xingfloor_custom.xf_token_menu"
+        action="xingfloor_custom.xf_access_token_action"
+        sequence="10"
+        groups="base.group_system" />
+
+    <menuitem id="xf_refresh_token_menu"
+        name="Refresh Token"
+        parent="xingfloor_custom.xf_token_menu"
+        action="xingfloor_custom.xf_refresh_token_action"
+        sequence="20"
+        groups="base.group_system" />
+
+    <menuitem id="xf_fcm_token_menu"
+        name="FCM Token"
+        parent="xingfloor_custom.xf_token_menu"
+        action="xingfloor_custom.xf_fcm_token_action"
+        sequence="30"
+        groups="base.group_system" />
+
+    <menuitem id="website_crm_partner_assign.crm_menu_resellers"
+        name="Commission"
+        parent="hr.menu_human_resources_configuration"
+        sequence="100"
+        groups="hr.group_hr_manager"/>  
+
+    <menuitem id="website_crm_partner_assign.menu_res_partner_grade_action"
+        action="website_crm_partner_assign.res_partner_grade_action"
+        parent="website_crm_partner_assign.crm_menu_resellers"
+        sequence="1"
+        groups="hr.group_hr_manager"/>
+
+    <menuitem
+        id="partner_commission.menu_commission_plans"
+        name="Commission Plans"
+        action="partner_commission.action_commission_plans"
+        parent="website_crm_partner_assign.crm_menu_resellers"
+        sequence="2"
+        groups="hr.group_hr_manager"/>
+
+    <menuitem id="website_crm_partner_assign.res_partner_activation_config_mi"
+          parent="crm.crm_menu_config"
+          action="website_crm_partner_assign.res_partner_activation_act"/>
+
+    <menuitem id="menu_xf_user_type"
+        name="User Type"
+        parent="hr.menu_human_resources_configuration"
+        sequence="101"
+        action="xingfloor_custom.action_xf_user_type" />
+
+      <menuitem 
+        id="xf_xingfloor_users_menu" 
+        name="Xingfloor Users" 
+        action="xingfloor_custom.action_xf_user_role_view_tree" 
+        parent="hr.menu_human_resources_configuration" 
+        sequence="102"
+        groups="xingfloor_custom.xf_group_admin"/>
+
+    <menuitem id="menu_xf_stock_adjustment"
+        name="Stock Adjustment History"
+        parent="stock.menu_stock_inventory_control"
+        sequence="103"
+        action="xingfloor_custom.action_open_stock_adjustment_history" />
+
+    <menuitem 
+        id="xingfloor_approval_menu"
+        name="Approval"
+        sequence="4"
+        action="xingfloor_driver_worker_action_dashboard"
+        parent="xingfloor_driver_and_worker_calendar_menu_root"
+        groups="xingfloor_custom.xf_group_admin"
+    />
+
+    <menuitem id="menu_project_wo_postpone_approval"
+        name="WO Postpone Approval"
+        parent="xingfloor_custom.xingfloor_approval_menu"
+        action="xingfloor_custom.xingfloor_wo_postpone_approval_view"
+        sequence="1"
+        groups="xingfloor_custom.xf_group_admin" />
+
+    <menuitem id="menu_project_do_postpone_approval"
+        name="DO Postpone Approval"
+        parent="xingfloor_custom.xingfloor_approval_menu"
+        action="xingfloor_custom.xingfloor_do_postpone_approval_view"
+        sequence="2"
+        groups="xingfloor_custom.xf_group_admin" />
+
+    <menuitem id="menu_project_continue_next_time_approval" 
+        name="Continue Next Time Approval"
+        parent="xingfloor_custom.xingfloor_approval_menu"
+        action="xingfloor_custom.xf_continue_next_time_approval_view"
+        sequence="3"
+        groups="xingfloor_custom.xf_group_admin"/>
+
+    <menuitem 
+        id="xingfloor_schedule_configuration_menu" 
+        name="Schedule Configuration" 
+        action="xingfloor_custom.action_xf_schedule_configuration" 
+        parent="xingfloor_driver_and_worker_calendar_menu_root" 
+        sequence="5"
+        groups="xingfloor_custom.xf_group_admin"/>
+
+    <menuitem 
+        id="xingfloor_job_position_configuration_menu" 
+        name="Job Position" 
+        action="xingfloor_custom.action_xf_job_position" 
+        parent="contacts.res_partner_menu_config" 
+        sequence="7"
+        groups="xingfloor_custom.xf_group_admin"/>
+
+    <menuitem
+        id="planning.planning_menu_root"
+        name="Planning"
+        sequence="85"
+        groups="planning.group_planning_user"
+        web_icon="planning,static/description/icon.png"/>
+
+    <menuitem
+        id="planning.planning_menu_my_planning"
+        name="My Planning"
+        sequence="30"
+        parent="planning.planning_menu_root"
+        action="planning.planning_action_my_calendar"
+        groups="planning.group_planning_user"
+        active="false"/>
+
+
+    <menuitem
+        id="planning.planning_menu_schedule_by_role"
+        name="By Role"
+        sequence="20"
+        parent="planning.planning_menu_schedule"
+        action="planning.planning_action_schedule_by_role"
+        active="false"/>
+
+    <menuitem
+        id="planning.planning_menu_schedule_by_resource"
+        name="Schedule"
+        sequence="10"
+        parent="planning.planning_menu_schedule"
+        action="planning.planning_action_schedule_by_resource"/>
+
+    <menuitem
+        id="planning.planning_menu_reporting"
+        name="Reporting"
+        parent="planning.planning_menu_root"
+        sequence="40"
+        groups="planning.group_planning_manager"/>
+
+    <menuitem
+        id="planning.planning_menu_planning_analysis"
+        name="Planning Analysis"
+        action="planning.planning_report_action_analysis"
+        sequence="10" parent="planning.planning_menu_reporting"
+        groups="planning.group_planning_manager"/>
+
+    <menuitem
+        id="planning.planning_menu_settings_resource"
+        name="Materials"
+        parent="planning.planning_menu_settings"
+        sequence="15"
+        action="planning.planning_action_resources"
+        groups="planning.group_planning_manager"
+        active="false"/>
+
+    <menuitem
+        id="planning.planning_menu_settings_role"
+        name="Color"
+        parent="planning.planning_menu_settings"
+        sequence="20"
+        action="planning.planning_action_roles"
+        groups="planning.group_planning_manager"/>
+
+    <menuitem
+        id="planning.planning_menu_settings_shift_template"
+        name="Hours"
+        parent="planning.planning_menu_settings"
+        sequence="30"
+        action="planning.planning_action_shift_template"
+        groups="planning.group_planning_manager"
+        active="false"/>
+
+    <menuitem
+        id="planning.planning_menu_reporting"
+        name="Reporting"
+        parent="planning.planning_menu_root"
+        sequence="40"
+        groups="planning.group_planning_user"
+        active="false"/>
+
+    <menuitem
+        id="planning.planning_menu_planning_analysis"
+        name="Planning Analysis"
+        action="planning.planning_report_action_analysis"
+        sequence="10" parent="planning.planning_menu_reporting"
+        groups="planning.group_planning_user"
+        active="false"/>
+
+</odoo>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_saleorder" model="ir.actions.report">
+        <field name="name">Quotation / Order Without Unit Price</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">xingfloor_custom.report_saleorder_without_unit_price</field>
+        <field name="report_file">xingfloor_custom.report_saleorder_without_unit_price</field>
+        <field name="print_report_name">(object.state in ('draft', 'sent') and 'Quotation - %s' % (object.name)) or 'Order - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_sale_order"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_terms" model="ir.actions.report">
+        <field name="name">Terms and Conditions</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">xingfloor_custom.xf_report_minimal_layout_no_header</field>
+        <field name="report_file">xingfloor_custom.xf_report_minimal_layout_no_header</field>
+        <field name="print_report_name">'Terms - %s' % (object.name)</field>
+    </record>
+
+</odoo>

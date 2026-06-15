@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_generate_wo_report_wizard_form" model="ir.ui.view">
+        <field name="name">xf.generate.wo.report.wizard.form</field>
+        <field name="model">xf.generate.wo.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="WO Report" class="oe_form">
+                <group>
+                    <group>
+                        <field name="start_date" required="1"/>
+                        <field name="end_date" required="1"/>
+                        <field name="is_subcon_only" widget="boolean_toggle"/>
+                    </group>
+                </group>
+                <footer>
+                    <button type="object" name="action_print_wo_xlsx" class="btn btn-primary">
+                        <i class="fa fa-file-excel-o"/> Print Excel
+                    </button>
+
+                    <button string="Close" class="btn btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_generate_wo_report_wizard">
+        <field name="name">Intaller Used Qty Report</field>
+        <field name="res_model">xf.generate.wo.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    
+</odoo>

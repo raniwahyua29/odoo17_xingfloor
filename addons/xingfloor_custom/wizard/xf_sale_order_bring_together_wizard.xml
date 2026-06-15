@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_sale_order_bring_together_wizard_form" model="ir.ui.view">
+        <field name="name">xf.sale.order.bring.together.wizard.form</field>
+        <field name="model">xf.sale.order.bring.together.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="sale_order_id" invisible="1" readonly="1"/>
+                        <field name="task_id" invisible="not sale_order_id" readonly="1" options="{'no_create': True}"/>
+                        <field name="planning_id" invisible="1" readonly="1"/>
+                    </group>
+                    <field name="xf_domain_task_ids" invisible="1"/>
+                    <field name="xf_sale_order_bring_together_line_wiz_ids" nolabel="1">
+                        <tree editable="bottom" create="0" delete="0">
+                            <field name="xf_sale_order_bring_together_wiz_id" column_invisible="1" />
+                            <field name="sale_order_line_id" column_invisible="1" />
+                            <field name="is_bring_together" />
+                            <field name="xf_wizard_domain_task_ids" column_invisible="1"/>
+                            <field name="default_subtask_id" column_invisible="1"/>
+                            <field name="xf_project_subtask_ids" widget="many2many_tags" optional="show" options="{'no_create': True}" domain="[('project_task_id', 'in', xf_wizard_domain_task_ids)]" />
+                            <field name="product_tmpl_id" readonly="1" string="Product" />
+                            <field name="quantity" readonly="1" />
+                            <field name="uom_id" readonly="1" />
+                            <field name="quantity_reference" readonly="1" />
+                            <field name="uom_reference_id" readonly="1" />
+                            <field name="bring_together_quantity" readonly="not is_bring_together" force_save="1" />
+                        </tree>
+                    </field>
+                </sheet>
+                <footer>
+                    <button name="action_confirm_bring_together" string="Confirm" type="object" class="btn-primary" close="1"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

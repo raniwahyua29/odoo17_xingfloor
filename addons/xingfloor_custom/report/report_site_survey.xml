@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_site_survey" name="Site Survey">
+        <t t-call="web.html_container">
+            <t t-foreach="site_survey_ids" t-as="site_survey">
+                <t t-call="web.basic_layout">
+                    <div class="header_wrapper">
+                        <span style="font-size: 18pt; font-family: 'Poppins-Bold'; vertical-align: center; font-weight: bold; ">No. <t t-esc="site_survey['name']" /></span>
+                    </div>
+                    <br/>
+                    <div class="page">
+                        <style>
+                            .detail-grid {
+                                width: 100%;
+                                border-collapse: collapse;
+                                border-spacing: 0;
+                            }
+                            .detail-grid-cell {
+                                border: 1px solid black;
+                                width: 50%;
+                                vertical-align: top;
+                                padding: 0;
+                            }
+                            .detail-item-data {
+                                font-size: 10pt;
+                                padding: 0.3rem;
+                                border: 0;
+                            }
+                            .header-info-section {
+                                font-size: 10pt;
+                            }
+                            .platform-entry {
+                                border: 1px solid black;
+                                padding: 8px;
+                                margin-bottom: 0;
+                                page-break-inside: avoid;
+                            }
+                            .platform-entry + .platform-entry {
+                                border-top: none;
+                            }
+                            .platform-table {
+                                width: 100%;
+                                font-size: 10pt;
+                            }
+                            /* MODIFIED: Changed from 4 columns (25%) to 3 columns (33.33%) */
+                            .platform-table td {
+                                width: 33.33%;
+                                padding: 4px;
+                                vertical-align: top;
+                                white-space: nowrap;
+                            }
+                        </style>
+
+                        <div class="row p-2 header-info-section" style="border: 1px solid black;">
+                            <table class="table table-borderless w-50 mr-3">
+                                <tbody>
+                                    <tr>
+                                        <td style="width: 36%; padding: 0;"><strong>Customer</strong></td>
+                                        <td style="width: 4%; padding: 0;">:</td>
+                                        <td style="width: 60%; padding: 0;" t-esc="site_survey['customer_id'].name if site_survey['customer_id'] else ' '" />
+                                    </tr>
+                                    <tr>
+                                        <td style="width: 36%; padding: 0;"><strong>Jobsite Address</strong></td>
+                                        <td style="width: 4%; padding: 0;">:</td>
+                                        <td style="width: 60%; padding: 0;" t-esc="site_survey['jobsite_address'] if site_survey['jobsite_address'] else ' '" />
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <table class="table table-borderless w-50">
+                                <tbody>
+                                    <tr>
+                                        <td style="width: 36%; padding: 0;"><strong>Phone Number</strong></td>
+                                        <td style="width: 4%; padding: 0;">:</td>
+                                        <td style="width: 60%; padding: 0;" t-esc="site_survey['customer_id'].phone if site_survey['customer_id'].phone else ' '" />
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="row p-2 header-info-section" style="border: 1px solid black; border-top: none;">
+                            <table class="table table-borderless w-50 mr-3">
+                                <tbody>
+                                    <tr>
+                                        <td style="width: 36%; padding: 0;"><strong>Contractor</strong></td>
+                                        <td style="width: 4%; padding: 0;">:</td>
+                                        <td style="width: 60%; padding: 0;" t-esc="site_survey['xf_contractor_id'].name if site_survey['xf_contractor_id'] else ' '" />
+                                    </tr>
+                                    <tr>
+                                        <td style="width: 36%; padding: 0;"><strong>Surveyor</strong></td>
+                                        <td style="width: 4%; padding: 0;">:</td>
+                                        <td style="width: 60%; padding: 0;" t-esc="site_survey['surveyor_id'].name if site_survey['surveyor_id'] else ' '" />
+                                    </tr>
+                                    <tr>
+                                        <td style="width: 36%; padding: 0;"><strong>Survey Start</strong></td>
+                                        <td style="width: 4%; padding: 0;">:</td>
+                                        <td style="width: 60%; padding: 0;" t-esc="site_survey['survey_date'] if site_survey['survey_date'] else ' '" />
+                                    </tr>
+                                    <tr>
+                                        <td style="width: 36%; padding: 0;"><strong>Attention</strong></td>
+                                        <td style="width: 4%; padding: 0;">:</td>
+                                        <td style="width: 60%; padding: 0;" t-esc="site_survey['attention'] if site_survey['attention'] else ' '" />
+                                    </tr>
+                                    <tr>
+                                        <td style="width: 36%; padding: 0;"><strong>Lock no</strong></td>
+                                        <td style="width: 4%; padding: 0;">:</td>
+                                        <td style="width: 60%; padding: 0;" t-esc="site_survey['padlock_no'] if site_survey['padlock_no'] else ' '" />
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <table class="table table-borderless w-50">
+                                <tbody>
+                                    <tr>
+                                        <td style="width: 36%; padding: 0;"><strong>Sales Person</strong></td>
+                                        <td style="width: 4%; padding: 0;">:</td>
+                                        <td style="width: 60%; padding: 0;" t-esc="site_survey['salesperson_id'].name if site_survey['salesperson_id'] else ' '" />
+                                    </tr>
+                                    <tr>
+                                        <td style="width: 36%; padding: 0;"><strong>Survey End</strong></td>
+                                        <td style="width: 4%; padding: 0;">:</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="width: 36%; padding: 0;"><strong>Floor Uneven</strong></td>
+                                        <td style="width: 4%; padding: 0;">:</td>
+                                        <td style="width: 60%; padding: 0;" t-esc="('Yes' if site_survey['is_floor_uneven'] else 'No') or ' '" />
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div style="overflow: auto; width: 100%; margin-top: 20px; margin-bottom: 5px;">
+                            <span style="float: left; font-size: 1.4rem; font-family: 'Poppins-Bold'; font-weight: bold;">Detail</span>
+                            <span style="float: right; font-size: 1.4rem; font-family: 'Poppins-Bold'; font-weight: bold; padding-right: 15px;">
+                                House Type: <t t-esc="site_survey['house_type']" />
+                            </span>
+                        </div>
+                        <div class="w-100 mt-3">
+                            <table class="detail-grid">
+                                <t t-foreach="site_survey['area_ids']" t-as="area">
+                                    <tr>
+                                        <td class="detail-grid-cell">
+                                            <div class="row">
+                                                <table class="w-50 table-borderless">
+                                                    <colgroup>
+                                                        <col style="width: 49%;" />
+                                                        <col style="width: 1%;" />
+                                                        <col style="width: 50%;" />
+                                                    </colgroup>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td class="detail-item-data">Type</td>
+                                                            <td class="detail-item-data">:</td>
+                                                            <td class="detail-item-data"><t t-esc="area[0]['area_id_name']" /></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="detail-item-data">Type Name</td>
+                                                            <td class="detail-item-data">:</td>
+                                                            <td class="detail-item-data"><t t-esc="area[0]['area_name']" /></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="detail-item-data">Product Category</td>
+                                                            <td class="detail-item-data">:</td>
+                                                            <td class="detail-item-data"><t t-esc="area[0]['product_category_id_name']" /></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="detail-item-data">Dismantle Vinyl</td>
+                                                            <td class="detail-item-data">:</td>
+                                                            <td class="detail-item-data"><t t-esc="area[0]['dismantle_vinyl']" /></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="detail-item-data">Dismantle Skirting</td>
+                                                            <td class="detail-item-data">:</td>
+                                                            <td class="detail-item-data"><t t-esc="area[0]['dismantle_skirting']" /></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <table class="w-50 table-borderless">
+                                                    <colgroup>
+                                                        <col style="width: 49%;" />
+                                                        <col style="width: 1%;" />
+                                                        <col style="width: 50%;" />
+                                                    </colgroup>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td class="detail-item-data">Leveling</td>
+                                                            <td class="detail-item-data">:</td>
+                                                            <td class="detail-item-data"><t t-esc="area[0]['leveling']" /></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="detail-item-data">Floor Uneven</td>
+                                                            <td class="detail-item-data">:</td>
+                                                            <td class="detail-item-data"><t t-esc="('Yes' if area[0]['is_floor_uneven'] else 'No')" /></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="detail-item-data">Measurement</td>
+                                                            <td class="detail-item-data">:</td>
+                                                            <td class="detail-item-data">
+                                                                <t t-foreach="area[0]['xf_site_survey_area_item_ids']" t-as="measurement">
+                                                                    <span t-esc="measurement['measurement']" /><br/>
+                                                                </t>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </td>
+                                        <td class="detail-grid-cell">
+                                            <t t-if="area[1]">
+                                                <div class="row">
+                                                    <table class="w-50 table-borderless">
+                                                        <colgroup>
+                                                            <col style="width: 49%;" />
+                                                            <col style="width: 1%;" />
+                                                            <col style="width: 50%;" />
+                                                        </colgroup>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td class="detail-item-data">Type</td>
+                                                                <td class="detail-item-data">:</td>
+                                                                <td class="detail-item-data"><t t-esc="area[1]['area_id_name']" /></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td class="detail-item-data">Type Name</td>
+                                                                <td class="detail-item-data">:</td>
+                                                                <td class="detail-item-data"><t t-esc="area[1]['area_name']" /></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td class="detail-item-data">Product Category</td>
+                                                                <td class="detail-item-data">:</td>
+                                                                <td class="detail-item-data"><t t-esc="area[1]['product_category_id_name']" /></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td class="detail-item-data">Dismantle Vinyl</td>
+                                                                <td class="detail-item-data">:</td>
+                                                                <td class="detail-item-data"><t t-esc="area[1]['dismantle_vinyl']" /></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td class="detail-item-data">Dismantle Skirting</td>
+                                                                <td class="detail-item-data">:</td>
+                                                                <td class="detail-item-data"><t t-esc="area[1]['dismantle_skirting']" /></td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                    <table class="w-50 table-borderless">
+                                                        <colgroup>
+                                                            <col style="width: 49%;" />
+                                                            <col style="width: 1%;" />
+                                                            <col style="width: 50%;" />
+                                                        </colgroup>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td class="detail-item-data">Leveling</td>
+                                                                <td class="detail-item-data">:</td>
+                                                                <td class="detail-item-data"><t t-esc="area[1]['leveling']" /></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td class="detail-item-data">Floor Uneven</td>
+                                                                <td class="detail-item-data">:</td>
+                                                                <td class="detail-item-data"><t t-esc="('Yes' if area[1]['is_floor_uneven'] else 'No')" /></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td class="detail-item-data">Measurement</td>
+                                                                <td class="detail-item-data">:</td>
+                                                                <td class="detail-item-data">
+                                                                    <t t-foreach="area[1]['xf_site_survey_area_item_ids']" t-as="measurement">
+                                                                        <span t-esc="measurement['measurement']" /><br/>
+                                                                    </t>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </table>
+                        </div>
+                        <div t-if="site_survey['is_show_platform_section']" style="margin-top: 30px; page-break-inside: avoid;">
+                            <h3 style="font-weight: bold; font-family: 'Poppins-Bold', sans-serif; font-size: 18pt">Platform</h3>
+                            <div style="display: inline-block; overflow: auto; width: 100%; margin-bottom: 5px; font-size: 10pt;">
+                                <span style="float: left;">Led Concept: <t t-esc="site_survey['led_concept'].title() if site_survey['led_concept'] else ''" /></span>
+                                <span style="float: right;">Estimate Total Plywood Needed (mm²): <t t-esc="site_survey['estimate_total_plywood_needed']" /></span>
+                            </div>
+
+                            <t t-foreach="site_survey['platform_ids']" t-as="platform">
+                                <div class="platform-entry">
+                                    <table class="platform-table table-borderless">
+                                        <tbody>
+                                            <tr>
+                                                <td>
+                                                    <span>Thickness of Plywood (mm) : <t t-esc="platform['thickness_of_plywood']" /></span>
+                                                </td>
+                                                <td>
+                                                    <span>Area (mm²) : <t t-esc="platform['area']" /></span>
+                                                </td>
+                                                <td>
+                                                    <span>Full Pcs 8" x 2" : <t t-esc="platform['full_pcs']" /></span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <span>Height (mm) : <t t-esc="platform['height']" /></span>
+                                                </td>
+                                                <td>
+                                                    <span>Cut Pcs (mm / pcs) : <t t-esc="platform['cut_pcs']" /></span>
+                                                </td>
+                                                <td>
+                                                    <span>Half Pcs 8" x 2" : <t t-esc="platform['half_pcs']" /></span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </t>
+                <t t-foreach="site_survey['floor_plan_image_ids']" t-as="image">
+                    <t t-call="web.basic_layout">
+                        <div class="page">
+                            <div style="text-align: center; margin: 0; width: 210mm; height: 297mm; overflow: hidden; position: relative;">
+                                <img t-att-src="image_data_uri(image['image'])"
+                                     style="max-width: 297mm; max-height: 210mm; width: auto; height: auto; position: absolute; top: 50%; left: 50%; -webkit-transform: translate(-50%, -50%) rotate(90deg); transform: translate(-50%, -50%) rotate(90deg); -webkit-transform-origin: center center; transform-origin: center center;" />
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

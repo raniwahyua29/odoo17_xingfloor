@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="sgeede_theme.SearchBarMenu" t-inherit="web.SearchBarMenu" t-inherit-mode="extension">
+        <xpath expr="//i[hasclass('text-primary')]" position="replace">
+            <i class="me-2 sgeede_icon_primary" t-att-class="facet_icons.filter"/>
+        </xpath>
+        <xpath expr="//i[hasclass('text-action')]" position="replace">
+            <i class="me-2 sgeede_icon_primary fa fa-bars"/>
+        </xpath>
+        <xpath expr="//i[hasclass('text-favourite')]" position="replace">
+            <i class="me-2 sgeede_icon_primary fa fa-star-o"/>
+        </xpath>
+    </t>
+
+</templates>

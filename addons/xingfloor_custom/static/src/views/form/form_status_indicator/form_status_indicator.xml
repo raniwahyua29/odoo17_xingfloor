@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="xf_form_status_indicator_patch" xml:space="preserve" owl="1">
+
+    <t t-inherit="web.FormStatusIndicator" t-inherit-mode="extension">
+
+        <xpath expr="//button[contains(@class, 'o_form_button_save')]" position="replace">
+            <button
+                type="button"
+                class="o_form_button_save btn btn-light px-1 py-0 lh-sm"
+                data-hotkey="s"
+                t-on-click.stop="save"
+                aria-label="Save manually"
+                t-ref="save"
+                style="width: 50px !important;">
+                <i class="fa fa-cloud-upload fa-fw"/>
+            </button>
+        </xpath>
+
+        <xpath expr="//button[contains(@class, 'o_form_button_cancel')]" position="replace">
+            <button
+                type="button"
+                class="o_form_button_cancel btn btn-light px-1 py-0 lh-sm"
+                data-hotkey="j"
+                t-on-click.stop="discard"
+                aria-label="Discard changes"
+                style="width: 50px !important;">
+                <i class="fa fa-undo fa-fw"/>
+            </button>
+        </xpath>
+
+    </t>
+
+</templates>

@@ -1,0 +1,18 @@
+<odoo>
+    <record id="view_xf_crm_send_message_wizard_form" model="ir.ui.view">
+        <field name="name">xf.crm.send.message.wizard.form</field>
+        <field name="model">xf.crm.send.message.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Send Message to Lead">
+                <group>
+                    <field name="lead_id" invisible="1"/>
+                    <field name="message" placeholder="Write your message here..."/>
+                </group>
+                <footer>
+                    <button string="Send" type="object" name="action_send_message" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

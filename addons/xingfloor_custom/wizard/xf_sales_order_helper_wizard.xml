@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sales_order_helper_wizard_form" model="ir.ui.view">
+        <field name="name">xf.sales.order.helper.wizard.form</field>
+        <field name="model">xf.sales.order.helper.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reassign">
+                <group>
+                    <field name="sale_id" options="{'no_create': True}" readonly='1'/>
+                    <field name="delivery_date" 
+                        string="Delivery Date" 
+                        invisible="not context.get('show_date') or context.get('show_detail')" 
+                        required="context.get('show_date')"></field>
+                    <field 
+                        name="helper_ids" 
+                        string="Helper"
+                        widget="many2many_tags"
+                        domain="[('id', 'in', context.get('driver_domain', []))]" 
+                        invisible="context.get('show_date') or context.get('show_detail')" 
+                        options="{'no_create': True}" 
+                    />
+                    <field name="reason_id" options="{'no_create': True}" invisible="not context.get('show_date') or context.get('show_detail')" required="context.get('show_date') and not context.get('show_detail')"></field>
+                    <field name="show_text_reason" invisible="1"></field>
+                    <field name="reschedule_text_reason" required="show_text_reason" invisible="not context.get('show_date') or not show_text_reason"></field>
+                </group>
+                <field string="" name="xf_sales_order_helper_line_wiz_ids">
+                    <tree create='0' delete="0" editable='bottom'>
+                        <field name="is_selected" widget="boolean" style="width: 30px" string="" force_save="1" column_invisible="context.get('show_detail')"></field>
+                        <field name="picking_id" string="Name" readonly="1" force_save="1"/>
+                        <field name="scheduled_date" string="Delivery Date" readonly="1" force_save="1" column_invisible="not context.get('show_date')"/>
+                        <field name="helper_ids" widget="many2many_tags" readonly='1' force_save='1' column_invisible="context.get('show_date')"/>
+                        <field 
+                            name="state" 
+                            widget="badge" 
+                            column_invisible="not context.get('show_detail')"
+                            decoration-danger="state =='cancel'"
+                            decoration-info="state == 'assigned'"
+                            decoration-muted="state == 'draft'"
+                            decoration-success="state == 'done'"
+                            decoration-warning="state not in ('draft','cancel','done','assigned')"
+                        ></field>
+                    </tree>
+                </field>
+                <footer>
+                    <button string="Reschedule" type="object" name="action_submit_reschedule" class="btn-primary" invisible="not context.get('show_date') or context.get('show_detail')"/>
+                    <button string="Reassign" type="object" name="action_submit_reassign" class="btn-primary" invisible="context.get('show_date') or context.get('show_detail')"/>
+                    <button string="Discard" special="cancel" class="btn-secondary" invisible="context.get('show_detail')"/>
+                    <button string="Close" special="cancel" class="btn-primary" invisible="not context.get('show_detail')"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

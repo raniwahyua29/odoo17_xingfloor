@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="web_gantt.GanttPopover" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('popover-footer')]//button" position="attributes">
+            <attribute name="t-if">props.button and props.button.text</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('popover-footer')]" position="inside">
+            <t t-if="props.context.is_planning_view and props.context.is_admin and !props.context.is_manual_creation">
+                <button t-if="!props.context.is_installation and !props.context.is_order"
+                        class="btn btn-primary btn-sm ms-1" 
+                        t-on-click="() => this.onCustomAction('split_combine')">
+                    Split/Combine
+                </button>
+                <button class="btn btn-primary btn-sm ms-1"
+                        t-on-click="() => this.onCustomAction('view')">
+                    View
+                </button>
+                <button class="btn btn-primary btn-sm ms-1"
+                        t-on-click="() => this.onCustomAction('open_send_instruction')">
+                    Instruction
+                </button>
+                <button t-if="props.context.task_id"
+                        class="btn btn-primary btn-sm ms-1"
+                        t-on-click="() => this.onCustomAction('bring_together')">
+                    Bring Together
+                </button>
+            </t>
+        </xpath>
+        <xpath expr="//div[@style='max-width: 320px;']" position="attributes">
+            <attribute name="style">max-width: 350px;</attribute>
+        </xpath>
+    </t>
+</templates>

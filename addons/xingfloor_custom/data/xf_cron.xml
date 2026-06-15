@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ir_cron_reset_sale_sequence_number" model="ir.cron">
+        <field name="name">Reset Sequence Number</field>
+        <field name="model_id" ref="base.model_ir_sequence"/>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="state">code</field>
+        <field name="code">model.reset_next_number()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">months</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+    </record>
+
+    <record id="xf_ir_cron_assign_sale_order_action" model="ir.cron">
+        <field name="name">Assign Sales Order in Purchases</field>
+        <field name="model_id" ref="xingfloor_custom.model_purchase_order"/>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="state">code</field>
+        <field name="code">model.assign_sale_orders()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+    </record>
+
+    <record id="xf_ir_cron_delete_all_expire_tokens" model="ir.cron">
+        <field name="name">Delete All Expire Tokens</field>
+        <field name="model_id" ref="xingfloor_custom.model_res_users"/>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="state">code</field>
+        <field name="code">model.action_delete_all_expire_tokens()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+    </record>
+
+    <record id="xf_ir_cron_check_site_survey_state_by_date" model="ir.cron">
+        <field name="name">Check Site Survey State By Date</field>
+        <field name="model_id" ref="xingfloor_custom.model_xf_site_survey"/>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="state">code</field>
+        <field name="code">model.action_check_state_by_date()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+    </record>
+    
+    <record id="xf_ir_cron_check_delivery_status_by_date" model="ir.cron">
+        <field name="name">Check Delivery Status By Date</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_update_delivery_status()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+    </record>
+
+    <record id="xf_ir_cron_update_quotation_invoice_status" model="ir.cron">
+        <field name="name">Update Quotation Invoice Status</field>
+        <field name="model_id" ref="xingfloor_custom.model_sale_order"/>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_update_quotation_invoice_status()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+    </record>
+
+    <record id="xf_ir_cron_notify_old_reserved_orders" model="ir.cron">
+        <field name="name">Notify Old Reserved Orders</field>
+        <field name="model_id" ref="xingfloor_custom.model_sale_order"/>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_notify_old_reserved_orders()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(days=0)).replace(hour=20, minute=0, second=0, microsecond=0)"/>
+    </record>
+
+    <record id="ir_cron_update_to_invoice_overdue" model="ir.cron">
+        <field name="name">Update To Invoice Overdue</field>
+        <field name="model_id" ref="xingfloor_custom.model_xf_to_invoice_overdue"/>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_update_to_invoice_overdue()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(days=0)).replace(hour=20, minute=0, second=0, microsecond=0)"/>
+    </record>
+</odoo>

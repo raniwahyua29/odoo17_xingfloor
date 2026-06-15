@@ -1,0 +1,37 @@
+.o_report_layout_background {
+    min-height: 220px !important;
+    background-size: auto 100% !important;
+    background-position: center;
+    overflow-y: visible;
+    position: relative;
+    background: transparent !important;
+}
+
+.o_report_layout_background::after {
+    background: url('/sgeede_website/static/src/img/report/sgeede-transparent.png');
+    background-size: auto 100% !important;
+    content: "";
+    background-position: center;
+    position: absolute;
+    background-repeat: no-repeat;
+    top: 100px;
+    left: 0;
+    height: 700px;
+    width: 100%;
+}
+// .sgeede_custom_header{
+//     overflow: visible;
+// }
+// .sgeede_custom_header::after{
+//     background: url('/sgeede_website/static/src/img/report/sgeede-transparent.png');
+//     background-size: auto 100% !important;
+//     content: "";
+//     background-position: center;
+//     position: absolute;
+//     background-repeat: no-repeat;
+//     top: 330px;
+//     left: 0;
+//     height: 700px;
+//     width: 100%;
+//     z-index: -100 !important;
+// }

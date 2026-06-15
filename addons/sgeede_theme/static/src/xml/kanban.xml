@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <!-- <t t-name="sgeede_theme.KanbanRecord" t-inherit="web.KanbanRecord" t-inherit-mode="extension">
+    <xpath expr="//div[@role='article']" position="replace">
+      <div
+        role="article"
+        style="width:225px;height:225px;border-radius:8px;"
+        t-att-class="getRecordClasses()"
+        t-att-data-id="props.record.id"
+        t-att-tabindex="props.record.model.useSampleModel ? -1 : 0"
+        t-on-click="onGlobalClick"
+        t-ref="root">
+            <t t-call="{{ templates[this.constructor.KANBAN_BOX_ATTRIBUTE] }}" t-call-context="this.renderingContext"/>
+            <t t-call="{{ this.constructor.menuTemplate }}"/>
+        </div>
+    </xpath>
+  </t>
+  <t t-name="sgeede_theme.KanbanRenderer" t-inherit="web.KanbanRenderer" t-inherit-mode="extension">
+    <xpath expr="//div[hasclass('o_kanban_ghost')]" position="replace">
+      <div t-foreach="[,,,,,,]" t-as="i" t-key="i_index" class="o_kanban_record o_kanban_ghost flex-grow-1 flex-md-shrink-1 flex-shrink-0 my-0" style="width:225px;height:225px;" />
+    </xpath>
+  </t> -->
+</templates>

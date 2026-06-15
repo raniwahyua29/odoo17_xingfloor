@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- QWeb Reports -->
+        <record id="account_invoices_without_rebate" model="ir.actions.report">
+            <field name="name">Invoices without Rebate</field>
+            <field name="model">account.move</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">xingfloor_custom.report_invoice_without_rebate</field>
+            <field name="report_file">xingfloor_custom.report_invoice_without_rebate</field>
+            <field name="print_report_name">(object._get_report_base_filename())</field>
+            <field name="attachment"/>
+            <field name="binding_model_id" ref="model_account_move"/>
+            <field name="binding_type">report</field>
+            <field name="groups_id" eval="[(4, ref('account.group_account_invoice')),
+                                          (4, ref('account.group_account_readonly'))]"/>
+        </record>
+
+        <record id="account_invoices_used_qty" model="ir.actions.report">
+            <field name="name">Invoices Used Qty</field>
+            <field name="model">account.move</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">xingfloor_custom.report_invoices_used_qty</field>
+            <field name="report_file">xingfloor_custom.report_invoices_used_qty</field>
+            <field name="print_report_name">(object._get_report_base_filename())</field>
+            <field name="attachment"/>
+            <field name="binding_model_id" ref="model_account_move"/>
+            <field name="binding_type">report</field>
+            <field name="groups_id" eval="[(4, ref('account.group_account_invoice')),
+ (4, ref('account.group_account_readonly'))]"/>
+        </record>
+
+        <record id="account_supplier_report" model="ir.actions.report">
+            <field name="name">Supplier Report</field>
+            <field name="model">account.move</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">xingfloor_custom.report_supplier</field>
+            <field name="report_file">xingfloor_custom.report_supplier</field>
+            <field name="print_report_name">(object._get_report_base_filename())</field>
+            <field name="attachment"/>
+            <field name="binding_model_id" ref="model_account_move"/>
+            <field name="binding_type">report</field>
+            <field name="groups_id" eval="[(4, ref('account.group_account_invoice')),
+ (4, ref('account.group_account_readonly'))]"/>
+        </record>
+
+        <record id="account_invoices_rental_deposit" model="ir.actions.report">
+            <field name="name">Invoice Rental Deposit</field>
+            <field name="model">account.move</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">xingfloor_custom.report_invoices_rental_deposit</field>
+            <field name="report_file">xingfloor_custom.report_invoices_rental_deposit</field>
+            <field name="print_report_name">(object._get_report_base_filename())</field>
+            <field name="attachment"/>
+            <field name="binding_model_id" ref="model_account_move"/>
+            <field name="binding_type">report</field>
+            <field name="groups_id" eval="[(4, ref('account.group_account_invoice')),
+ (4, ref('account.group_account_readonly'))]"/>
+        </record>
+
+        <record id="action_report_journal_entry" model="ir.actions.report">
+            <field name="name">Journal Entry</field>
+            <field name="model">account.move</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">xingfloor_custom.report_journal_entry_document</field>
+            <field name="report_file">xingfloor_custom.report_journal_entry_document</field>
+            <field name="print_report_name">
+                (object.name or 'Journal Entry')
+            </field>
+            <field name="binding_model_id" ref="model_account_move"/>
+            <field name="binding_type">report</field>
+            <field name="groups_id" eval="[
+                (4, ref('account.group_account_user')),
+                (4, ref('account.group_account_readonly'))
+            ]"/>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,51 @@
+.o_list_renderer {
+    .o_list_table {
+        thead {
+            tr {
+                th {
+                    text-transform: uppercase;
+                    padding: 1rem 0.3rem;
+                    background: #FFFFFF !important;
+                    color: #181A36;
+                }
+            }
+        }
+
+        tbody {
+            tr {
+                &:nth-of-type(odd) {
+                    td {
+                        background: #F9FAFB;
+                    }
+                }
+                &:nth-of-type(even) {
+                    td {
+                        background: #FFFFFF;
+                    }
+                }
+
+
+                td {
+                    padding: 0.8rem 0.3rem;
+                }
+
+                &.o_group_header {
+                    th {
+                        padding: 0.8rem 0.3rem;
+                    }
+
+                    &:nth-of-type(odd) {
+                        th {
+                            background: #F9FAFB;
+                        }
+                    }
+                    &:nth-of-type(even) {
+                        th {
+                            background: #FFFFFF;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

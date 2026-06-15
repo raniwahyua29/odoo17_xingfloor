@@ -1,0 +1,342 @@
+.o_web_client {
+    &.o_home_menu_background {
+        background: {
+            size: cover;
+            attachment: fixed;
+            color: #{$o-gray-200};
+            image: url("/sgeede_theme/static/src/img/dashboard_background.png");  
+        }
+
+        .sgeede_app_search {
+            padding: 0 15px;
+
+            .sgeede_app_search_icon {
+                max-width: 25px;
+                margin: 0 10px;
+                align-self: center;
+            }
+
+            .sgeede_app_search_input {
+                height: 50px; 
+                border: 0px;
+            }
+        }
+
+        .sgeede_app_grid {
+            padding: 0 10px;
+
+            .sgeede_app_container {
+                .o_menuitem {
+                    padding: 15px;
+                    margin: 5px;
+                    background: #FFFFFF;
+                    width: auto !important;
+
+                    .o_app_icon {
+                        box-shadow: none;
+                    }
+                }
+            }
+        }
+    }
+}
+.o_main_navbar {
+    margin-top: 0.25rem;
+    padding-right: 1rem;
+    padding-left: 1rem;
+
+    .o_menu_toggle {
+        color: #111827;
+
+        &.hasImage:not(.o_menu_toggle_back) {
+            &:hover {
+                .o_menu_brand_icon {
+                    opacity: 1 !important;
+                    transform: none !important;
+                }
+            }
+        }
+    }
+
+    .o_menu_systray {
+        .badge {
+            transform: translate(0px, 0px);
+            margin-left: 5px;
+        }
+    }
+
+    .dropdown-item[data-menu="color_scheme.switch_theme"] {
+        display: none;
+    }
+}
+.o_control_panel {
+    padding: 1rem 2rem !important;
+
+    .o_switch_view {
+        font-size: 22px;
+        color: #969696;
+        border-color: transparent;
+        background: #F6F6F6;
+        padding: 8px 10px !important;
+
+        &.active {
+            color: #0B2E9E;
+        }
+
+        &:hover {
+            background: #E6F2F3;
+        }
+    }
+
+    .o_searchview_dropdown_toggler {
+        color: #FFFFFF;
+        background-color: #0B2E9E;
+        border-color: transparent;
+        padding: 8px 14px;
+    }
+
+    .o_pager_previous,
+    .o_pager_next {
+        padding: 10px !important;
+        border-color: #DDDDDD;
+    }
+
+    .o_search_bar_menu {
+        &.dropdown-menu {
+            border-color: #EFEFEF;
+        }
+
+        .sgeede_icon_primary {
+            color: #181A36;
+        }
+
+        .dropdown-divider {
+            border-top: 1px dashed #d8dadd;
+        }
+
+        .border-end {
+            border-right: 1px dashed #d8dadd !important;
+        }
+
+        :not(.dropstart) > .dropdown-item {
+            &.active, &.selected {
+                &:not(.dropdown-item_active_noarrow) {
+                    &:before {
+                        color: #181A36;
+                    }
+                }
+            }
+        }
+    }
+
+    .o-form-buttonbox {
+        .oe_stat_button {
+            .o_button_icon {
+                color: #197CC4;
+            }
+
+            .o_stat_info {
+                .o_stat_value {
+                    color: #197CC4;
+                }
+            }
+        }
+    }
+
+    .o_breadcrumb {
+        align-self: middle !important;
+    }
+}
+
+.btn {
+    &.btn-primary {
+        padding: 8px 15px;
+        background-color: #0B2E9E;
+        border-color: transparent;
+    }
+
+    &.btn-secondary {
+        padding: 8px 15px;
+        background: #F6F6F6;
+    }
+
+    &.btn-outline-primary {
+        color: #0B2E9E;
+        border-color: #0B2E9E;
+
+        &:hover {
+            color: #FFFFFF;
+            background: #0B2E9E;
+        }
+    }
+}
+
+.o_component_with_search_panel {
+    .o_search_panel {
+        padding-left: 2.125rem !important;
+        padding-right: 2.125rem !important;
+        width: 260px;
+    }
+}
+
+.o_statusbar_status .sgeede_custom::after{
+    content: " - Remember this";
+}
+.o_statusbar_status .sgeede_custom::before{
+    content: " - Remember this";
+}
+
+a {
+    color: #197CC4;
+
+    &:hover {
+        color: #105587;
+    }
+}
+
+.btn-link {
+    color: #197CC4;
+
+    &:hover {
+        color: #105587;
+    }
+}
+
+.o_calendar_container {
+    .o_calendar_header {
+        padding: 1rem 2rem !important;
+    }
+}
+
+.o_pivot_view {
+    .o_pivot_buttons {
+        padding: 0.5rem 1rem;
+    }
+    .o_pivot {
+        padding: 0 1rem;
+    }
+}
+
+.o_graph_renderer {
+    > .d-flex {
+        padding: 0.5rem 1rem;
+    }
+}
+
+.text-primary {
+    color: #0B2E9E !important;
+}
+.text-bg-primary {
+    background: #0B2E9E !important;
+}
+.o_loading_indicator {
+    background-color: #0B2E9E;
+}
+
+.o_switch_view {
+    .oi {
+        vertical-align: bottom;
+
+        &:before {
+            content: '';
+            width: 26px;
+            height: 26px;
+            display: inline-block;
+        }
+
+        &.oi-view-list:before {
+            background: url("/sgeede_theme/static/src/img/view_icon/icon_list.png") center / contain no-repeat;
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+        &.oi-view-kanban:before {
+            background: url("/sgeede_theme/static/src/img/view_icon/icon_kanban.png") center / contain no-repeat;
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+        &.oi-view-pivot:before {
+            background: url("/sgeede_theme/static/src/img/view_icon/icon_pivot.png") center / contain no-repeat;
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+    }
+
+    .fa {
+        vertical-align: bottom;
+
+        &:before {
+            content: '';
+            width: 26px;
+            height: 26px;
+            display: inline-block;
+        }
+
+        &.fa-clock-o:before {
+            background: url("/sgeede_theme/static/src/img/view_icon/icon_activity.png") center / contain no-repeat;
+        }
+        &.fa-calendar:before {
+            background: url("/sgeede_theme/static/src/img/view_icon/icon_calendar.png") center / contain no-repeat;
+        }
+        &.fa-area-chart:before {
+            background: url("/sgeede_theme/static/src/img/view_icon/icon_graph.png") center / contain no-repeat;
+        }
+        &.fa-share-alt:before {
+            background: url("/sgeede_theme/static/src/img/view_icon/icon_hierarchy.png") center / contain no-repeat;
+        }
+        &.fa-tasks:before {
+            background: url("/sgeede_theme/static/src/img/view_icon/icon_gantt.png") center / contain no-repeat;
+        }
+        &.fa-map-marker:before {
+            background: url("/sgeede_theme/static/src/img/view_icon/icon_map.png") center / contain no-repeat;
+        }
+    }
+}
+
+
+.o_switch_view {
+    &.active {
+        .oi {
+            &.oi-view-list:before {
+                background: url("/sgeede_theme/static/src/img/view_icon/icon_list_active.png") center / contain no-repeat;
+            }
+            &.oi-view-kanban:before {
+                background: url("/sgeede_theme/static/src/img/view_icon/icon_kanban_active.png") center / contain no-repeat;
+            }
+            &.oi-view-pivot:before {
+                background: url("/sgeede_theme/static/src/img/view_icon/icon_pivot_active.png") center / contain no-repeat;
+            }
+        }
+
+        .fa {
+            &.fa-clock-o:before {
+                background: url("/sgeede_theme/static/src/img/view_icon/icon_activity_active.png") center / contain no-repeat;
+            }
+            &.fa-calendar:before {
+                background: url("/sgeede_theme/static/src/img/view_icon/icon_calendar_active.png") center / contain no-repeat;
+            }
+            &.fa-area-chart:before {
+                background: url("/sgeede_theme/static/src/img/view_icon/icon_graph_active.png") center / contain no-repeat;
+            }
+            &.fa-share-alt:before {
+                background: url("/sgeede_theme/static/src/img/view_icon/icon_hierarchy_active.png") center / contain no-repeat;
+            }
+            &.fa-tasks:before {
+                background: url("/sgeede_theme/static/src/img/view_icon/icon_gantt_active.png") center / contain no-repeat;
+            }
+            &.fa-map-marker:before {
+                background: url("/sgeede_theme/static/src/img/view_icon/icon_map_active.png") center / contain no-repeat;
+            }
+        }
+    }
+}
+
+@media (min-width: 1200px) {
+    .o_home_menu {
+        .container {
+            max-width: 1320px !important;
+        }
+    }
+    .col-xl-8pr {
+        width: 12.5%;
+    }
+}

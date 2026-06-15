@@ -1,0 +1,26 @@
+.o_frontend_to_backend_nav {
+    &::before {
+        border-top-color: #0B2E9E;
+        border-left-color: #0B2E9E;
+    }
+
+    .o_frontend_to_backend_apps_btn {
+        background-color: #0B2E9E;
+
+        &:hover {
+            background-color: #09247a;
+        }
+    }
+}
+
+.btn {
+    &.btn-primary {
+        background-color: #0B2E9E;
+        border-color: transparent;
+
+        &:hover {
+            background-color: #09247a;
+            border-color: transparent;
+        }
+    }
+}

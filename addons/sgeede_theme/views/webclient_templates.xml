@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="sgeede_webclient_bootstrap" inherit_id="web.webclient_bootstrap">
+      <xpath expr="//link[@rel='manifest']" position="replace">
+        <!-- Discard Manifest -->
+      </xpath>
+    </template>
+
+    <template id="sgeede_theme_login_layout" inherit_id="web.login_layout" name="SGEEDE Theme Login Layout">
+      <xpath expr="//t[@t-call='web.frontend_layout']" position="replace">
+        <t t-call="web.frontend_layout">
+          <t t-set="html_data"/>
+          <t t-set="body_classname" t-value="'sgeede_login'"/>
+          <t t-set="no_header" t-value="True"/>
+          <t t-set="no_footer" t-value="True"/>
+
+          <div class="container py-5">
+            <div t-attf-class="card border-0 mx-auto bg-100 {{login_card_classes}} o_database_list">
+              <div class="card-body p-5">
+                <div t-attf-class="pb-3 {{'mb-3' if form_small else 'mb-4'}}">
+                  <img t-attf-src="/web/binary/company_logo{{ '?dbname='+db if db else '' }}" alt="Logo" class="sgeede_logo"/>
+                </div>
+                <t t-out="0"/>
+                <div class="sgeede_login_footer" t-if="not disable_footer">
+                  <t t-if="not disable_database_manager">
+                    <a href="/web/database/manager">Manage Databases</a>
+                  </t>
+                </div>
+              </div>
+            </div>
+          </div>
+        </t>
+      </xpath>
+    </template>
+
+    <template id="sgeede_theme_login" inherit_id="web.login" name="SGEEDE Theme Login">
+      <xpath expr="//a[@href='/web/database/selector']" position="replace">
+        <a role="button" href="/web/database/selector" class="btn btn-secondary sgeede_db_btn">
+          <i class="fa fa-database" role="img" aria-label="Database" title="Database"></i>
+        </a>
+      </xpath>
+
+      <xpath expr="//button[@name='redirect']" position="replace">
+        <div class="text-start">
+          <button type="submit" name="redirect" value="/web/become" class="btn btn-link sgeede_superuser">Log in as superuser</button>
+        </div>
+      </xpath>
+    </template>
+
+    <template id="sgeede_theme_auth_signup_login" inherit_id="auth_signup.login" name="SGEEDE Theme Signup - Reset Password">
+      <xpath expr="//div[hasclass('justify-content-between')]" position="replace">
+        <div class="text-start sgeede_nav_action mt-3">
+          <div class="mb-1" t-if="signup_enabled">Don't have an account? <a t-attf-href="/web/signup?{{ keep_query() }}">Register</a></div>
+          <div class="mt-1" t-if="reset_password_enabled">Forgot password? <a t-attf-href="/web/reset_password?{{ keep_query() }}">Reset Now</a></div>
+        </div>
+      </xpath>
+    </template>
+
+    <template id="sgeede_theme_auth_signup_signup" inherit_id="auth_signup.signup" name="SGEEDE Theme Signup">
+      <xpath expr="//div[hasclass('oe_login_buttons')]//a" position="replace">
+        <div class="text-start sgeede_nav_action mt-3">
+          <div>Already have an account? <a t-attf-href="/web/login?{{ keep_query() }}">Sign In</a></div>
+        </div>
+      </xpath>
+    </template>
+
+    <template id="sgeede_theme_auth_signup_reset_password" inherit_id="auth_signup.reset_password" name="SGEEDE Theme Reset Password">
+      <xpath expr="//div[hasclass('oe_login_buttons')]//div[hasclass('justify-content-between')]" position="attributes">
+        <attribute name="class">d-flex justify-content-between align-items-center sgeede_nav_action mt-2</attribute>
+      </xpath>
+    </template>
+</odoo>

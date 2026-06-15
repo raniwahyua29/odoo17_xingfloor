@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- PRODUCT CATEGORY -->
+    <record id="xf_product_category_form_view" model="ir.ui.view">
+        <field name="name">xf.product.category.form</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='first']/field[@name='parent_id']" position="after">
+                <field name="is_material_category" widget="boolean_toggle" />
+                <field name="material_update_value" readonly="1" groups="base.group_system" />
+            </xpath>
+            <xpath expr="//form//sheet" position="inside">
+                <notebook>
+                    <page string="Labour Fee Configuration">
+                        <group>
+                            <group string="Labour Fee">
+                                <field name="labour_fee"/>
+                                <field name="labour_uom_ref_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                            </group>
+                        </group>
+                        <br/>
+                        <br/>
+                        <separator string="Contractor Labour Fee"/>
+                        <field name="xf_contractor_labour_config_ids"
+                           context="{'tree_view_ref': 'xingfloor_custom.xf_contractor_labour_config_tree_view'}" nolabel="1"/>
+                    </page>
+                    <page string="Installation Groups" name="installation_group">
+                        <group>
+                            <field name="installation_group_ids" widget="many2many_tags" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                        </group>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- PRODUCT PRODUCT -->
+    <record id="xf_view_stock_product_template_tree" model="ir.ui.view">
+        <field name="name">xf.product.template.stock.tree.inherit</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="stock.view_stock_product_template_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="attributes">
+                <attribute name="decoration-danger">is_reach_minimum_qty</attribute>
+            </xpath> 
+            <xpath expr="//field[@name='standard_price']" position="attributes">
+                <attribute name="groups">xingfloor_custom.xf_group_cost_view_so_line</attribute>
+            </xpath>
+            <xpath expr="//field[@name='virtual_available']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='qty_available']" position="after">
+                <field name="reserve_qty" optional="show" string="Reserved"/>
+                <field name="balance_qty" optional="show" string="Balance"/>
+                <field name="incoming_qty" optional="show"/>
+                <button 
+                    name="action_show_incoming_order" 
+                    type="object" 
+                    class="btn-link" 
+                    icon="fa-external-link">
+                </button>
+                <field name="qo_qty" column_invisible="1"/>
+                <field name="wo_qty"  column_invisible="1"/>
+                <field name="output_qty"  column_invisible="1"/>
+                <field name="outgoing_qty"  column_invisible="1"/>
+                <field name="is_reach_minimum_qty" column_invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="xf_product_variant_easy_edit_view" model="ir.ui.view">
+        <field name="name">product.product.view.form.easy.inherit</field>
+        <field name="model">product.product</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="product.product_variant_easy_edit_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group//group[@name='pricing']//field[@name='standard_price']" position="attributes">
+                <attribute name="groups">xingfloor_custom.xf_group_cost_view_so_line</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- PRODUCT TEMPLATE -->
+    <record id="xf_view_stock_product_tree" model="ir.ui.view">
+        <field name="name">xf.product.stock.tree.inherit</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="stock.view_stock_product_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="attributes">
+                <attribute name="decoration-danger">is_reach_minimum_qty</attribute>
+            </xpath> 
+            <xpath expr="//field[@name='standard_price']" position="attributes">
+                <attribute name="groups">xingfloor_custom.xf_group_cost_view_so_line</attribute>
+            </xpath>
+            <xpath expr="//field[@name='virtual_available']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='qty_available']" position="after">
+                <field name="reserve_qty" optional="show" string="Reserved"/>
+                <field name="balance_qty" optional="show" string="Balance"/>
+                <field name="incoming_qty" optional="show"/>
+                <button 
+                    name="action_show_incoming_order" 
+                    type="object" 
+                    class="btn-link" 
+                    icon="fa-external-link">
+                </button>
+                <field name="qo_qty" column_invisible="1"/>
+                <field name="wo_qty"  column_invisible="1"/>
+                <field name="output_qty"  column_invisible="1"/>
+                <field name="outgoing_qty"  column_invisible="1"/>
+                <field name="is_reach_minimum_qty" column_invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="xf_product_template_form_view" model="ir.ui.view">
+        <field name="name">xf.product.template.common.form</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="priority">1000</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <field name="company_id" invisible="1"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_soft_reservations" type="object" class="oe_stat_button" icon="fa-calendar-check-o">
+                    <field name="xf_soft_reservation_qty" widget="statinfo" string="Soft Reservations"/>
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='purchase']" position="attributes">
+                <attribute name="groups">account.group_account_manager</attribute>
+            </xpath>
+            <xpath expr="//page[@name='general_information']//group//group//div[@name='standard_price_uom']" position="attributes">
+                <attribute name="groups">xingfloor_custom.xf_group_cost_view_so_line</attribute>
+            </xpath>
+            <xpath expr="//page[@name='general_information']//group//group//label[@for='standard_price']" position="attributes">
+                <attribute name="groups">xingfloor_custom.xf_group_cost_view_so_line</attribute>
+            </xpath>
+            <xpath expr="//page[@name='general_information']//group//group//field[@name='company_id']" position="after">
+                <field name="is_hide_from_report" invisible="detailed_type != 'service'"></field>
+                <field name="is_unit_price_zero"></field>
+            </xpath>
+            <xpath expr="//page[@name='sales']" position="after">
+                <page string="Sales History" name="sales_history">
+                    <field name="sales_line_ids">
+                        <tree string="Sale History" editable="bottom" edit="0" create="0" delete="0">
+                            <field name="create_date" string="Last Sales" />
+                            <field name="order_partner_id" string="Customer" />
+                            <field name="product_uom_qty"/>
+                            <field name="price_total" string="Amount" />
+                            <field name="order_id" string="Sale Order" />
+                        </tree>
+                    </field>
+                </page>
+                <page string="Pricelists" name="sales_price_config">
+                    <field name="pricelist_item_ids" default_order="sequence">
+                        <tree editable="1" edit="1" delete="1" create="1">
+                            <field name="sequence" widget="handle"/>
+                            <field name="sequence" invisible="1"/>
+                            <field name="pricelist_id"/>
+                            <field name="product_tmpl_id" optional="hide"/>
+                            <field name="supply_type_id" />
+                            <field name="installation_type_id" required="supply_type in ['supply_install_a','supply_install_b']" readonly="supply_type in ['supply_only_a','supply_only_b']"/>
+                            <field name="currency_id"/>
+                            <field name="uom_id"/>
+                            <field name="sqft_price"/>
+                            <!-- <field name="price_unit" readonly="0"/>
+                            <field name="labour_fee"/>
+                            <field name="trip_fee"/> -->
+                            <field name="fixed_price" string="Sales Price" readonly="0"/>
+                            <field name="company_id" invisible="1" force_save="1" optional="hide"/>
+                            <field name="supply_type" optional="hide"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Labour Fee">
+                    <field name="xf_labour_fee_config_ids">
+                        <tree editable="bottom">
+                            <field name="sale_uom_categ_id" column_invisible="1"/>
+                            <field name="uom_id" readonly="0" domain="[('category_id', '=', sale_uom_categ_id)]" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                            <field name="price" readonly="0"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Task History">
+                    <field name="xf_project_task_material_ids">
+                        <tree string="Installation History" editable="bottom" edit="0" create="0" delete="0">
+                            <field name="create_date" string="Last Sales" />
+                            <field name="project_task_id" string="Customer" />
+                            <field name="product_id"/>
+                            <field name="quantity"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+            <xpath expr="//page[@name='general_information']//group//group[@name='group_general']//field[@name='detailed_type']" position="after">
+                <field name="installation_type_ids" widget="many2many_tags" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                <field name="supply_install_ids" widget="many2many_tags" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                <field name="installation_group_ids" widget="many2many_tags" readonly="0" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                <field name="default_installation_type_id" domain="[('id', 'in', installation_type_ids)]" options="{'no_quick_create': True, 'no_create_edit': True}" invisible="not product_variant_count &lt;= 1"></field>
+            </xpath>
+            <xpath expr="//page[@name='general_information']//group//group[@name='group_general']" position="inside">
+                <field name="sales_reference_uom_id" domain="[('id', 'in', sales_reference_uom_ids)] " />
+                <field name="sales_reference_uom_ids" invisible="1" />
+                <field name="xf_show_product_in_scheduler" />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product.product_variant_easy_edit_view" model="ir.ui.view">
+        <field name="name">product.product.view.form.easy</field>
+        <field name="model">product.product</field>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <form string="Variant Information" duplicate="false">
+                <header>
+                    <field name="detailed_type" invisible="1"/>
+                    <button string="Print Labels" type="object" name="action_open_label_layout" invisible="detailed_type not in ['consu', 'product', 'combo']"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="id" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_128'}"/>
+                    <div class="oe_title">
+                        <label for="name" string="Product Name"/>
+                        <h1>
+                            <field name="name" readonly="1" placeholder="e.g. Odoo Enterprise Subscription"/>
+                        </h1>
+                        <field name="product_template_attribute_value_ids" widget="many2many_tags" readonly="1"/>
+                        <p>
+                            <span>All general settings about this product are managed on</span>
+                            <button name="open_product_template" type="object" string="the product template." class="oe_link oe_link_product ps-0 ms-1 mb-1"/>
+                        </p>
+                    </div>
+                    <group>
+                        <group name="codes" string="Codes">
+                            <field name="installation_type_ids" invisible="1"></field>
+                            <field name="default_installation_type_id" domain="[('id', 'in', installation_type_ids)]" options="{'no_create': True, 'no_create_edit': False}"></field>
+                            <field name="default_code"/>
+                            <field name="barcode"/>
+                            <field name="type" invisible="1"/>
+                        </group>
+                        <group name="pricing" string="Pricing">
+                            <field name="product_variant_count" invisible="1"/>
+                            <label for="lst_price" string="Sales Price"/>
+                            <div class="o_row">
+                                <field name="lst_price" class="oe_inline" widget='monetary' options="{'currency_field': 'currency_id', 'field_digits': True}" readonly="product_variant_count &gt; 1"/>
+                            </div>
+                            <label for="standard_price"/>
+                            <div class="o_row">
+                                <field name="standard_price" widget='monetary' class="oe_inline" options="{'currency_field': 'cost_currency_id'}" groups="xingfloor_custom.xf_group_cost_view_so_line"/>
+                            </div>
+                            <field name="currency_id" invisible='1'/>
+                            <field name="cost_currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group name="weight" string="Logistics" invisible="type not in ['product', 'consu']">
+                            <label for="volume"/>
+                            <div class="o_row">
+                                <field name="volume" class="oe_inline"/>
+                                <span>
+                                    <field name="volume_uom_name"/>
+                                </span>
+                            </div>
+                            <label for="weight"/>
+                            <div class="o_row">
+                                <field name="weight" class="oe_inline"/>
+                                <span>
+                                    <field name="weight_uom_name"/>
+                                </span>
+                            </div>
+                        </group>
+                        <group name="tags" string="Tags">
+                            <field name="product_tag_ids" widget="many2many_tags" readonly="1"/>
+                            <field name="additional_product_tag_ids" widget="many2many_tags" context="{'product_variant_id': id}"/>
+                            <button name="%(product.product_tag_action)d" icon="oi-arrow-right" type="action" class="btn-link ps-0" colspan="2" string="Configure tags"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group name="packaging" string="Packaging" groups="product.group_stock_packaging">
+                            <field colspan="2" name="packaging_ids" nolabel="1" context="{'tree_view_ref':'product.product_packaging_tree_view2', 'default_company_id': company_id}"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="product.product_product_tree_view" model="ir.ui.view">
+        <field name="name">product.product.tree</field>
+        <field name="model">product.product</field>
+        <field eval="7" name="priority"/>
+        <field name="arch" type="xml">
+            <tree string="Product Variants" multi_edit="1" duplicate="false" sample="1">
+                <header>
+                    <button string="Print Labels" type="object" name="action_open_label_layout"/>
+                </header>
+                <field name="priority" widget="priority" nolabel="1" readonly="1"/>
+                <field name="default_code" optional="show" readonly="1"/>
+                <field name="barcode" optional="hide" readonly="1"/>
+                <field name="name" readonly="1"/>
+                <field name="product_template_variant_value_ids" widget="many2many_tags" groups="product.group_product_variant" readonly="1"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide" readonly="1"/>
+                <field name="lst_price" optional="show" string="Sales Price"/>
+                <field name="standard_price" optional="show" groups="xingfloor_custom.xf_group_cost_view_so_line"/>
+                <field name="categ_id" optional="hide"/>
+                <field name="product_tag_ids" widget="many2many_tags" readonly="1" optional="hide"/>
+                <field name="additional_product_tag_ids" widget="many2many_tags" optional="hide"/>
+                <field name="type" optional="hide" readonly="1"/>
+                <field name="uom_id" string="Unit" groups="uom.group_uom" optional="show" readonly="1"/>
+                <field name="product_tmpl_id" readonly="1" column_invisible="True"/>
+                <field name="active" column_invisible="True"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

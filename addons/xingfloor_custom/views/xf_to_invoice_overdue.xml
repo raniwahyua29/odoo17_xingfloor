@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_xf_to_invoice_overdue_form" model="ir.ui.view">
+        <field name="name">xf.to.invoice.overdue.form</field>
+        <field name="model">xf.to.invoice.overdue</field>
+        <field name="arch" type="xml">
+            <form string="To Invoice Overdue Configuration" duplicate="false" delete="false">
+                <sheet>
+                    <group>
+                        <group string="Overdue Settings">
+                            <field name="company_id" invisible="1"/>
+                            <field name="is_overdue_active"/>
+                            <label for="overdue_days" string="Overdue After"/>
+                            <div>
+                                <field name="overdue_days" readonly="not is_overdue_active" style="width: 30px;"/>
+                                <span> Days</span>
+                            </div>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_xf_to_invoice_overdue" model="ir.actions.act_window">
+        <field name="name">To Invoice Overdue</field>
+        <field name="res_model">xf.to.invoice.overdue</field>
+        <field name="view_mode">form</field>
+        <field name="binding_model_id" ref="base.model_res_company"/>
+    </record>
+</odoo>

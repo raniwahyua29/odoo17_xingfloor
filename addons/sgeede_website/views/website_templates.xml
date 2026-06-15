@@ -1,0 +1,2558 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Navigation Bar -->
+        <template id="custom_home_navigation_bar" name="Home Navigation Bar">
+            <t t-if="request.httprequest.path == '/'">
+                <t t-call="sgeede_website.home_navigation_bar"/>
+            </t>
+            <t t-elif="request.httprequest.path == '/page/odoo'">
+                <t t-call="sgeede_website.home_navigation_bar"/>
+            </t>
+            <t t-elif="request.httprequest.path == '/id/page/odoo'">
+                <t t-call="sgeede_website.home_navigation_bar"/>
+            </t>
+            <t t-elif="request.httprequest.path == '/sg/page/odoo'">
+                <t t-call="sgeede_website.home_navigation_bar"/>
+            </t>
+            <t t-elif="request.httprequest.path == '/page/erp-software'">
+                <t t-call="sgeede_website.home_navigation_bar"/>
+            </t>
+            <t t-elif="request.httprequest.path == '/id/page/erp-software'">
+                <t t-call="sgeede_website.home_navigation_bar"/>
+            </t>
+            <t t-elif="request.httprequest.path == '/sg/page/erp-software'">
+                <t t-call="sgeede_website.home_navigation_bar"/>
+            </t>
+            <t t-elif="request.httprequest.path == '/id'">
+                <t t-call="sgeede_website.home_navigation_bar"/>
+            </t>
+            <t t-elif="request.httprequest.path == '/sg'">
+                <t t-call="sgeede_website.home_navigation_bar"/>
+            </t>
+            <t t-else="">
+                <t t-call="sgeede_website.navigation_bar"/>
+            </t>
+        </template>
+
+        <template id="sgeede_website.navigation_custom" name="Navigation" inherit_id="web.frontend_layout">
+            <xpath expr="//header[@id='top']" position="replace">
+                <t t-if="request.httprequest.path in ['/', '/id', '/sg', '/page/odoo', '/id/page/odoo', '/sg/page/odoo', '/page/erp-software', '/id/page/erp-software', '/sg/page/erp-software']">
+                    <t t-set="custom_nav_class" t-value="'custom-main-navbar'"/>
+                </t>
+                <t t-else="">
+                    <t t-set="custom_nav_class" t-value="'custom-navbar'"/>
+                </t>
+                <header t-if="not no_header" id="top" data-anchor="true" t-att-class="custom_nav_class">
+                    <t t-call="sgeede_website.custom_home_navigation_bar"/>
+                </header>
+            </xpath>
+        </template>
+
+        <template id="sgeede_website.home_navigation_bar" name="Main Navigation Bar">
+            <div class="container-lg d-flex justify-content-between align-items-center content-navbar">
+                <a href='/'><img src="/sgeede_website/static/src/img/SGEEDE-LOGO.png" class="nav-logo" alt="sgeede-logo"/></a>
+                <t t-set="countryCode" t-value="code if code and code == 'id' else 'sg'"/>
+                <div class="d-flex align-items-center justify-content-center s_nav_dropdown">
+                    <div class="mobile-dropdown">
+                        <t t-call="sgeede_website.country_dropdown_link"/>
+                    </div>
+                    <img src="/sgeede_website/static/src/img/hamburger.svg" class="hamburger-icon" alt="hamburger-icon"/>
+                    <div class="list-unstyled d-flex align-items-center text-white s_nav_item hidden">
+                        <span class="navbar-item"><a href="/" class="mx-3 my-auto">Home</a></span>
+                        <span class="navbar-item"><a t-attf-href="/#{countryCode}/page/about-us" class="mx-3 my-auto">About Us</a></span>
+                        <t t-call="sgeede_website.dropdown_link"/>
+                        <span class="navbar-item"><a t-attf-href="/#{countryCode}/page/client" class="mx-3 my-auto">Client</a></span>
+                        <span class="navbar-item"><a t-attf-href="/#{countryCode}/page/partner" class="mx-3 my-auto">Partner</a></span>
+                        <span class="navbar-item"><a t-attf-href="/blog" class="mx-3 my-auto">News &amp; Blog</a></span>
+                        <span class="navbar-item"><a t-attf-href="/contactus" class="mx-3 my-auto">Contact Us</a></span>
+                        <t t-call="sgeede_website.country_dropdown_link"/>
+                        <a href="mailto:enquiry@sgeede.com" class="btn-download text-white"><span>Send Enquiry</span></a>
+                    </div>
+                </div>
+            </div>
+        </template>
+        
+        <template id="sgeede_website.navigation_bar" name="Navigation Bar">
+            <div class="container-lg d-flex justify-content-between align-items-center content-navbar">
+                <a href='/'><img src="/sgeede_website/static/src/img/SGEEDE-LOGO.png" class="nav-logo" alt="sgeede-logo"/></a>
+                <t t-set="countryCode" t-value="code if code and code == 'id' else 'sg'"/>
+                <div class="d-flex align-items-center justify-content-center s_nav_dropdown">
+                    <div class="mobile-dropdown">
+                        <t t-call="sgeede_website.country_dropdown_link"/>
+                    </div>
+                    <img src="/sgeede_website/static/src/img/hamburger.svg" class="hamburger-icon" alt="hamburger-icon"/>
+                    <div class="list-unstyled d-flex align-items-center text-white s_nav_item hidden">
+                        <span class="navbar-item"><a href="/" class="mx-3 my-auto">Home</a></span>
+                        <span class="navbar-item"><a t-attf-href="/#{countryCode}/page/about-us" class="mx-3 my-auto">About Us</a></span>
+                        <t t-call="sgeede_website.dropdown_link"/>
+                        <span class="navbar-item"><a t-attf-href="/#{countryCode}/page/client" class="mx-3 my-auto">Client</a></span>
+                        <span class="navbar-item"><a t-attf-href="/#{countryCode}/page/partner" class="mx-3 my-auto">Partner</a></span>
+                        <span class="navbar-item"><a t-attf-href="/blog" class="mx-3 my-auto">News &amp; Blog</a></span>
+                        <span class="navbar-item"><a t-attf-href="/contactus" class="mx-3 my-auto">Contact Us</a></span>
+                        <t t-call="sgeede_website.country_dropdown_link"/>
+                        <a href="mailto:enquiry@sgeede.com" class="btn-download text-white"><span>Send Enquiry</span></a>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <template id="custom_footer" inherit_id="web.frontend_layout">
+            <xpath expr="//footer[@id='bottom']" position="replace">
+                <footer t-cache="no_footer,no_copyright" t-if="not no_footer" id="bottom" data-anchor="true" t-attf-class="bg-light o_footer">
+                    <div id="footer" class="oe_structure oe_structure_solo custom-footer text-white" t-ignore="true" t-if="not no_footer">
+                        <section class="s_text_block pt40 pb16" data-snippet="s_text_block" data-name="Text">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-lg-5 row">
+                                        <div class="col-lg-12 pt24" style="height:220px">
+                                            <t t-call="sgeede_website.maps"/>
+                                        </div>
+                                        <div id="connect" class="col-lg-12 pt24 pb24 s_about_us">
+                                            <ul class="list-unstyled">
+                                                <li>
+                                                    <img src="/sgeede_website/static/src/img/indonesia.png" alt="indonesia"/>
+                                                    <span> Jl. Imperium Superblok, Taman Baloi, Kec. Batam Kota, Kota Batam, Kepulauan Riau 29444</span></li>
+                                                <li>
+                                                    <img src="/sgeede_website/static/src/img/singapore.png" alt="singapore"/>
+                                                    <span> 68 CIRCULAR ROAD<br/>#02-01<br/>SINGAPORE (049422)</span>
+                                                </li>
+                                            </ul>
+                                            <div class="s_social_media text-start o_not_editable" data-snippet="s_social_media" data-name="Social Media" contenteditable="false">
+                                                <a href="https://www.instagram.com/sgeede.id?igsh=eWQwMGdmNXAxM2ox" target="_blank" class="icon-footer">
+                                                    <div><i class="fa fa-instagram" aria-hidden="true"></i></div>
+                                                </a>
+                                                <a href="https://www.facebook.com/profile.php?id=100066266247024&amp;mibextid=ZbWKwL" target="_blank" class="icon-footer">
+                                                    <div><i class="fa fa-facebook" aria-hidden="true"></i></div>
+                                                </a>
+                                                <a href="https://www.linkedin.com/company/sgeede-id/" target="_blank" class="icon-footer">
+                                                    <div><i class="fa fa-linkedin" aria-hidden="true"></i></div>
+                                                </a>
+                                                <a href="https://wa.me/6281371197735" target="_blank" class="icon-footer">
+                                                    <div><i class="fa fa-whatsapp" aria-hidden="true"></i></div>
+                                                </a>
+                                                <a href="mailto:enquiry@sgeede.com" target="_blank" class="icon-footer">
+                                                    <div><i class="fa fa-envelope" aria-hidden="true"></i></div>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 offset-lg-1 row">
+                                        <t t-set="countryCode" t-value="code if code and code == 'id' else 'sg'"/>
+                                        <div class="col-lg-6 pt24">
+                                            <h5 class="title-text">SGEEDE</h5>
+                                            <ul class="list-unstyled">
+                                                <li><a href="/" class="link-footer">Home</a></li>
+                                                <li><a t-attf-href="/#{countryCode}/page/about-us" class="link-footer">About Us</a></li>
+                                                <li><a t-attf-href="/#{countryCode}/page/client" class="link-footer">Client</a></li>
+                                                <li><a t-attf-href="/#{countryCode}/page/partner" class="link-footer">Partner</a></li>
+                                                <li><a t-attf-href="/blog" class="link-footer">News &amp; Blog</a></li>
+                                                <li><a t-attf-href="/contactus" class="link-footer">Contact Us</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-6 pt24">
+                                            <h5 class="title-text">Our Services</h5>
+                                            <ul class="list-unstyled">
+                                                <li><a t-attf-href="/#{countryCode}/page/erp-software" class="link-footer">ERP Software</a></li>
+                                                <li><a t-attf-href="/#{countryCode}/page/ec-software" class="link-footer">Ecommerce Connect</a></li>
+                                                <li><a t-attf-href="/#{countryCode}/page/manufacture" class="link-footer">MRP Software</a></li>
+                                                <li><a t-attf-href="/#{countryCode}/page/odoo" class="link-footer">Odoo Solution</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-12">
+                                            <h5 class="title-text">About SGEEDE</h5>
+                                            <span>Established the name of SGEEDE in 2014, SGEEDE leverages its passion for technology to deliver innovative enterprise software solutions. With a focus on ERP, we streamline operations across various departments like sales, accounting, and purchasing, empowering businesses for success.</span>
+                                            <section class="s_website_form pt16 pb16" data-vcss="001" data-snippet="s_website_form" data-name="Form">
+                                                <form action="/website/form/" method="post" enctype="multipart/form-data" class="mt-4 o_mark_required" data-mark="*" data-pre-fill="true" data-model_name="mail.mail" data-success-mode="redirect" data-success-page="/">
+                                                    <div class="s_website_form_rows row s_col_no_bgcolor">
+                                                        <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_model_required pt0" data-type="char" style="display:none">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: 200px" for="oxf77sx70ec">
+                                                                    <span class="s_website_form_label_content">Subject</span>
+                                                                    <span class="s_website_form_mark">     *</span>
+                                                                </label>
+                                                                <div class="col-sm">
+                                                                    <input class="form-control s_website_form_input" type="text" name="subject" value="subscribe" required="" placeholder="" id="oxf77sx70ec" data-fill-with="undefined"/>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_model_required" data-type="email">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <div class="col-6">
+                                                                    <input class="form-control s_website_form_input" type="email" name="email_from" placeholder="Enter Your E-mail" required="" data-fill-with="email" id="oub62hlfgjwf"/>
+                                                                </div>
+                                                                <div class="col-3 s_website_form_submit" data-name="Submit Button">
+                                                                    <div style="width: 200px;" class="s_website_form_label"></div>
+                                                                    <a href="#" role="button" class="btn btn-primary s_website_form_send o_default_snippet_text">Submit</a>
+                                                                    <span id="s_website_form_result"></span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_dnone">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: 200px">
+                                                                    <span class="s_website_form_label_content"></span>
+                                                                </label>
+                                                                <div class="col-sm">
+                                                                    <input type="hidden" class="form-control s_website_form_input" name="email_to" value="enquiry@sgeede.com"/>
+                                                                    <input type="hidden" class="form-control s_website_form_input s_website_form_custom" name="website_form_signature" value="7b2b90611d31c7feb97ff2a50282c37f83cae3604f1d6b69b6857aaa1e9e23d7"/>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </form>
+                                            </section>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="container d-flex align-items-center justify-content-center">
+                                <h3 class="title-text-copyright">Copyright © 2024 SGEEDE. All rights reserved.</h3>
+                            </div>
+                        </section>
+                    </div>
+                </footer>
+            </xpath>
+        </template>
+
+        <!-- Home Old Layout -->
+        <template id="sgeede_website.home_old_layout" name="Home">
+            <t t-call="website.layout">
+                <div>
+                    <section id="s_h_container">
+                        <div class="container d-flex align-items-center">
+                            <div class="home-content">
+                                <h1 class="s_show s_hidden">Digital App</h1>
+                                <h1 class="s_show s_hidden">Excellence Service</h1>
+                                <span class="s_show s_hidden">Are best you don't spend much time on the and page of Google so why should your website?</span>
+                                <a href="#" class="btn-service s_show s_hidden"><span>Our Service</span></a>
+                                <div class="home-content-detail">
+                                    <span>Available For : </span>
+                                    <img src="/sgeede_website/static/src/img/home/logo-windows.png" class="s_show s_hidden"/>
+                                    <img src="/sgeede_website/static/src/img/home/phone.png" class="s_show s_hidden"/>
+                                </div>
+                            </div>
+                            <img src="/sgeede_website/static/src/img/home/Laptop.png" class="home-img s_show s_hidden"/>
+                        </div>
+                    </section>
+                    <section class="" data-vcss="001" data-snippet="s_three_columns" data-name="Columns" style="background-image: none;">
+                        <div class="container d-flex flex-column align-items-center justify-content-center">
+                            <div class="d-flex home-feature-top s_show s_hidden">
+                                <span>Our Best Quality Features</span>
+                                <h1>ERP Solution for Your Business, HQ in Batam <br/>and Available in Singapore</h1>
+                            </div>
+                            <div class="row d-flex align-items-stretch">
+                                <div class="col-lg-4 s_col_no_bgcolor pt16 pb16 hf_container s_show s_hidden">
+                                    <div class="card h-100 home-feat-card">
+                                        <div class="hf-icon hf-icon-meeting">
+                                            <img src="/sgeede_website/static/src/img/home/icon-meeting.png" alt="" loading="lazy"/>
+                                        </div>
+                                        <div class="d-flex flex-column align-items-center justify-content-center home-feat-card-body">
+                                            <h3>Enterprise Resource Planning</h3>
+                                            <p>An easy platform to unify all of your company's business processes</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 s_col_no_bgcolor pt16 pb16 hf_container s_show s_hidden">
+                                    <div class="card h-100 home-feat-card even-card">
+                                        <div class="hf-icon hf-icon-system">
+                                            <img src="/sgeede_website/static/src/img/home/icon-system.png" alt="" loading="lazy" />
+                                        </div>
+                                        <div class="d-flex flex-column align-items-center justify-content-center home-feat-card-body">
+                                            <h3>eCommerce Connect</h3>
+                                            <p>Control your e-commerce and marketplace operations into one integrated solution and broaden your reach across various marketplaces around the world</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 s_col_no_bgcolor pt16 pb16 hf_container s_show s_hidden">
+                                    <div class="card h-100 home-feat-card">
+                                        <div class="hf-icon hf-icon-project">
+                                            <img src="/sgeede_website/static/src/img/home/icon-project.png" alt="" loading="lazy"/>
+                                        </div>
+                                        <div class="d-flex flex-column align-items-center justify-content-center home-feat-card-body">
+                                            <h3>Manufacturing Requirement Production</h3>
+                                            <p>A complete manufacturing ERPSoftware for better production efficiency</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-flex home-feature-bottom">
+                                <div><a href="/?content=ec" class="btn_more">See More Features</a></div>
+                            </div>
+                        </div>
+                    </section>
+                    <section id="s_ho_container" class="s_text_image pt32 pb32 o_colored_level" data-snippet="s_text_image" data-name="Text - Image">
+                        <div class="container d-flex">
+                            <div class="col-lg-6 pt16 pb16 o_colored_level s_ho_content">
+                                <span class="s_ho_text_gradient s_show s_hidden">About Our Organization</span>
+                                <h1 class="s_ho_text_title s_show s_hidden">Work With a Dedicated<br/>App Company</h1>
+                                <p class="s_ho_text">We are beautiful, modern, complete theme for building next gener websites. State of art design, hundreds of elements, tonsey of features, easy to customize - a complete tool for creating and is managing websites</p>
+                                <ul class="list-unstyled">
+                                    <li class="s_ho_item"><img src="" /><span>We Provide a revolutionary level of transparency into</span></li>
+                                    <li class="s_ho_item"><img src="" /><span>There are many variations of passages of </span></li>
+                                    <li class="s_ho_item"><img src="" /><span>Available, but the majority hace suffered ionary</span></li>
+                                </ul>
+                                <a href="#" class="s_ho_button"><span>See More App</span></a>
+                            </div>
+                            <div class="col-lg-6 pt16 pb16 s_ho_content_img">
+                                <img src="/sgeede_website/static/src/img/home/Gambar.png" class="s_ho_img s_show s_hidden" />
+                            </div>
+                        </div>
+                    </section>
+                    <section id="s_hs_container" class="pt32 pb32" data-snippet="s_three_columns" data-name="Columns">
+                        <div class="h_sh_wrapper_top">
+                            <div class="container h_sh_content_top">
+                                <div class="row d-flex align-items-center">
+                                    <div class="col-lg-3 text-center pt24 pb24 o_colored_level h_sh_item">
+                                        <span data-max="567" class="s_number display-4 o_default_snippet_text s_show h_sh_number">567+</span>
+                                        <h6 class="o_default_snippet_text h_sh_text">Active Clients</h6>
+                                    </div>
+                                    <div class="col-lg-3 text-center pt24 pb24 o_colored_level h_sh_item">
+                                        <span data-max="86" class="s_number display-4 o_default_snippet_text s_show h_sh_number">86+</span>
+                                        <h6 class="o_default_snippet_text h_sh_text">Project Done</h6>
+                                    </div>
+                                    <div class="col-lg-3 text-center pt24 pb24 o_colored_level h_sh_item">
+                                        <span data-max="456" class="s_number display-4 o_default_snippet_text s_show h_sh_number">456+</span>
+                                        <h6 class="o_default_snippet_text h_sh_text">Client Rating</h6>
+                                    </div>
+                                    <div class="col-lg-3 text-center pt24 pb24 o_colored_level h_sh_item">
+                                        <span data-max="12" class="s_number display-4 o_default_snippet_text s_show h_sh_number">12+</span>
+                                        <h6 class="o_default_snippet_text h_sh_text">Company Start</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="s_hs_top_curves">
+                            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+                            </svg>
+                        </div>
+                        <div class="container h_sh_content">
+                            <span class="h_sh_text_gradient s_show s_hidden">Our Best Quality Service</span>
+                            <h3 class="h_sh_text_service s_show s_hidden">We Provide IT Services</h3>
+                            <div class="row d-flex align-items-stretch">
+                                <div class="col-lg-4 s_col_no_bgcolor pt16 pb16 s_hs_card_wrapper s_show s_hidden">
+                                    <div class="h-100 s_hs_card">
+                                        <div class="s_hs_icon s_hs_icon_blue">
+                                            <img src="/sgeede_website/static/src/img/home/browser.svg" alt="" loading="lazy"/>
+                                        </div>
+                                        <div class="d-flex flex-column align-items-center justify-content-center s_hs_card_body">
+                                            <h3>Awesome Results</h3>
+                                            <p>We help ambitious business like yours generate more profits building driving web traffice</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 s_col_no_bgcolor pt16 pb16 s_hs_card_wrapper s_show s_hidden">
+                                    <div class="h-100 s_hs_card s_hs_even_card">
+                                        <div class="s_hs_icon s_hs_icon_white">
+                                            <img src="/sgeede_website/static/src/img/home/text.svg" alt="" loading="lazy" />
+                                        </div>
+                                        <div class="d-flex flex-column align-items-center justify-content-center s_hs_card_body">
+                                            <h3>Responsive Design</h3>
+                                            <p class="text-white">We help ambitious business like yours generate more profits building driving web traffice</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 s_col_no_bgcolor pt16 pb16 s_hs_card_wrapper s_show s_hidden">
+                                    <div class="h-100 s_hs_card">
+                                        <div class="s_hs_icon s_hs_icon_green">
+                                            <img src="/sgeede_website/static/src/img/home/wheel.svg" alt="" loading="lazy"/>
+                                        </div>
+                                        <div class="d-flex flex-column align-items-center justify-content-center s_hs_card_body">
+                                            <h3>All Business Success</h3>
+                                            <p>We help ambitious business like yours generate more profits building driving web traffice</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 s_col_no_bgcolor pt16 pb16 s_hs_card_wrapper s_show s_hidden">
+                                    <div class="h-100 s_hs_card">
+                                        <div class="s_hs_icon s_hs_icon_pink">
+                                            <img src="/sgeede_website/static/src/img/home/browser.svg" alt="" loading="lazy"/>
+                                        </div>
+                                        <div class="d-flex flex-column align-items-center justify-content-center s_hs_card_body">
+                                            <h3>All Business Success</h3>
+                                            <p>We help ambitious business like yours generate more profits building driving web traffice</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 s_col_no_bgcolor pt16 pb16 s_hs_card_wrapper s_show s_hidden">
+                                    <div class="h-100 s_hs_card">
+                                        <div class="s_hs_icon s_hs_icon_darkblue">
+                                            <img src="/sgeede_website/static/src/img/home/wheel.svg" alt="" loading="lazy" />
+                                        </div>
+                                        <div class="d-flex flex-column align-items-center justify-content-center s_hs_card_body">
+                                            <h3>All Business Success</h3>
+                                            <p>We help ambitious business like yours generate more profits building driving web traffice</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 s_col_no_bgcolor pt16 pb16 s_hs_card_wrapper s_show s_hidden">
+                                    <div class="h-100 s_hs_card">
+                                        <div class="s_hs_icon s_hs_icon_red">
+                                            <img src="/sgeede_website/static/src/img/home/wheel.svg" alt="" loading="lazy"/>
+                                        </div>
+                                        <div class="d-flex flex-column align-items-center justify-content-center s_hs_card_body">
+                                            <h3>All Business Success</h3>
+                                            <p>We help ambitious business like yours generate more profits building driving web traffice</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="s_hs_bottom_curves">
+                            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+                            </svg>
+                        </div>
+                    </section>
+                    <section id="s_he_container" class="s_text_image o_colored_level" data-snippet="s_text_image" data-name="Text - Image">
+                        <div class="container d-flex">
+                            <div class="col-lg-6 pt16 pb16">
+                                <img src="/sgeede_website/static/src/img/home/Gambar2.png" class="s_he_img s_show s_hidden" />
+                            </div>
+                            <div class="col-lg-6 pt16 pb16 o_colored_level s_he_content">
+                                <span class="s_ho_text_gradient s_show s_hidden">Organization</span>
+                                <h1 class="s_ho_text_title s_show s_hidden">We Are in Search Engine<br/>Optimization Strategy</h1>
+                                <ul class="list-unstyled">
+                                    <li class="s_he_item s_show s_hidden">
+                                        <img src="/sgeede_website/static/src/img/home/share.svg" class="s_he_icon"/>
+                                        <div class="s_he_item_detail">
+                                            <h3>Local Seo Services</h3>
+                                            <span>Are you provide a revolutionary level of transparency into our campaigns from backlink acquisition</span>
+                                        </div>
+                                    </li>
+                                    <li class="s_he_item s_show s_hidden">
+                                        <img src="/sgeede_website/static/src/img/home/network-tower.svg" class="s_he_icon"/>
+                                        <div class="s_he_item_detail">
+                                            <h3>Social Media Marketing</h3>
+                                            <span>Are you provide a revolutionary level of transparency into our campaigns from backlink acquisition</span>
+                                        </div>
+                                    </li>
+                                    <li class="s_he_item s_show s_hidden">
+                                        <img src="/sgeede_website/static/src/img/home/touch.svg" class="s_he_icon"/>
+                                        <div class="s_he_item_detail">
+                                            <h3>One Click Marketing</h3>
+                                            <span>Are you provide a revolutionary level of transparency into our campaigns from backlink acquisition</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                                <div class="s_he_bottom_detail">
+                                    <a href="#" class="s_he_button"><img src="/sgeede_website/static/src/img/home/ui-play.svg" class="s_he_icon_play"/></a>
+                                    <span>How it Works</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <section id="s_hp_container" class="pt32 pb32" data-vcss="001" data-snippet="s_three_columns" data-name="Columns" style="background-image: none;">
+                        <div class="container d-flex flex-column align-items-center justify-content-center s_hp_wrapper">
+                            <span class="s_ho_text_gradient s_show s_hidden">Our Best Quality Portfolio</span>
+                            <h1>Our Working Product</h1>
+                            <h1>Success</h1>
+                            <div class="row d-flex align-items-stretch s_hp_content">
+                                <div class="s_hp_content_item s_show s_hidden">
+                                    <div class="s_hp_content_item_detail">
+                                        <h5>Project Title</h5>
+                                        <span>Devlopment</span>
+                                    </div>
+                                </div>
+                                <div class="s_hp_content_item s_show s_hidden">
+                                    <div class="s_hp_content_item_detail">
+                                        <h5>Project Title Based Learning</h5>
+                                        <span>Devlopment</span>
+                                    </div>
+                                </div>
+                                <div class="s_hp_content_item s_show s_hidden">
+                                    <div class="s_hp_content_item_detail">
+                                        <h5>Project Title Running</h5>
+                                        <span>Devlopment</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <section id="s_hc_container" class="s_text_image pt32 pb32 o_colored_level" data-snippet="s_text_image" data-name="Text - Image">
+                        <div class="container d-flex align-items-center">
+                            <div class="col-lg-6 pt16 pb16 o_colored_level s_hc_content">
+                                <span class="s_ho_text_gradient s_show s_hidden">Why Choose Us</span>
+                                <h1 class="s_hc_text_title s_show s_hidden">Work With a Dedicated<br/>App Company</h1>
+                                <p class="s_ho_text">We are beautiful, modern, complete theme for building next gener websites. State of art design.</p>
+                                <ul class="list-unstyled">
+                                    <li class="s_hc_item">
+                                        <div class="s_hc_item_detail">
+                                            <span>Keyword Research</span>
+                                            <span>60%</span>
+                                        </div>
+                                        <div class="s_hc_progress"><div data-percentage="60" class="s_hc_progress_bar s_show"></div></div>
+                                    </li>
+                                    <li class="s_hc_item">
+                                        <div class="s_hc_item_detail">
+                                            <span>SEO Marketing</span>
+                                            <span>80%</span>
+                                        </div>
+                                        <div class="s_hc_progress"><div data-percentage="80" class="s_hc_progress_bar s_show"></div></div>
+                                    </li>
+                                    <li class="s_hc_item">
+                                        <div class="s_hc_item_detail">
+                                            <span>Product Service</span>
+                                            <span>70%</span>
+                                        </div>
+                                        <div class="s_hc_progress"><div data-percentage="70" class="s_hc_progress_bar s_show"></div></div>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-lg-6 pt16 pb16 s_hc_content_right">
+                                <div class="s_hc_card s_show s_hidden">
+                                    <div class="s_hc_card_thumb"><img src="/sgeede_website/static/src/img/home/share.svg"/></div>
+                                    <h3>PPC Advertising</h3>
+                                    <span>There are many variations of passage of available, but the majority have</span>
+                                </div>
+                                <div class="s_hc_card s_show s_hidden">
+                                    <div class="s_hc_card_thumb"><img src="/sgeede_website/static/src/img/home/share.svg"/></div>
+                                    <h3>PPC Advertising</h3>
+                                    <span>There are many variations of passage of available, but the majority have</span>
+                                </div>
+                                <div class="s_hc_card s_show s_hidden">
+                                    <div class="s_hc_card_thumb"><img src="/sgeede_website/static/src/img/home/share.svg"/></div>
+                                    <h3>PPC Advertising</h3>
+                                    <span>There are many variations of passage of available, but the majority have</span>
+                                </div>
+                                <div class="s_hc_card s_show s_hidden">
+                                    <div class="s_hc_card_thumb"><img src="/sgeede_website/static/src/img/home/share.svg"/></div>
+                                    <h3>PPC Advertising</h3>
+                                    <span>There are many variations of passage of available, but the majority have</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <section id="s_hb_container" class="pt32 pb32" data-snippet="s_three_columns" data-name="Columns">
+                        <div class="s_hb_wrapper_top">
+                            <div class="container s_hb_content_top">
+                                <h3>Make Sure Next Website Level?</h3>
+                                <div class="d-flex align-items-center">
+                                    <a href="#" class="s_hb_button_start"><span>Start Your Project</span></a>
+                                    <a href="#" class="s_hb_button_play"><img src="/sgeede_website/static/src/img/home/ui-play.svg"/></a>
+                                </div>
+                                <div class="s_hb_bottom_waves"></div>
+                            </div>
+                        </div>
+                        <div class="s_hb_top_curves">
+                            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+                            </svg>
+                        </div>
+                        <div class="container s_hb_content">
+                            <span class="h_sh_text_gradient s_show s_hidden">Blog Post</span>
+                            <h3 class="s_hc_text_title s_show s_hidden">Our Latest Media</h3>
+                            <div class="row d-flex align-items-stretch">
+                                <div class="col-lg-4 s_hb_card_wrapper s_show s_hidden">
+                                    <div class="s_hb_card">
+                                        <div class="s_hb_card_content">
+                                        </div>
+                                        <div class="s_hb_card_body">
+                                            <span>November 21, 2020</span>
+                                            <h3>5 Ways Technology and Improved Business.</h3>
+                                            <p>We are beautiful, modern, complete theme for building next gener websites. State of art design</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 s_hb_card_wrapper s_show s_hidden">
+                                    <div class="s_hb_card">
+                                        <div class="s_hb_card_content">
+                                        </div>
+                                        <div class="s_hb_card_body">
+                                            <span>November 21, 2020</span>
+                                            <h3>5 Ways Technology and Improved Business.</h3>
+                                            <p>We are beautiful, modern, complete theme for building next gener websites. State of art design</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 s_hb_card_wrapper s_show s_hidden">
+                                    <div class="s_hb_card">
+                                        <div class="s_hb_card_content">
+                                        </div>
+                                        <div class="s_hb_card_body">
+                                            <span>November 21, 2020</span>
+                                            <h3>5 Ways Technology and Improved Business.</h3>
+                                            <p>We are beautiful, modern, complete theme for building next gener websites. State of art design</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </t>
+        </template>
+
+        <!-- Banner Container -->
+        <template id="sgeede_website.home_banner" name="banner">
+            <section id="s_home_main">
+                <div class="container s_home_container">
+                    <div class="s_home_banner">
+                        <input type="radio" name="s_home_radio" id="s_home_radio1" checked="1"/>
+                        <input type="radio" name="s_home_radio" id="s_home_radio2"/>
+                        <input type="radio" name="s_home_radio" id="s_home_radio3"/>
+                        <input type="radio" name="s_home_radio" id="s_home_radio4"/>
+                        <input type="radio" name="s_home_radio" id="s_home_radio5"/>
+                        <div class="s_home_navigation_auto">
+                            <div class="s_home_btn1"></div>
+                            <div class="s_home_btn2"></div>
+                            <div class="s_home_btn3"></div>
+                            <div class="s_home_btn4"></div>
+                            <div class="s_home_btn5"></div>
+                        </div>
+                        <div class="s_home_banner_item s_home_first">
+                            <div class="s_home_item_detail s_hidden">
+                                <h3>ERP Software</h3>
+                                <span class="text-banner">Unlock the full potential of your business with our robust ERP software.</span>
+                            </div>
+                        </div>
+                        <div class="s_home_banner_item s_home_fifth">
+                            <div class="s_home_item_detail s_hidden">
+                                <h3>OUR TEAM</h3>
+                                <span>Your solution architects: Our skilled team.</span>
+                            </div>
+                        </div>
+                        <div class="s_home_banner_item s_home_fourth">
+                            <div class="s_home_item_detail s_hidden">
+                                <h3>100+ Client</h3>
+                                <span class="text-banner">We have good reviews from several companies that have used our services which can develop their companies to be more efficient, practical and make it easier for them to access data in their companies</span>
+                            </div>
+                        </div>
+                        <div class="s_home_banner_item s_home_second">
+                            <div class="s_home_item_detail s_hidden">
+                                <h3>eCommerce Connect</h3>
+                                <span class="text-banner">Embrace the digital revolution with our eCommerce Connect platform.</span>
+                            </div>
+                        </div>
+                        <div class="s_home_banner_item s_home_third">
+                            <div class="s_home_item_detail s_hidden">
+                                <h3>Manufacturing Software</h3>
+                                <span class="text-banner">Drive operational excellence and optimize production processes with our specialized Manufacturing Software.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="s_chevron s_chevron_left" id="s_chevron_left"><i class="fa fa-chevron-left"></i></div>
+                    <div class="s_chevron s_chevron_right" id="s_chevron_right"><i class="fa fa-chevron-right"></i></div>
+                </div>
+            </section>
+        </template>
+
+        <!-- Home ERP Page Layout -->
+        <template id="sgeede_website.home_layout" name="Home">
+            <t t-call="website.layout">
+                <div id="wrap">
+                <t t-call="sgeede_website.chat_whatsapp"/>
+                <t t-call="sgeede_website.home_banner"/>
+                <section>
+                    <div class="container-lg d-flex flex-column align-items-center justify-content-center">
+                        <div class="d-flex s_hs_wrapper s_show s_hidden">
+                            <span>Our Best Quality Features</span>
+                            <h1>ERP Solution for Your Business<br/>HQ in Batam Indonesia and Operative in Singapore</h1>
+                        </div>
+                        <div class="row d-flex align-items-stretch s_hs_card_container">
+                            <div class="pt16 pb16 s_hs_card_wrapper s_show s_hidden">
+                                <div class="s_hs_card">
+                                    <div class="s_hs_icon s_hs_icon-erp">
+                                        <img src="/sgeede_website/static/src/img/home-new/icon-erp.svg" alt="" loading="lazy"/>
+                                    </div>
+                                    <div class="d-flex flex-column align-items-center justify-content-center s_hs_card_body">
+                                        <h2>Enterprise Resource Planning</h2>
+                                        <span>An easy platform to unify all of your company's business processes</span>
+                                    </div>
+                                    <a href="/page/erp-software" class="btn_more">See More Features</a>
+                                </div>
+                            </div>
+                            <div class="pt16 pb16 s_hs_card_wrapper s_show s_hidden">
+                                <div class="s_hs_card">
+                                    <div class="s_hs_icon s_hs_icon-ec">
+                                        <img src="/sgeede_website/static/src/img/home-new/icon-ec.svg" alt="" loading="lazy" />
+                                    </div>
+                                    <div class="d-flex flex-column align-items-center justify-content-center s_hs_card_body">
+                                        <h2>eCommerce Connect</h2>
+                                        <span>Control your e-commerce and marketplace operations into one integrated solution and broaden your reach across various marketplaces around the world</span>
+                                    </div>
+                                    <a href="/page/ec-software" class="btn_more">See More Features</a>
+                                </div>
+                            </div>
+                            <div class="pt16 pb16 s_hs_card_wrapper s_show s_hidden">
+                                <div class="s_hs_card">
+                                    <div class="s_hs_icon s_hs_icon-mrp">
+                                        <img src="/sgeede_website/static/src/img/home-new/icon-mrp.svg" alt="" loading="lazy"/>
+                                    </div>
+                                    <div class="d-flex flex-column align-items-center justify-content-center s_hs_card_body">
+                                        <h2>Manufacturing Requirement Production</h2>
+                                        <span>A complete manufacturing ERP Software for better production efficiency</span>
+                                    </div>
+                                    <a href="/page/manufacture" class="btn_more">See More Features</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="s_home_wrapper">
+                    <div class="container-sm">
+                        <div class="row d-flex s_home_wrapper_top">
+                            <div class="s_home_unit">
+                                <h2 class="s_show s_hidden">Enterprise Resource Planning</h2>
+                                <p class="s_show s_hidden">SGEEDE ERP is a robust, flexible, secure, and comprehensive Enterprise Resource Planning (ERP) system. Powerful and completely web-based, SGEEDE ERP is an easy platform to unify all of your company's business processes.</p>
+                                <p class="s_show s_hidden">SGEEDE ERP is complex yet simple; complex in its features and simple in its usability. With over 200 modules that are extensible and customizable, SGEEDE ERP gives you a wide range of features and functions that integrate and automate all your business processes <a href="/page/erp-software" class="btn_see_more">More</a></p>
+                            </div>
+                            <div class="s_home_unit">
+                                <h2 class="s_show s_hidden">ALL-IN-ONE BUSINESS NEEDS IN ONE PLACE</h2>
+                                <p class="s_show s_hidden">Comprehensive features are integrated into a user-friendly dashboard to make monitoring your end-to-end operational business easier.</p>
+                            </div>
+                            <div class="s_home_unit">
+                            </div>
+                        </div>
+                        <div class="row d-flex s_home_wrapper_top">
+                            <div class="s_home_unit s_show s_hidden">
+                                <h2 class="s_show s_hidden">WHOLESALERS &amp; DISTRIBUTION</h2>
+                                <p class="s_show s_hidden">From managing the raw materials to delivering the end products to the customers in the market, the entire process can be streamlined within a single platform.</p>
+                            </div>
+                            <div class="s_home_unit">
+                            </div>
+                        </div>
+                        <div class="d-flex s_hs_wrapper s_show s_hidden">
+                            <h1>Embrace the digital era with SGEEDE ERP, The Customized Software for You</h1>
+                            <p>We're all about tech solutions for a total digital makeover. SGEEDE with our awesome team bring top-notch services and cool partnerships, making your business super efficient in the digital world.</p>
+                        </div>
+                    </div>
+                </section>
+                <t t-call="sgeede_website.testimonial_home_layout">
+                    <t t-set="datas" t-value="[
+                        {
+                            'index': 1,
+                            'img': '/sgeede_website/static/src/img/ap.png', 
+                            'testimonial': 'I am extremely satisfied with the work that SGEEDE did for us. They were very prompt with all their responses and made sure they were available throughout the entire project and beyond, offering support continuously. I will definitely use their services in the futures.',
+                            'name' : 'Jared - AP Systems Pty Ltd',
+                            'flag' : '/sgeede_website/static/src/img/odoo/B5.png'
+                        },
+                        {
+                            'index': 2,
+                            'img': '/sgeede_website/static/src/img/docca.png', 
+                            'testimonial': 'We needed a simple solution for some processes in our ERP system. SGEEDE was not only quick to develop a module for our specialized needs, but they even helped remotely in the installation. Their job has proven its value - thats why we have entrusted them with some other development since then',
+                            'name' : 'Miko Peter - rt.docca.hu',
+                            'flag' : '/sgeede_website/static/src/img/odoo/B7.png'
+                        },
+                        {
+                            'index': 3,
+                            'img': '/sgeede_website/static/src/img/sunco.png', 
+                            'testimonial': 'I have used SGEEDE products and services. Their web solutions and ERP solutions are very reliable and robust. We Have used their services in e-Commerce arena. whenever we have any issues, they do not hesitate to help us. Their e-commerce solution has helped us manage performance shoes, fashions and accessories near Singapore, Malaysia and Indonesia. I would like to thank Richard and Dendy from SGEEDE for a fantastic piece of work achieved. They will help us reach out customer in southeast Asia with ease.',
+                            'name' : 'Roger Chan - Sales Director of Sunco Systems Pte Ltd',
+                            'flag' : '/sgeede_website/static/src/img/odoo/B2.png'
+                        },
+                        {
+                            'index': 4,
+                            'img': '/sgeede_website/static/src/img/client/logo-megamall.png', 
+                            'testimonial': 'SGEEDE are very open to hearing suggestions from their clients, they are quick, responsive and works hard to understand your needs.',
+                            'name' : 'Jeff - Megamall BC',
+                            'flag' : '/sgeede_website/static/src/img/odoo/B1.png'
+                        },
+                        {
+                            'index': 5,
+                            'img': '/sgeede_website/static/src/img/ayni.png', 
+                            'testimonial': 'I have been looking for a reliable partner to work with for several months. Overprices and delay were always on my way. But with SGEEDE, I found someone to relay on, I can count that they will do the job.',
+                            'name' : 'FSL AYNI S.A.',
+                            'flag' : '/sgeede_website/static/src/img/odoo/B3.png'
+                        },
+                        {
+                            'index': 6,
+                            'img': '/sgeede_website/static/src/img/client/opera-sabun-logo.png', 
+                            'testimonial': 'The different between SGEEDE with other vendor is, they can create and modification system suitable to our needs. And i find no one can do the same. Thanks for the Customize system!',
+                            'name' : 'Opera Sabun',
+                            'flag' : '/sgeede_website/static/src/img/odoo/B1.png'
+                        },
+                        {
+                            'index': 7,
+                            'img': '/sgeede_website/static/src/img/client/aloy-logo-1.png', 
+                            'testimonial': 'SGEEDE ERP plays a very important role in my company. Without SGEEDE, Aloy will not grow so fast in this past few years. Sales, Purchasing, Inventory, Accounting, Modification and many more modules are helping  a lot for our business. Good luck SGEEDE!',
+                            'name' : 'Aloy Shop',
+                            'flag' : '/sgeede_website/static/src/img/odoo/B1.png'
+                        }
+                    ]"/>
+                </t>
+                <div class="testimonial_mobile">
+                    <t t-call="sgeede_website.testimonial_layout"/>
+                </div>
+                <section>
+                    <div class="container-sm">
+                        <div class="d-flex s_hs_wrapper s_show s_hidden">
+                            <h1>SGEEDE - The ERP Singapore and ERP Batam</h1>
+                            <p>Amp up your efficiency, skyrocket productivity, and turn your business dreams into reality. SGEEDE Singapore is the go-to solution for all kinds of industrial needs. Get ready for advanced features that are a breeze to use!</p>
+                        </div>
+                    </div>
+                    <div class="container-sm">
+                        <div class="row d-flex s_home_wrapper_bottom">
+                            <div class="s_home_unit lazy-loading">
+                                <h2 class="s_show s_hidden">FINANCE + HR &amp;<br/>PAYROLL</h2>
+                                <p class="s_show s_hidden">All real-time business accounting features such as general ledger, account receivable, account payable, accounting management, budgetary accounting, and all essential functionalities for rigorous bookkeeping needs.</p>
+                            </div>
+                            <div class="s_home_unit lazy-loading">
+                            </div>
+                        </div>
+                        <div class="row d-flex s_home_wrapper_bottom">
+                            <div class="s_home_unit lazy-loading">
+                                <h2 class="s_show s_hidden">CUSTOMIZED <br/> SOLUTIONS</h2>
+                                <p class="s_show s_hidden">Your business may have unique requirements that can be solved by customized workflows. We can develop a fully integrated, custom solution according to your business needs. <br/><a href="https://wa.me/6281991686103" target="_blank" class="btn_see_more"><i class="fa fa-whatsapp" aria-hidden="true"></i> Contact</a></p>
+                            </div>
+                            <div class="s_home_unit lazy-loading">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                </div>
+            </t>
+        </template>
+
+        <!-- Home Manufacture Page Layout -->
+        <template id="sgeede_website.home_manufacture_layout" name="Home">
+            <t t-call="website.layout">
+                <t t-call="sgeede_website.chat_whatsapp"/>
+                <t t-call="sgeede_website.home_banner"/>
+                <section>
+                    <div class="container-lg d-flex flex-column align-items-center justify-content-center">
+                        <div class="d-flex s_hs_wrapper s_show s_hidden">
+                            <span>Our Best Quality Features</span>
+                            <h1>Our Best App Service For</h1>
+                            <h1>Business</h1>
+                        </div>
+                        <div class="row d-flex align-items-stretch s_hs_card_container">
+                            <div class="pt16 pb16 s_hs_card_wrapper s_show s_hidden">
+                                <div class="s_hs_card">
+                                    <div class="s_hs_icon s_hs_icon-erp">
+                                        <img src="/sgeede_website/static/src/img/home-new/icon-erp.svg" alt="" loading="lazy"/>
+                                    </div>
+                                    <div class="d-flex flex-column align-items-center justify-content-center s_hs_card_body">
+                                        <h3>Enterprise Resource Planning</h3>
+                                        <span>An easy platform to unify all of your company's business processes</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pt16 pb16 s_hs_card_wrapper s_show s_hidden">
+                                <div class="s_hs_card">
+                                    <div class="s_hs_icon s_hs_icon-ec">
+                                        <img src="/sgeede_website/static/src/img/home-new/icon-ec.svg" alt="" loading="lazy" />
+                                    </div>
+                                    <div class="d-flex flex-column align-items-center justify-content-center s_hs_card_body">
+                                        <h3>eCommerce Connect</h3>
+                                        <span>Control your e-commerce and marketplace operations into one integrated solution and broaden your reach across various marketplaces around the world</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pt16 pb16 s_hs_card_wrapper s_show s_hidden">
+                                <div class="s_hs_card">
+                                    <div class="s_hs_icon s_hs_icon-mrp">
+                                        <img src="/sgeede_website/static/src/img/home-new/icon-mrp.svg" alt="" loading="lazy"/>
+                                    </div>
+                                    <div class="d-flex flex-column align-items-center justify-content-center s_hs_card_body">
+                                        <h3>Manufacturing Requirement Production</h3>
+                                        <span>A complete manufacturing ERP Software for better production efficiency</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex s_hs_bottom">
+                            <div><a href="/?content=erp" class="btn_more">See More Features</a></div>
+                        </div>
+                    </div>
+                </section>
+                <section class="s_home_mrp top">
+                    <div class="container-lg d-flex align-items-center justify-content-center">
+                        <h2 class="s_show s_hidden">a versatile solution that can benefit an array of manufacturing and production-related industries.</h2>
+                    </div>
+                </section>
+                <section class="s_home_mrp bot">
+                    <div class="container-lg s_home_item_container">
+                        <h3 class="s_show s_hidden">Manufacturing Software Features</h3>
+                        <span class="s_show s_hidden">Drive operational excellence and optimize production processes with our specialized Manufacturing Software</span>
+                        <div class="s_home_item_wrapper">
+                            <div class="s_home_item s_show s_hidden">
+                                <a href="#">
+                                    <img src="/sgeede_website/static/src/img/home-new/icon-dollar.svg" alt="" loading="lazy"/>
+                                    <span>Less cost and time</span>
+                                </a>
+                            </div>
+                            <div class="s_home_item s_show s_hidden">
+                                <a href="#">
+                                    <img src="/sgeede_website/static/src/img/home-new/icon-graph.svg" alt="" loading="lazy"/>
+                                    <span>Visualize real-time factory performance</span>
+                                </a>
+                            </div>
+                            <div class="s_home_item s_show s_hidden">
+                                <a href="#">
+                                    <img src="/sgeede_website/static/src/img/home-new/icon-manage.svg" alt="" loading="lazy"/>
+                                    <span>Turn complex data into accurate reports</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="s_home_mrp_wrapper">
+                    <t t-call="sgeede_website.manufacture_item">
+                        <t t-set="is_show" t-value="False"/>
+                    </t>
+                </section>
+                <t t-call="sgeede_website.testimonial_home_layout"/>
+            </t>
+        </template>
+
+        <!-- Home EC Page Layout -->
+        <template id="sgeede_website.home_ec_layout" name="Home">
+            <t t-call="website.layout">
+                <t t-call="sgeede_website.chat_whatsapp"/>
+                <t t-call="sgeede_website.home_banner"/>
+                <section>
+                    <div class="container-lg d-flex flex-column align-items-center justify-content-center">
+                        <div class="d-flex s_hs_wrapper s_show s_hidden">
+                            <span>Our Best Quality Features</span>
+                            <h1>Our Best App Service For</h1>
+                            <h1>Business</h1>
+                        </div>
+                        <div class="row d-flex align-items-stretch s_hs_card_container">
+                            <div class="pt16 pb16 s_hs_card_wrapper s_show s_hidden">
+                                <div class="s_hs_card">
+                                    <div class="s_hs_icon s_hs_icon-erp">
+                                        <img src="/sgeede_website/static/src/img/home-new/icon-erp.svg" alt="" loading="lazy"/>
+                                    </div>
+                                    <div class="d-flex flex-column align-items-center justify-content-center s_hs_card_body">
+                                        <h3>Enterprise Resource Planning</h3>
+                                        <span>An easy platform to unify all of your company's business processes</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pt16 pb16 s_hs_card_wrapper s_show s_hidden">
+                                <div class="s_hs_card">
+                                    <div class="s_hs_icon s_hs_icon-ec">
+                                        <img src="/sgeede_website/static/src/img/home-new/icon-ec.svg" alt="" loading="lazy" />
+                                    </div>
+                                    <div class="d-flex flex-column align-items-center justify-content-center s_hs_card_body">
+                                        <h3>eCommerce Connect</h3>
+                                        <span>Control your e-commerce and marketplace operations into one integrated solution and broaden your reach across various marketplaces around the world</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pt16 pb16 s_hs_card_wrapper s_show s_hidden">
+                                <div class="s_hs_card">
+                                    <div class="s_hs_icon s_hs_icon-mrp">
+                                        <img src="/sgeede_website/static/src/img/home-new/icon-mrp.svg" alt="" loading="lazy"/>
+                                    </div>
+                                    <div class="d-flex flex-column align-items-center justify-content-center s_hs_card_body">
+                                        <h3>Manufacturing Requirement Production</h3>
+                                        <span>A complete manufacturing ERP Software for better production efficiency</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex s_hs_bottom">
+                            <div><a href="/?content=manufacture" class="btn_more">See More Features</a></div>
+                        </div>
+                    </div>
+                </section>
+                <section class="s_home_ec">
+                    <div class="container-lg s_home_item_container">
+                        <h3 class="s_show s_hidden">eCommerce</h3>
+                        <h3 class="s_show s_hidden">Connect Features</h3>
+                        <span class="s_show s_hidden">Embrace the digital revolution with our e-Commerce connect features.</span>
+                        <div class="s_home_item_wrapper">
+                            <div class="s_home_item s_show s_hidden">
+                                <a href="#">
+                                    <img src="/sgeede_website/static/src/img/home-new/icon-time.svg" alt="" loading="lazy"/>
+                                    <span>Real time synchronization</span>
+                                </a>
+                            </div>
+                            <div class="s_home_item s_show s_hidden">
+                                <a href="#">
+                                    <img src="/sgeede_website/static/src/img/home-new/icon-share.svg" alt="" loading="lazy"/>
+                                    <span>All in one solution</span>
+                                </a>
+                            </div>
+                            <div class="s_home_item s_show s_hidden">
+                                <a href="#">
+                                    <img src="/sgeede_website/static/src/img/home-new/icon-manage.svg" alt="" loading="lazy"/>
+                                    <span>Simple dashboard interface</span>
+                                </a>
+                            </div>
+                            <div class="s_home_item s_show s_hidden">
+                                <a href="#">
+                                    <img src="/sgeede_website/static/src/img/home-new/icon-manage.svg" alt="" loading="lazy"/>
+                                    <span>Manage accounting and stock</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="s_home_ec_wrapper">
+                    <t t-call="sgeede_website.ec_item"/>
+                </section>
+                <t t-call="sgeede_website.testimonial_home_layout"/>
+            </t>
+        </template>
+        
+        <!-- About Us Page Layout  -->
+        <template id="sgeede_website.about_us_layout" name="About Us">
+            <t t-call="website.layout">
+                <div id="wrap">
+                <t t-call="sgeede_website.chat_whatsapp"/>
+                <div class="s_au_wrapper">
+                    <span class="s_cl_title s_au_title">ABOUT US</span>
+                </div>
+                <div class="container-lg s_au_content">
+                    <h1>SGEEDE: Your Global Partner for<br/>Optimized Business Operations</h1>
+                    <h2>ERP SOLUTIONS</h2>
+                    <p>Since 2010, SGEEDE forged successful partnerships as ERP Development Team with Singapore, Germany and Ecuador software development companies. This collaboration has refined our offerings to meet international quality standards, attracting users worldwide.</p>
+                    <p>Established the name of SGEEDE in 2014, SGEEDE leverages its passion for technology to deliver innovative enterprise software solutions. With a focus on Enterprise Resource Planning (ERP), we streamline operations across various departments like sales, accounting, and purchasing, empowering businesses for success.</p>
+                    <img src="/sgeede_website/static/src/img/asset.png" class="s_au_img"/>
+                    <h2>ERP PARTNER</h2>
+                    <p>Whether you're based in Indonesia, Singapore, or beyond, SGEEDE is your trusted partner for success. We offer: Industry-leading ERP solutions: Enhance communication, automate tasks, and gain valuable insights across all departments.</p>
+                    <p>Spanning continents, SGEEDE empowers businesses worldwide. With offices in both Batam, Indonesia (Ruko Imperium Block B No. 51-52) and Singapore (68 Circular Road #02-01), we provide cutting-edge enterprise software solutions tailored to your specific needs.</p>
+                    <p>Our team of over 30 highly skilled and experienced professionals boasts exceptional expertise in ERP implementation and development. They leverage their in-depth knowledge to create innovative solutions that streamline your operations, boost efficiency, and drive growth. Ready to transform your business operations? Contact SGEEDE today and discover how we can help you achieve your goals.</p>
+                </div>
+                </div>
+            </t>
+        </template>
+
+        <!-- Client Page Layout -->
+        <template id="sgeede_website.client_layout" name="Client">
+            <t t-call="website.layout">
+                <div id="wrap">
+                <t t-call="sgeede_website.chat_whatsapp"/>
+                <div class="s_cl_wrapper">
+                    <div class="s_cl_container">
+                        <div class="container-lg s_cl_content">
+                            <h1 class="s_cl_title">Clients Who Trust Us in Software Solutions</h1>
+                            <p>Check out our awesome clients who trusted us to help them rock their dreams! From fresh startups to established brands, we've worked with all kinds of folks. Each project is a unique adventure, and here you'll see how we helped our clients grow and achieve their goals together.</p>
+                            <div class="s_cl_header"><h4>Retail</h4></div>
+                            <div class="s_cl_slider">
+                                <div class="s_cl_slider_track_retail">
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/ISANA.png" class="s_cl_s_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/opera-sabun-logo.png" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/qfc-logo.png" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/edukits.png" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/hkb.jpeg" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/bintan21.png" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/jotun.png" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/hm.jpeg" class="s_cl_n_img"/>
+                                    </div>
+                                    <!-- Duplicate -->
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/ISANA.png" class="s_cl_s_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/opera-sabun-logo.png" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/qfc-logo.png" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/edukits.png" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/hkb.jpeg" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/bintan21.png" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/jotun.png" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/hm.jpeg" class="s_cl_n_img"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="s_cl_header"><h4>Manufacture</h4></div>
+                            <div class="s_cl_slider">
+                                <div class="s_cl_slider_track_manufacture">
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/triplus-logo-1.jpg" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/schneider-logo.png" class="s_cl_s_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/Giken.png" class="s_cl_s_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/suntechpngs.png" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/logo-GoldenPB.png" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/SM.png" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/jeniprima.png" class="s_cl_s_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/bingas.jpeg" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/metaline.jpeg" class="s_cl_n_img"/>
+                                    </div>
+                                    <!-- Duplicate -->
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/triplus-logo-1.jpg" class="s_cl_s_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/schneider-logo.png" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/Giken.png" class="s_cl_s_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/suntechpngs.png" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/logo-GoldenPB.png" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/SM.png" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/jeniprima.png" class="s_cl_s_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/bingas.jpeg" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/metaline.jpeg" class="s_cl_n_img"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="s_cl_header"><h4>eCommerce</h4></div>
+                            <div class="s_cl_slider">
+                                <div class="s_cl_slider_track_ecommerce">
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/aloy-logo-1.png" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/weedo.jpeg" class="s_cl_m_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/pc.png" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/Logo-Sanfashion.png" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/exoxy.jpeg" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/kaolia.png" class="s_cl_m_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/logo-sgshop.png" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/Crowngrosir.png" class="s_cl_m_img"/>
+                                    </div>
+                                    <!-- Duplicate -->
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/aloy-logo-1.png" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/weedo.jpeg" class="s_cl_m_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/pc.png" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/Logo-Sanfashion.png" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/exoxy.jpeg" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/kaolia.png" class="s_cl_m_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/logo-sgshop.png" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/Crowngrosir.png" class="s_cl_m_img"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="s_cl_header"><h4>Others</h4></div>
+                            <div class="s_cl_slider">
+                                <div class="s_cl_slider_track_other">
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/logo-puri-global-tbk.png" class="s_cl_m_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/app-logo-1.jpg" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/boston.png" class="s_cl_s_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/logo-bcs.png" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/Logo-Cosmic.png" class="s_cl_m_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/logo-megamall.png" class="s_cl_l_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/logo-reborn.png" class="s_cl_l_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/logo-ubj.png" class="s_cl_n_img"/>
+                                    </div>
+                                    <!-- Duplicate -->
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/logo-puri-global-tbk.png" class="s_cl_m_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/app-logo-1.jpg" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/boston.png" class="s_cl_s_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/logo-bcs.png" class="s_cl_n_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/Logo-Cosmic.png" class="s_cl_m_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/logo-megamall.png" class="s_cl_l_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/logo-reborn.png" class="s_cl_l_img"/>
+                                    </div>
+                                    <div class="s_cl_slide">
+                                        <img src="/sgeede_website/static/src/img/client/logo-ubj.png" class="s_cl_n_img"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </t>
+        </template>
+
+        <!-- Partner Page Layout -->
+        <template id="sgeede_website.partner_layout" name="Partner">
+            <t t-call="website.layout">
+                <div id="wrap">
+                <t t-call="sgeede_website.chat_whatsapp"/>
+                <div class="s_cl_wrapper">
+                    <div class="s_cl_container">
+                        <div class="container-lg s_cl_content">
+                            <h1 class="s_cl_title">Partner of Software Solutions</h1>
+                            <p>We have built strong relationships with a variety of outstanding partners. This partnership not only makes our work smoother, but it also sparks collaborations that increase the impact of what we offer together. As such, our network has grown, weaving a network of related capabilities that help us handle challenges, seize opportunities, and bring tremendous value to our clients.</p>
+                            <div class="row d-flex align-items-stretch s_partner_img_container">
+                                <div class="s_cl_partner_wrapper">
+                                    <img src="/sgeede_website/static/src/img/partner/shopee.png" class="s_partner_s_img"/>
+                                </div>
+                                <div class="s_cl_partner_wrapper">
+                                    <img src="/sgeede_website/static/src/img/partner/lazada.png" class="s_partner_s_img"/>
+                                </div>
+                                <div class="s_cl_partner_wrapper">
+                                    <img src="/sgeede_website/static/src/img/partner/tokopedia2.png" class="s_partner_s_img"/>
+                                </div>
+                                <div class="s_cl_partner_wrapper">
+                                    <img src="/sgeede_website/static/src/img/partner/tiktok.png" class="s_partner_s_img"/>
+                                </div>
+                                <div class="s_cl_partner_wrapper">
+                                    <img src="/sgeede_website/static/src/img/partner/odoo.png" class="s_partner_img"/>
+                                </div>
+                                <div class="s_cl_partner_wrapper">
+                                    <img src="/sgeede_website/static/src/img/partner/facebook2.png" class="s_partner_img"/>
+                                </div>
+                                <div class="s_cl_partner_wrapper">
+                                    <img src="/sgeede_website/static/src/img/partner/midtrans.png" class="s_partner_s_img"/>
+                                </div>
+                                <div class="s_cl_partner_wrapper">
+                                    <img src="/sgeede_website/static/src/img/partner/whatsapp.png" class="s_partner_s_img"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </t>
+        </template>
+
+        <!-- News & Blog Page Layout -->
+        <template id="sgeede_website.blog_layout" name="News &amp; Blog">
+            <t t-call="website.layout">
+                <t t-call="sgeede_website.chat_whatsapp"/>          
+            </t>
+        </template>
+
+        <!-- ERP Page Layout -->
+        <template id="sgeede_website.erp_layout" name="ERP">
+            <t t-call="website.layout">
+                <div id="wrap">
+                <t t-call="sgeede_website.chat_whatsapp"/>
+                <section id="s_home_main">
+                    <div class="container s_home_container">
+                        <div class="s_home_banner s_erp_banner">
+                            <input type="radio" name="s_home_radio" id="s_home_radio1" checked="1"/>
+                            <input type="radio" name="s_home_radio" id="s_home_radio2"/>
+                            <input type="radio" name="s_home_radio" id="s_home_radio3"/>
+                            <div class="s_home_navigation_auto">
+                                <div class="s_home_btn1"></div>
+                                <div class="s_home_btn2"></div>
+                                <div class="s_home_btn3"></div>
+                            </div>
+                            <div class="s_home_banner_item s_home_first">
+                                <div class="s_home_item_detail s_hidden">
+                                    <h3>ERP Software</h3>
+                                    <span>Unlock the full potential of your business with our robust ERP software.</span>
+                                </div>
+                            </div>
+                            <div class="s_home_banner_item s_home_fifth">
+                                <div class="s_home_item_detail s_hidden">
+                                    <h3>OUR TEAM</h3>
+                                    <span>Your solution architects: Our skilled team.</span>
+                                </div>
+                            </div>
+                            <div class="s_home_banner_item s_home_fourth">
+                                <div class="s_home_item_detail s_hidden">
+                                    <h3>100+ Client</h3>
+                                    <span>We have good reviews from several companies that have used our services which can develop their companies to be more efficient, practical and make it easier for them to access data in their companies</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="s_chevron s_chevron_left" id="s_chevron_left"><i class="fa fa-chevron-left"></i></div>
+                        <div class="s_chevron s_chevron_right" id="s_chevron_right"><i class="fa fa-chevron-right"></i></div>
+                    </div>
+                </section>
+                <!-- <div class="container-lg s_erp_top_context">
+                    <div class="s_erp_content">
+                        <div class="s_erp_item_wrapper">
+                            <div class="s_erp_item">
+                                <div class="s_erp_item_arrow">
+                                    <div class="s_erp_item_img">
+                                        <img src="/sgeede_website/static/src/img/erp/icon-search.png"/>
+                                    </div>
+                                    <div class="s_erp_arrow"/>
+                                </div>
+                                <h4>DISCOVERY</h4>
+                                <span>A <b>cross-functional project</b> team gathers input about different business group's requirement and the issues that the ERP system needs to solve.</span>
+                            </div>
+                            <div class="s_erp_item">
+                                <div class="s_erp_item_arrow">
+                                    <div class="s_erp_item_img">
+                                        <img src="/sgeede_website/static/src/img/erp/icon-brief.png"/>
+                                    </div>
+                                    <div class="s_erp_arrow"/>
+                                </div>
+                                <h4>PLAN</h4>
+                                <span><b>Analyze existing workflows</b>, how you'll customize the software and how to migrate data to the new system.</span>
+                            </div>
+                            <div class="s_erp_item">
+                                <div class="s_erp_item_arrow">
+                                    <div class="s_erp_item_img">
+                                        <img src="/sgeede_website/static/src/img/erp/icon-code.png"/>
+                                    </div>
+                                    <div class="s_erp_arrow"/>
+                                </div>
+                                <h4>DEVELOPMENT</h4>
+                                <span><b>Configure the software to business requirements</b> performance, prepare training materials and documentation, and import data.</span>
+                            </div>
+                        </div>
+                        <div class="s_erp_item_wrapper">
+                            <div class="s_erp_item">
+                                <div class="s_erp_item_arrow">
+                                    <div class="s_erp_item_img">
+                                        <img src="/sgeede_website/static/src/img/erp/icon-rocket.png"/>
+                                    </div>
+                                    <div class="s_erp_arrow"/>
+                                </div>
+                                <h4>DEPLOYMENT</h4>
+                                <span>After completing configuration, data migration and testing, go live!</span>
+                            </div>
+                            <div class="s_erp_item">
+                                <div class="s_erp_item_arrow">
+                                    <div class="s_erp_item_img">
+                                        <img src="/sgeede_website/static/src/img/erp/icon-tools.png"/>
+                                    </div>
+                                    <div class="s_erp_arrow"/>
+                                </div>
+                                <h4>SUPPORT</h4>
+                                <span>Progressively test the functions of the system and fine-tune development to address any problems that emerge.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="s_erp_slider_wrapper">
+                        <div class="s_erp_slider_container">
+                            <div class="s_erp_slider">
+                                <input type="radio" name="s_erp_radio" id="s_erp_radio1" checked="1"/>
+                                <input type="radio" name="s_erp_radio" id="s_erp_radio2"/>
+                                <input type="radio" name="s_erp_radio" id="s_erp_radio3"/>
+                                <input type="radio" name="s_erp_radio" id="s_erp_radio4"/>
+                                <input type="radio" name="s_erp_radio" id="s_erp_radio5"/>
+                                <div class="s_erp_slide s_erp_first">
+                                    <h3>ERP</h3>
+                                    <span>Enterprise<br/>Resource<br/>Planning</span>
+                                </div>
+                                <div class="s_erp_slide">
+                                    <h3>EC</h3>
+                                    <span>eCommerce<br/>Connect</span>
+                                </div>
+                                <div class="s_erp_slide">
+                                    <h3>MRP</h3>
+                                    <span>Manufacturing<br/>Requirement<br/>Production</span>
+                                </div>
+                                <div class="s_erp_slide">
+                                    <h3>ERP</h3>
+                                    <span>Enterprise<br/>Resource<br/>Planning</span>
+                                </div>
+                                <div class="s_erp_slide">
+                                    <h3>EC</h3>
+                                    <span>eCommerce<br/>Connect</span>
+                                </div>
+                                <div class="s_erp_navigation_auto">
+                                    <div class="s_erp_btn1"></div>
+                                    <div class="s_erp_btn2"></div>
+                                    <div class="s_erp_btn3"></div>
+                                    <div class="s_erp_btn4"></div>
+                                    <div class="s_erp_btn5"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+                <div class="container-lg s_top_container">
+                    <div class="row d-flex align-items-stretch">
+                        <div class="s_erp_unit active">
+                            <h4>All in one business<br/>needs in one place</h4>
+                        </div>
+                        <div class="s_erp_unit">
+                            <h4>Wholesalers &amp;<br/>Distribution</h4>
+                        </div>
+                        <div class="s_erp_unit">
+                            <h4>Finance + HR &amp; Payroll</h4>
+                        </div>
+                        <div class="s_erp_unit">
+                            <h4>Customized<br/>Solutions</h4>
+                        </div>
+                    </div>
+                    <div class="s_s1_wrapper">
+                        <div class="s_s1_main">
+                            <span class="s_s1_erp_text">Our platform seamlessly integrates diverse features into a user-friendly dashboard, serving as a centralized hub for efficient management of your business. With core ERP integration, manufacturing automation, supply chain optimization, and industry-specific solutions, it's an inviting gateway to efficiency, innovation, and success.</span>
+                        </div>
+                        <div class="s_s1_main">
+                            <span class="s_s1_erp_text">Streamline your product lifecycle, seamlessly managing raw materials and timely customer deliveries through our unified platform. Our comprehensive solution acts as a centralized hub, optimizing each production and supply chain stage. Track inventory, manage workflows, and ensure timely deliveries with real-time insights and controls.</span>
+                        </div>
+                        <div class="s_s1_main">
+                            <span class="s_s1_erp_text">Access all real-time accounting features, including a comprehensive general ledger, streamlined accounts receivable and payable, robust management tools, and specialized budgetary capabilities, on our platform. Experience a unified system that enhances accuracy, transparency, and financial control, empowering informed decision-making for business success.</span>
+                        </div>
+                        <div class="s_s1_main">
+                            <span class="s_s1_erp_text">Tailor workflows to meet your business's unique needs arising from its industry, operational structure, or growth objectives. Collaborate with us to create customized solutions aligned with your goals, promoting efficiency, innovation, and long-term success.</span>
+                        </div>
+                    </div>
+                </div>
+                <section>
+                    <div class="container-lg s_erp_container">
+                        <h1 class="s_s1_erp_title">SGEEDE ERP is a versatile and comprehensive ERP<br/>system suitable for a wide range of industries</h1>
+                        <div class="row d-flex align-items-stretch">
+                            <div class="d-flex s_s1_erp_item_wrapper s_show s_hidden">
+                                <div class="s_s1_erp_item">
+                                    <img src="/sgeede_website/static/src/img/erp/image-4.png" class="s_s1_erp_item_img"/>
+                                    <div class="s_s1_erp_item_detail">
+                                        <h2>Manufacturing Industry</h2>
+                                        <span>help manufacturers manage production, inventory, and quality control efficiently</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-flex s_s1_erp_item_wrapper s_show s_hidden">
+                                <div class="s_s1_erp_item">
+                                    <img src="/sgeede_website/static/src/img/erp/image-6.png" class="s_s1_erp_item_img"/>
+                                    <div class="s_s1_erp_item_detail">
+                                        <h2>Retail and E-Commerce</h2>
+                                        <span>for retailers to manage their sales, inventory, and customer data online and offline stores.</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-flex s_s1_erp_item_wrapper s_show s_hidden">
+                                <div class="s_s1_erp_item">
+                                    <img src="/sgeede_website/static/src/img/erp/image-3.png" class="s_s1_erp_item_img"/>
+                                    <div class="s_s1_erp_item_detail">
+                                        <h2>Healthcare</h2>
+                                        <span> to streamline patient records, billing, and inventory management.</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-flex s_s1_erp_item_wrapper s_show s_hidden">
+                                <div class="s_s1_erp_item">
+                                    <img src="/sgeede_website/static/src/img/erp/image-5.png" class="s_s1_erp_item_img"/>
+                                    <div class="s_s1_erp_item_detail">
+                                        <h2>Construction and Engineering</h2>
+                                        <span>assist in project management, procurement, and resource allocation for construction companies.</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-flex s_s1_erp_item_wrapper s_show s_hidden">
+                                <div class="s_s1_erp_item">
+                                    <img src="/sgeede_website/static/src/img/erp/image-1.png" class="s_s1_erp_item_img"/>
+                                    <div class="s_s1_erp_item_detail">
+                                        <h2>Hospitality</h2>
+                                        <span>can benefit from SGEEDE ERP to handle reservations, inventory, and customer service</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-flex s_s1_erp_item_wrapper s_show s_hidden">
+                                <div class="s_s1_erp_item">
+                                    <img src="/sgeede_website/static/src/img/erp/image-2.png" class="s_s1_erp_item_img"/>
+                                    <div class="s_s1_erp_item_detail">
+                                        <h2>Service-Based Business</h2>
+                                        <span>manage appointments, billing, and customer relationships.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="s_s1_tl_wrapper">
+                        <div class="container-lg s_s1_tl_container">
+                            <div class="d-flex s_hs_wrapper s_show s_hidden">
+                                <h1>SGEEDE: The ERP Batam and ERP Singapore<br/>Maximize Your Business Potential</h1>
+                                <p>Our proficient team at SGEEDE is prepared to deliver tailored and inventive solutions that specifically address the technological requirements of your company.</p>
+                            </div>
+                            <h3>How can we help you?</h3>
+                            <div class="s_s1_tl_item_wrapper">
+                                <div class="s_s1_tl_item">
+                                    <div class="s_s1_tl_content s_show s_hidden">
+                                        <img src="/sgeede_website/static/src/img/erp/icon-coin.png" class="s_s1_tl_item_img"/>
+                                        <div class="s_s1_tl_item_detail">
+                                            <h2>Centralized Database</h2>
+                                            <p>centralizes all your data, allowing for better coordination and reducing data duplication. This streamlines your business processes.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="s_s1_tl_item">
+                                    <div class="s_s1_tl_content s_show s_hidden">
+                                        <img src="/sgeede_website/static/src/img/erp/icon-text.png" class="s_s1_tl_item_img"/>
+                                        <div class="s_s1_tl_item_detail">
+                                            <h2>Inventory Management</h2>
+                                            <p>helps you track inventory levels in real-time, preventing overstock or understock situations, thus saving money and improving customer service.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="s_s1_tl_item">
+                                    <div class="s_s1_tl_content s_show s_hidden">
+                                        <img src="/sgeede_website/static/src/img/erp/icon-statistic.png" class="s_s1_tl_item_img"/>
+                                        <div class="s_s1_tl_item_detail">
+                                            <h2>Accounting and Financial Tools</h2>
+                                            <p>manage accounts, track expenses, and generate financial reports easily, ensuring sound financial health for your business.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="s_s1_tl_item">
+                                    <div class="s_s1_tl_content s_show s_hidden">
+                                        <img src="/sgeede_website/static/src/img/erp/icon-people.png" class="s_s1_tl_item_img"/>
+                                        <div class="s_s1_tl_item_detail">
+                                            <h2>CRM System</h2>
+                                            <p>The CRM feature allows you to track and manage customer interactions, improving customer service and increasing customer satisfaction.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="s_s1_tl_item">
+                                    <div class="s_s1_tl_content s_show s_hidden">
+                                        <img src="/sgeede_website/static/src/img/erp/icon-board.png" class="s_s1_tl_item_img"/>
+                                        <div class="s_s1_tl_item_detail">
+                                            <h2>Project Management Tools</h2>
+                                            <p>For businesses involved in projects, SGEEDE ERP assists with project planning, resource allocation, and tracking project progress</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="s_s1_tl_item">
+                                    <div class="s_s1_tl_content s_show s_hidden">
+                                        <img src="/sgeede_website/static/src/img/erp/icon-shake.png" class="s_s1_tl_item_img"/>
+                                        <div class="s_s1_tl_item_detail">
+                                            <h2>HR and Payroll Management</h2>
+                                            <p>simplifies HR tasks like managing employee data, attendance, payroll, and performance evaluations.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="s_s1_tl_item">
+                                    <div class="s_s1_tl_content s_show s_hidden">
+                                        <img src="/sgeede_website/static/src/img/erp/icon-marketplace.png" class="s_s1_tl_item_img"/>
+                                        <div class="s_s1_tl_item_detail">
+                                            <h2>E-commerce Module</h2>
+                                            <p>seamlessly integrate with your online store, making it easier to manage orders, inventory, and customer data.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="s_s1_tl_item">
+                                    <div class="s_s1_tl_content s_show s_hidden">
+                                        <img src="/sgeede_website/static/src/img/erp/icon-frame.png" class="s_s1_tl_item_img"/>
+                                        <div class="s_s1_tl_item_detail">
+                                            <h2>Modular Structure</h2>
+                                            <p>highly customizable, allowing you to tailor it to your specific business needs. It can grow with your business as you expand</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <t t-call="sgeede_website.erp_item"/>
+                    <t t-call="sgeede_website.free_consultation"/>
+                    <t t-call="sgeede_website.testimonial_layout"/>
+                </section>
+                </div>
+            </t>
+        </template>
+
+        <template id="sgeede_website.erp_item" name="ERP Item">
+            <div class="container-lg s_mrp_container">
+                <h1>ERP Modules</h1>
+                <span>ERP helps companies organize everything from sales to payroll, from inventory to finance, and even to project management.<br/> It is a full set application that connects the different parts of your company, so that everything runs seamlessly</span>
+                <div class="s_mrp_wrapper">
+                    <div class="s_mrp_item s_show s_hidden s_show s_hidden"> 
+                        <div class="s_mrp_item_img">
+                            <img src="/sgeede_website/static/src/img/erp/Sales.png"/>
+                        </div>
+                        <h2>Sales</h2>
+                    </div>
+                    <div class="s_mrp_item s_show s_hidden"> 
+                        <div class="s_mrp_item_img">
+                            <img src="/sgeede_website/static/src/img/erp/Accounting.png"/>
+                        </div>
+                        <h2>Accounting</h2>
+                    </div>
+                    <div class="s_mrp_item s_show s_hidden"> 
+                        <div class="s_mrp_item_img">
+                            <img src="/sgeede_website/static/src/img/erp/Manufacturing.png"/>
+                        </div>
+                        <h2>Manufacturing</h2>
+                    </div>
+                    <div class="s_mrp_item s_show s_hidden"> 
+                        <div class="s_mrp_item_img">
+                            <img src="/sgeede_website/static/src/img/erp/Purchasing.png"/>
+                        </div>
+                        <h2>Purchasing</h2>
+                    </div>
+                    <div class="s_mrp_item s_show s_hidden"> 
+                        <div class="s_mrp_item_img">
+                            <img src="/sgeede_website/static/src/img/erp/HR.png"/>
+                        </div>
+                        <h2>HR</h2>
+                    </div>
+                    <div class="s_mrp_item s_show s_hidden"> 
+                        <div class="s_mrp_item_img">
+                            <img src="/sgeede_website/static/src/img/erp/Inventory.png"/>
+                        </div>
+                        <h2>Inventory</h2>
+                    </div>
+                    <div class="s_mrp_item s_show s_hidden"> 
+                        <div class="s_mrp_item_img">
+                            <img src="/sgeede_website/static/src/img/erp/Asset_Management.png"/>
+                        </div>
+                        <h2>Asset Management</h2>
+                    </div>
+                    <div class="s_mrp_item s_show s_hidden"> 
+                        <div class="s_mrp_item_img">
+                            <img src="/sgeede_website/static/src/img/erp/Helpdesk.png"/>
+                        </div>
+                        <h2>Helpdesk</h2>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <!-- Odoo Page Layout -->
+        <template id="sgeede_website.odoo_layout" name="Odoo">
+            <t t-call="website.layout">
+                <div id="wrap">
+                <t t-call="sgeede_website.chat_whatsapp"/>
+                <section id="s_home_main">
+                    <div class="container s_home_container">
+                        <div class="s_home_banner s_odoo_banner">
+                            <input type="radio" name="s_home_radio" id="s_home_radio1" checked="1"/>
+                            <input type="radio" name="s_home_radio" id="s_home_radio2"/>
+                            <div class="s_home_navigation_auto">
+                                <div class="s_home_btn1"></div>
+                                <div class="s_home_btn2"></div>
+                            </div>
+                            <div class="s_home_banner_item s_home_fifth">
+                                <div class="s_home_item_detail s_hidden">
+                                    <h3>OUR TEAM</h3>
+                                    <span>Your solution architects: Our skilled team.</span>
+                                </div>
+                            </div>
+                            <div class="s_home_banner_item s_home_fourth">
+                                <div class="s_home_item_detail s_hidden">
+                                    <h3>100+ Client</h3>
+                                    <span>We have good reviews from several companies that have used our services which can develop their companies to be more efficient, practical and make it easier for them to access data in their companies</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="s_chevron s_chevron_left" id="s_chevron_left"><i class="fa fa-chevron-left"></i></div>
+                        <div class="s_chevron s_chevron_right" id="s_chevron_right"><i class="fa fa-chevron-right"></i></div>
+                    </div>
+                </section>
+                <section class="s_odoo_context">
+                    <div class="container-lg s_odoo_wrapper">
+                        <img src="/sgeede_website/static/src/img/odoo/odoo-ilustration.png" class="s_show s_hidden"/>
+                        <div class="s_odoo_description">
+                            <h1 class="s_show s_hidden">Unlock Seamless Business Operations with Odoo Support</h1>
+                            <span>SGEEDE specializes in delivering top-tier Odoo development services, ensuring your Odoo platform operates at peak efficiency, elevate your experience and unleash the full potential of Odoo with our comprehensive support solutions.</span>
+                            <a href="https://wa.me/6281371197735" class="s_btn_demo s_show s_hidden">Free Demo</a>
+                        </div>
+                    </div>
+                </section>
+                <div class="d-flex s_hs_wrapper s_show s_hidden" style="text-align:left; margin-bottom:20px">
+                    <h1>Improve your Business Efficiency Odoo Batam<br/>and Odoo Singapore</h1>
+                    <p>With a team comprising over 30 highly skilled and experienced professionals, we take pride in offering intuitive<br/>and efficient software solutions designed to drive and accelerate your business growth.</p>
+                </div>
+                <div class="container-lg s_odoo_container">
+                    <h1 class="s_show s_hidden">Why SGEEDE as your Odoo Development Partner?</h1>
+                    <span class="s_show s_hidden">Our Key Attributes</span>
+                    <div class="s_odoo_content">
+                        <div class="s_odoo_item s_show s_hidden">
+                            <div class="s_odoo_item_header">
+                                <img src="/sgeede_website/static/src/img/odoo/icon-2.png" class="s_odoo_item_img"/>
+                                <span>Customization Capabilities</span>
+                                <i class="fa fa-chevron-down"></i>
+                            </div>
+                            <div class="s_odoo_item_body">
+                                <span>SGEEDE takes customization to the next level within Odoo, ensuring that each customer's distinctive requirements are not only met but surpassed. Our adept team specializes in develop customized modules, workflows, and functionalities that suit the customer's business needs.</span>
+                            </div>
+                        </div>
+                        <div class="s_odoo_item s_show s_hidden">
+                            <div class="s_odoo_item_header">
+                                <img src="/sgeede_website/static/src/img/odoo/icon-1.png" class="s_odoo_item_img"/>
+                                <span>Knowledge and Experience</span>
+                                <i class="fa fa-chevron-down"></i>
+                            </div>
+                            <div class="s_odoo_item_body">
+                                <span>Having more than 10 years of experienced and expert team in Odoo development gives an edge in understanding the features and potential of the system better. It also allows for more effective problem-solving.</span>
+                            </div>
+                        </div>
+                        <div class="s_odoo_item s_show s_hidden">
+                            <div class="s_odoo_item_header">
+                                <img src="/sgeede_website/static/src/img/odoo/icon-3.png" class="s_odoo_item_img"/>
+                                <span>Support and Training</span>
+                                <i class="fa fa-chevron-down"></i>
+                            </div>
+                            <div class="s_odoo_item_body">
+                                <span>Providing strong support and effective training to customers helps them maximize the benefits of Odoo. These advantages allow customers to feel comfortable in using the system.</span>
+                            </div>
+                        </div>
+                        <div class="s_odoo_item s_show s_hidden">
+                            <div class="s_odoo_item_header">
+                                <img src="/sgeede_website/static/src/img/odoo/icon-4.png" class="s_odoo_item_img"/>
+                                <span>Cost Efficiency</span>
+                                <i class="fa fa-chevron-down"></i>
+                            </div>
+                            <div class="s_odoo_item_body">
+                                <span>Indonesia offers a compelling advantage in cost efficiency, attractive destination for cost-effective software development.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <h2 class="s_show s_hidden">Our Advantages</h2>
+                    <div class="s_odoo_main">
+                        <div class="s_odoo_unit s_show s_hidden">
+                            <img src="/sgeede_website/static/src/img/odoo/icon-5.png" class=""/>
+                            <h2>Strong Integration</h2>
+                            <span>Companies that are able to integrate Odoo with other systems such as e-commerce, financial, or any other system have the advantage of providing a complete solution that works well.</span>
+                        </div>
+                        <div class="s_odoo_unit s_show s_hidden">
+                            <img src="/sgeede_website/static/src/img/odoo/icon-6.png" class=""/>
+                            <h2 class="s_show s_hidden">Code Quality and Security</h2>
+                            <span>Developing quality code and ensuring a high level of security in an Odoo implementation is very important. Companies that give importance to code quality and security give confidence to customers.</span>
+                        </div>
+                        <div class="s_odoo_unit s_show s_hidden">
+                            <img src="/sgeede_website/static/src/img/odoo/icon-7.png" class=""/>
+                            <h2>Ability to Provide End-to-End Solutions</h2>
+                            <span>The ability to provide end-to-end solutions, from needs analysis to implementation and long-term support, is a big advantage.</span>
+                        </div>
+                        <div class="s_odoo_unit s_show s_hidden">
+                            <img src="/sgeede_website/static/src/img/odoo/icon-8.png" class=""/>
+                            <h2>Maximize Global Connectivity</h2>
+                            <span>Benefit from timezone alignment for seamless collaboration with clients in the Asia-Pacific region.</span>
+                        </div>
+                    </div>
+                    <h2 class="s_show s_hidden">Odoo Implementation by SGEEDE</h2>
+                    <div class="s_odoo_box">
+                        <img src="/sgeede_website/static/src/img/odoo/G2-min.png" class="s_show s_hidden"/>
+                        <div class="s_odoo_detail s_show s_hidden">
+                            <h2 class="s_show s_hidden">Business Needs Analysis</h2>
+                            <span>Our team will actively engage with the client, fostering a collaborative partnership to thoroughly grasp and align with their overarching business objectives and specific requirements. This involves comprehending existing business processes and identifying areas where Odoo can deliver significant value, streamline operations, and enhance overall business efficiency.</span>
+                        </div>
+                    </div>
+                    <div class="s_odoo_box">
+                        <img src="/sgeede_website/static/src/img/odoo/G1-min.png" class="s_show s_hidden"/>
+                        <div class="s_odoo_detail s_show s_hidden">
+                            <h2 class="s_show s_hidden">Development and Integration</h2>
+                            <span>SGEEDE team is committed to a comprehensive development process. Our team will develop the Odoo solution and integrate it. Our focus on detail-oriented development and integration aims to deliver a robust, reliable, and fully functional solution that aligns precisely with the client's unique business needs and objectives.</span>
+                        </div>
+                    </div>
+                    <div class="s_odoo_box">
+                        <img src="/sgeede_website/static/src/img/odoo/G4-min.png" class="s_show s_hidden"/>
+                        <div class="s_odoo_detail s_show s_hidden">
+                            <h2 class="s_show s_hidden">Support and Maintenance</h2>
+                            <span>SGEEDE team will go beyond the development phase to offer continuous support and maintenance for the Odoo solution. Our dedicated support team remains readily available, ensuring seamless communication with the client for immediate issue resolution and proactive updates.</span>
+                        </div>
+                    </div>
+                    <div class="s_odoo_box">
+                        <img src="/sgeede_website/static/src/img/odoo/G3-min.png" class="s_show s_hidden"/>
+                        <div class="s_odoo_detail s_show s_hidden">
+                            <h2 class="s_show s_hidden">Continuous Improvement</h2>
+                            <span>Our team is dedicated to a proactive approach to maintaining the efficiency and effectiveness of the Odoo system. This commitment to continuous monitoring and evaluation underscores our proactive stance in enhancing the Odoo system, providing our clients with a cutting-edge solution that adapts seamlessly to their growing requirements.</span>
+                        </div>
+                    </div>
+                </div>
+                <section class="s_odoo_base_wrapper">
+                    <div class="container-lg s_odoo_container">
+                        <h1 class="s_show s_hidden">Customer Base</h1>
+                        <span class="s_odoo_text">A lot of <b>customer from all over the world</b> who <b>trust us as odoo partners</b></span>
+                        <div class="s_odoo_region_wrapper">
+                            <div class="s_odoo_region s_show s_hidden">
+                                <img src="/sgeede_website/static/src/img/odoo/B1.png" class=""/>
+                                <span>Indonesia</span>
+                            </div>
+                            <div class="s_odoo_region s_show s_hidden">
+                                <img src="/sgeede_website/static/src/img/odoo/B2.png" class=""/>
+                                <span>Singapore</span>
+                            </div>
+                            <div class="s_odoo_region s_show s_hidden">
+                                <img src="/sgeede_website/static/src/img/odoo/B4.png" class=""/>
+                                <span>Germany</span>
+                            </div>
+                            <div class="s_odoo_region s_show s_hidden">
+                                <img src="/sgeede_website/static/src/img/odoo/B5.png" class=""/>
+                                <span>Australia</span>
+                            </div>
+                            <div class="s_odoo_region s_show s_hidden">
+                                <img src="/sgeede_website/static/src/img/odoo/B6.png" class=""/>
+                                <span>United Arab Emirates</span>
+                            </div>
+                            <div class="s_odoo_region s_show s_hidden">
+                                <img src="/sgeede_website/static/src/img/odoo/B3.png" class=""/>
+                                <span>Ecuador</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <t t-call="sgeede_website.free_consultation">
+                    <t t-set="is_show" t-value="true"/>
+                </t>
+                <t t-call="sgeede_website.testimonial_layout"/>
+                </div>
+            </t>
+        </template>
+
+        <template id="sgeede_website.free_consultation">
+            <div class="container-lg s_odoo_container">
+                <h4>Contact us for FREE consultation and FREE demo!</h4>
+                <div class="s_odoo_btn_wrap">
+                    <a href="https://wa.me/6281371197735" class="s_odoo_btn_contact s_show s_hidden" >
+                        <i class="fa fa-whatsapp" aria-hidden="true"></i>
+                        <span>Whatsapp</span>
+                    </a>
+                    <a href="mailto:enquiry@sgeede.com" class="s_odoo_btn_contact s_show s_hidden">
+                        <i class="fa fa-envelope" aria-hidden="true"></i>
+                        <span>Email</span>
+                    </a>
+                </div>
+                <a t-if="is_show" href="https://apps.odoo.com/apps/modules/browse?search=sgeede" class="s_odoo_btn s_show s_hidden">
+                    <span>Check Our Apps and Code Quality in Odoo Store</span>
+                </a>
+            </div>
+        </template>
+
+        <!-- EC Page Layout -->
+        <template id="sgeede_website.ec_layout" name="EC">
+            <t t-call="website.layout">
+                <div id="wrap">
+                <t t-call="sgeede_website.chat_whatsapp"/>
+                <div class="container-lg s_ec_top_context">
+                    <span class="s_ec_top_text s_show s_hidden">Embrace <b>the digital revolution</b> with our <b>eCommerce Connect</b> platform</span>
+                </div>
+                <div class="container-lg s_top_container">
+                    <div class="row d-flex align-items-stretch">
+                        <div class="s_erp_unit active">
+                            <h4>Real-Time<br/>Synchronization</h4>
+                        </div>
+                        <div class="s_erp_unit">
+                            <h4>All in one<br/>solution to simplify</h4>
+                        </div>
+                        <div class="s_erp_unit">
+                            <h4>Manage your<br/>accounting and stock</h4>
+                        </div>
+                        <div class="s_erp_unit">
+                            <h4>A simple<br/>dashboard interface</h4>
+                        </div>
+                    </div>
+                    <div class="s_s1_wrapper">
+                        <div class="s_s1_main">
+                            <span class="s_s1_erp_text">This dynamic capability optimizes supply chain and sales, offering benefits like accurate inventory, swift orders, precise finances, data-driven insights, and quick responses to market and customer demands.</span>
+                        </div>
+                        <div class="s_s1_main">
+                            <span class="s_s1_erp_text">Our all-in-one solution seamlessly integrates a comprehensive suite of features into a centralized platform, streamlining operational processes, key performance indicators, resource management, decision-making, and workflow optimization.</span>
+                        </div>
+                        <div class="s_s1_main">
+                            <span class="s_s1_erp_text">Efficiently manage accounting and stock processes with our comprehensive platform. Experience a unified system enhancing accuracy, transparency, and control in both financial and stock operations.</span>
+                        </div>
+                        <div class="s_s1_main">
+                            <span class="s_s1_erp_text">Explore the user-friendly dashboard for streamlined access to diverse features. Monitor key performance indicators, track operational processes, and make informed decisions effortlessly within a visually appealing interface designed for ease of use.</span>
+                        </div>
+                    </div>
+                </div>
+                <section>
+                    <div id="s_ec_context">
+                        <div class="container-lg s_erp_container">
+                            <h1 class="s_s1_erp_title">SGEEDE eCommerce Connect can be effectively implemented</h1>
+                            <div class="row d-flex align-items-stretch">
+                                <div class="d-flex s_s1_erp_item_wrapper s_show s_hidden">
+                                    <div class="s_s1_erp_item">
+                                        <img src="/sgeede_website/static/src/img/erp/image-4.png" class="s_s1_erp_item_img"/>
+                                        <div class="s_s1_erp_item_detail">
+                                            <h2>Online Retailers</h2>
+                                            <span>Electronics companies can use SGEEDE MRP to streamline production, manage materials, and reduce waste</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex s_s1_erp_item_wrapper s_show s_hidden">
+                                    <div class="s_s1_erp_item">
+                                        <img src="/sgeede_website/static/src/img/erp/image-6.png" class="s_s1_erp_item_img"/>
+                                        <div class="s_s1_erp_item_detail">
+                                            <h2>Pharmaceuticals</h2>
+                                            <span>strict quality control and efficient production are critical, which SGEEDE MRP can help achieve.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex s_s1_erp_item_wrapper s_show s_hidden">
+                                    <div class="s_s1_erp_item">
+                                        <img src="/sgeede_website/static/src/img/erp/image-3.png" class="s_s1_erp_item_img"/>
+                                        <div class="s_s1_erp_item_detail">
+                                            <h2>Food and Beverage</h2>
+                                            <span>assists in managing production, inventory, and distribution for food and beverage manufacturers.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex s_s1_erp_item_wrapper s_show s_hidden">
+                                    <div class="s_s1_erp_item">
+                                        <img src="/sgeede_website/static/src/img/erp/image-5.png" class="s_s1_erp_item_img"/>
+                                        <div class="s_s1_erp_item_detail">
+                                            <h2>Chemical Manufacturing</h2>
+                                            <span>batch processing and regulatory compliance.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex s_s1_erp_item_wrapper s_show s_hidden">
+                                    <div class="s_s1_erp_item">
+                                        <img src="/sgeede_website/static/src/img/erp/image-1.png" class="s_s1_erp_item_img"/>
+                                        <div class="s_s1_erp_item_detail">
+                                            <h2>Textile and Apparel</h2>
+                                            <span>managing fabric, production schedules, and inventory.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex s_s1_erp_item_wrapper s_show s_hidden">
+                                    <div class="s_s1_erp_item">
+                                        <img src="/sgeede_website/static/src/img/erp/image-2.png" class="s_s1_erp_item_img"/>
+                                        <div class="s_s1_erp_item_detail">
+                                            <h2>Metal Fabrication</h2>
+                                            <span>optimize their processes with SGEEDE MRP, ensuring efficient use of resources.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex s_s1_erp_item_wrapper s_show s_hidden">
+                                    <div class="s_s1_erp_item">
+                                        <img src="/sgeede_website/static/src/img/erp/image-5.png" class="s_s1_erp_item_img"/>
+                                        <div class="s_s1_erp_item_detail">
+                                            <h2>Furniture Production</h2>
+                                            <span>manage inventory, production schedules, and order fulfillment.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex s_s1_erp_item_wrapper s_show s_hidden">
+                                    <div class="s_s1_erp_item">
+                                        <img src="/sgeede_website/static/src/img/erp/image-1.png" class="s_s1_erp_item_img"/>
+                                        <div class="s_s1_erp_item_detail">
+                                            <h2>Industrial Machinery</h2>
+                                            <span>precise scheduling and resource management, which SGEEDE MRP can provide</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex s_s1_erp_item_wrapper s_show s_hidden">
+                                    <div class="s_s1_erp_item">
+                                        <img src="/sgeede_website/static/src/img/erp/image-2.png" class="s_s1_erp_item_img"/>
+                                        <div class="s_s1_erp_item_detail">
+                                            <h2>Automotive Manufacturing</h2>
+                                            <span>planning and managing complex manufacturing processes, ensuring timely production of auto parts and vehicles.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="container-lg s_home_item_container">
+                        <div class="d-flex s_hs_wrapper s_show s_hidden" style="margin-bottom:20px">
+                            <h1>All in One Software Solutions eCommerce Batam and eCommerce Singapore</h1>
+                            <p>Enhance operational efficiency and create a memorable shopping experience for your customers by leveraging SGEEDE's expertise. Elevate your online store into a robust sales powerhouse through our transformative solutions.</p>
+                        </div>
+                        <h2 class="s_show s_hidden">eCommerce</h2>
+                        <h2 class="s_show s_hidden">Connect Features</h2>
+                        <span class="s_show s_hidden">Embrace the digital revolution with our e-Commerce connect features.</span>
+                        <div class="s_home_item_wrapper">
+                            <div class="s_home_item s_show s_hidden">
+                                <a href="#">
+                                    <img src="/sgeede_website/static/src/img/home-new/icon-time.svg" alt="" loading="lazy"/>
+                                    <span>Real time synchronization</span>
+                                </a>
+                            </div>
+                            <div class="s_home_item s_show s_hidden">
+                                <a href="#">
+                                    <img src="/sgeede_website/static/src/img/home-new/icon-share.svg" alt="" loading="lazy"/>
+                                    <span>All in one solution</span>
+                                </a>
+                            </div>
+                            <div class="s_home_item s_show s_hidden">
+                                <a href="#">
+                                    <img src="/sgeede_website/static/src/img/home-new/icon-manage.svg" alt="" loading="lazy"/>
+                                    <span>Simple dashboard interface</span>
+                                </a>
+                            </div>
+                            <div class="s_home_item s_show s_hidden">
+                                <a href="#">
+                                    <img src="/sgeede_website/static/src/img/home-new/icon-manage.svg" alt="" loading="lazy"/>
+                                    <span>Manage accounting and stock</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <t t-call="sgeede_website.ec_item"/>
+                    <div class="s_ec_wrapper_bottom">
+                        <div class="s_ec_bot_context"></div>
+                    </div>
+                    <t t-call="sgeede_website.free_consultation"/>
+                    <t t-call="sgeede_website.testimonial_layout"/>
+                </section>
+                </div>
+            </t>
+        </template>
+
+        <template id="sgeede_website.ec_item" name="EC Item">
+            <div class="container-lg s_mrp_container">
+                <h1>SGEEDE EC can be effectively implemented</h1>
+                <span>SGEEDE EC offers a range of features and benefits to help businesses streamline<br/>their e-commerce operations and enhance efficiency.</span>
+                <div class="s_mrp_wrapper">
+                    <div class="s_mrp_item s_show s_hidden"> 
+                        <div class="s_mrp_item_img">
+                            <img src="/sgeede_website/static/src/img/ec/icon-store.png"/>
+                        </div>
+                        <h2>Centralized E-commerce Hub</h2>
+                    </div>
+                    <div class="s_mrp_item s_show s_hidden"> 
+                        <div class="s_mrp_item_img">
+                            <img src="/sgeede_website/static/src/img/ec/icon-ticket.png"/>
+                        </div>
+                        <h2>Sales and Order Management</h2>
+                    </div>
+                    <div class="s_mrp_item s_show s_hidden"> 
+                        <div class="s_mrp_item_img">
+                            <img src="/sgeede_website/static/src/img/ec/icon-inventory.png"/>
+                        </div>
+                        <h2>Inventory Control</h2>
+                    </div>
+                    <div class="s_mrp_item s_show s_hidden"> 
+                        <div class="s_mrp_item_img">
+                            <img src="/sgeede_website/static/src/img/ec/icon-shake.png"/>
+                        </div>
+                        <h2>Customer Relationship Management (CRM)</h2>
+                    </div>
+                    <div class="s_mrp_item s_show s_hidden"> 
+                        <div class="s_mrp_item_img">
+                            <img src="/sgeede_website/static/src/img/ec/icon-product.png"/>
+                        </div>
+                        <h2>Product Information Management</h2>
+                    </div>
+                    <div class="s_mrp_item s_show s_hidden"> 
+                        <div class="s_mrp_item_img">
+                            <img src="/sgeede_website/static/src/img/ec/icon-process.png"/>
+                        </div>
+                        <h2>Scalable E-commerce Integration</h2>
+                    </div>
+                    <div class="s_mrp_item s_show s_hidden"> 
+                        <div class="s_mrp_item_img">
+                            <img src="/sgeede_website/static/src/img/ec/icon-sales.png"/>
+                        </div>
+                        <h2>Marketing and Promotions</h2>
+                    </div>
+                    <div class="s_mrp_item s_show s_hidden"> 
+                        <div class="s_mrp_item_img">
+                            <img src="/sgeede_website/static/src/img/ec/icon-report.png"/>
+                        </div>
+                        <h2>Analytics and Reporting</h2>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <!-- Manufacture Page Layout -->
+        <template id="sgeede_website.manufacture_layout" name="Manufacture">
+            <t t-call="website.layout">
+                <div id="wrap">
+                <t t-call="sgeede_website.chat_whatsapp"/>
+                <div class="container-lg s_mrp_top_context">
+                    <h1 class="s_mrp_top_text s_show s_hidden">Drive <b>operational excellence</b> and <b>optimize your production</b> with our <b>MRP Software</b></h1>
+                </div>
+                <div class="container-lg s_top_container">
+                    <div class="row d-flex align-items-stretch">
+                        <div class="s_erp_unit s_erp_unit_mrp active">
+                            <h4>Visualize Real-Time Factory Performance</h4>
+                        </div>
+                        <div class="s_erp_unit s_erp_unit_mrp">
+                            <h4>Turn Complex Data Into Accurate Reports</h4>
+                        </div>
+                        <div class="s_erp_unit s_erp_unit_mrp">
+                            <h4>Embrace the digital era with Batam's Software Houses</h4>
+                        </div>
+                    </div>
+                    <div class="s_s1_mp_wrapper">
+                        <div class="s_s1_main">
+                            <span class="s_s1_erp_text">Create a robust real-time factory performance visualization system using advanced monitoring and data tools. This integrated solution offers dynamic insights into key performance indicators, facilitating informed decision-making for optimizing production efficiency, resource utilization, and overall operational effectiveness through customizable dashboards and interactive analytics.</span>
+                        </div>
+                        <div class="s_s1_main">
+                            <span class="s_s1_erp_text">Utilize advanced data analysis techniques to transform complex data into accurate, accessible reports. This ensures precision, enhances interpretation, and empowers stakeholders to make informed decisions based on underlying data patterns and trends.</span>
+                        </div>
+                        <div class="s_s1_main">
+                            <span class="s_s1_erp_text">Pioneers in delivering advanced technological solutions for comprehensive digital transformation. SGEEDE, with its expert team and robust infrastructure, offers high-quality services and strategic partnerships, optimizing operations and enhancing efficiency for a competitive edge in the digitized business landscape.</span>
+                        </div>
+                    </div>
+                </div>
+                <section>
+                    <div id="s_mrp_context">
+                        <div class="container-lg s_erp_container">
+                            <h1 class="s_s1_erp_title">a versatile solution that can benefit a wide array <br/>of manufacturing and production-related industries.</h1>
+                            <div class="row d-flex align-items-stretch">
+                                <div class="d-flex s_s1_erp_item_wrapper s_show s_hidden">
+                                    <div class="s_s1_erp_item">
+                                        <img src="/sgeede_website/static/src/img/erp/image-4.png" class="s_s1_erp_item_img"/>
+                                        <div class="s_s1_erp_item_detail">
+                                            <h2>Electronics Manufacturing</h2>
+                                            <span>Electronics companies can use SGEEDE MRP to streamline production, manage materials, and reduce waste</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex s_s1_erp_item_wrapper s_show s_hidden">
+                                    <div class="s_s1_erp_item">
+                                        <img src="/sgeede_website/static/src/img/erp/image-6.png" class="s_s1_erp_item_img"/>
+                                        <div class="s_s1_erp_item_detail">
+                                            <h2>Pharmaceuticals</h2>
+                                            <span>strict quality control and efficient production are critical, which SGEEDE MRP can help achieve.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex s_s1_erp_item_wrapper s_show s_hidden">
+                                    <div class="s_s1_erp_item">
+                                        <img src="/sgeede_website/static/src/img/erp/image-3.png" class="s_s1_erp_item_img"/>
+                                        <div class="s_s1_erp_item_detail">
+                                            <h2>Food and Beverage</h2>
+                                            <span>assists in managing production, inventory, and distribution for food and beverage manufacturers.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex s_s1_erp_item_wrapper s_show s_hidden">
+                                    <div class="s_s1_erp_item">
+                                        <img src="/sgeede_website/static/src/img/erp/image-5.png" class="s_s1_erp_item_img"/>
+                                        <div class="s_s1_erp_item_detail">
+                                            <h2>Chemical Manufacturing</h2>
+                                            <span>batch processing and regulatory compliance.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex s_s1_erp_item_wrapper s_show s_hidden">
+                                    <div class="s_s1_erp_item">
+                                        <img src="/sgeede_website/static/src/img/erp/image-1.png" class="s_s1_erp_item_img"/>
+                                        <div class="s_s1_erp_item_detail">
+                                            <h2>Textile and Apparel</h2>
+                                            <span>managing fabric, production schedules, and inventory.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex s_s1_erp_item_wrapper s_show s_hidden">
+                                    <div class="s_s1_erp_item">
+                                        <img src="/sgeede_website/static/src/img/erp/image-2.png" class="s_s1_erp_item_img"/>
+                                        <div class="s_s1_erp_item_detail">
+                                            <h2>Metal Fabrication</h2>
+                                            <span>optimize their processes with SGEEDE MRP, ensuring efficient use of resources.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex s_s1_erp_item_wrapper s_show s_hidden">
+                                    <div class="s_s1_erp_item">
+                                        <img src="/sgeede_website/static/src/img/erp/image-5.png" class="s_s1_erp_item_img"/>
+                                        <div class="s_s1_erp_item_detail">
+                                            <h2>Furniture Production</h2>
+                                            <span>manage inventory, production schedules, and order fulfillment.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex s_s1_erp_item_wrapper s_show s_hidden">
+                                    <div class="s_s1_erp_item">
+                                        <img src="/sgeede_website/static/src/img/erp/image-1.png" class="s_s1_erp_item_img"/>
+                                        <div class="s_s1_erp_item_detail">
+                                            <h2>Industrial Machinery</h2>
+                                            <span>precise scheduling and resource management, which SGEEDE MRP can provide</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex s_s1_erp_item_wrapper s_show s_hidden">
+                                    <div class="s_s1_erp_item">
+                                        <img src="/sgeede_website/static/src/img/erp/image-2.png" class="s_s1_erp_item_img"/>
+                                        <div class="s_s1_erp_item_detail">
+                                            <h2>Automotive Manufacturing</h2>
+                                            <span>planning and managing complex manufacturing processes, ensuring timely production of auto parts and vehicles.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex s_hs_wrapper s_show s_hidden" style="text-align:left; margin-bottom:20px">
+                        <h1> SGEEDE: The MRP Batam and MRP Singapore<br/>Software for Your Manufacturing Business</h1>
+                        <p>Expand what your production can do by using manufacturing solutions. <br/>Make a sturdy real-time system to see how your factory is doing by mixing in fancy monitoring tools and data analytics.</p>
+                    </div>
+                    <div class="s_home_mrp bot">
+                        <div class="container-lg s_home_item_container">
+                            <h2 class="s_show s_hidden">Manufacturing Software Features</h2>
+                            <span class="s_show s_hidden">Drive operational excellence and optimize production processes with our specialized Manufacturing Software</span>
+                            <div class="s_home_item_wrapper">
+                                <div class="s_home_item s_show s_hidden">
+                                    <a href="#">
+                                        <img src="/sgeede_website/static/src/img/home-new/icon-dollar.svg" alt="" loading="lazy"/>
+                                        <span>Less cost and time</span>
+                                    </a>
+                                </div>
+                                <div class="s_home_item s_show s_hidden">
+                                    <a href="#">
+                                        <img src="/sgeede_website/static/src/img/home-new/icon-graph.svg" alt="" loading="lazy"/>
+                                        <span>Visualize real-time factory performance</span>
+                                    </a>
+                                </div>
+                                <div class="s_home_item s_show s_hidden">
+                                    <a href="#">
+                                        <img src="/sgeede_website/static/src/img/home-new/icon-manage.svg" alt="" loading="lazy"/>
+                                        <span>Turn complex data into accurate reports</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <t t-call="sgeede_website.manufacture_item">
+                        <t t-set="is_show" t-value="True"/>
+                    </t>
+                    <t t-call="sgeede_website.free_consultation"/>
+                    <t t-call="sgeede_website.testimonial_layout"/>
+                </section>
+                </div>
+            </t>
+        </template>
+
+        <template id="sgeede_website.manufacture_item" name="Manufacture Item">
+            <div class="container-lg s_mrp_container">
+                <h1>SGEEDE MRP can grow up your business</h1>
+                <span>a range of features and benefits to help businesses streamline<br/>their manufacturing operations and enhance efficiency</span>
+                <div class="s_mrp_wrapper">
+                    <div class="s_mrp_item s_show s_hidden s_show s_hidden"> 
+                        <div class="s_mrp_item_img">
+                            <img src="/sgeede_website/static/src/img/mrp/icon-schedule.png"/>
+                        </div>
+                        <h2>Production Planning and Scheduling</h2>
+                    </div>
+                    <div class="s_mrp_item s_show s_hidden"> 
+                        <div class="s_mrp_item_img">
+                            <img src="/sgeede_website/static/src/img/mrp/icon-cluster.png"/>
+                        </div>
+                        <h2>Material Resource Management</h2>
+                    </div>
+                    <div class="s_mrp_item s_show s_hidden"> 
+                        <div class="s_mrp_item_img">
+                            <img src="/sgeede_website/static/src/img/mrp/icon-inventory.png"/>
+                        </div>
+                        <h2>Inventory Control</h2>
+                    </div>
+                    <div class="s_mrp_item s_show s_hidden"> 
+                        <div class="s_mrp_item_img">
+                            <img src="/sgeede_website/static/src/img/mrp/icon-order.png"/>
+                        </div>
+                        <h2>Work Order Management</h2>
+                    </div>
+                    <div class="s_mrp_item s_show s_hidden"> 
+                        <div class="s_mrp_item_img">
+                            <img src="/sgeede_website/static/src/img/mrp/icon-control.png"/>
+                        </div>
+                        <h2>Quality Control</h2>
+                    </div>
+                    <div class="s_mrp_item s_show s_hidden"> 
+                        <div class="s_mrp_item_img">
+                            <img src="/sgeede_website/static/src/img/mrp/icon-trendup.png"/>
+                        </div>
+                        <h2>Demand Forecasting</h2>
+                    </div>
+                    <div class="s_mrp_item s_show s_hidden"> 
+                        <div class="s_mrp_item_img">
+                            <img src="/sgeede_website/static/src/img/mrp/icon-pie.png"/>
+                        </div>
+                        <h2>Resource Allocation</h2>
+                    </div>
+                    <div class="s_mrp_item s_show s_hidden"> 
+                        <div class="s_mrp_item_img">
+                            <img src="/sgeede_website/static/src/img/mrp/icon-report.png"/>
+                        </div>
+                        <h2>Reporting and Analysis</h2>
+                    </div>
+                </div>
+                <h1 t-if="is_show">user-friendliness, scalability, and adaptability in mind</h1>
+            </div>
+        </template>
+
+        <!-- Testimonials Layout -->
+        <template id="sgeede_website.testimonial_layout" name="Testimonial">
+            <div class="container-xl s_ts_container">
+                <h3>Testimonials &amp; Trusted by</h3>
+                <div class="row d-flex align-items-stretch s_ts_item">
+                    <t t-set="datas" t-value="[
+                        {
+                            'index': 1,
+                            'img': '/sgeede_website/static/src/img/ap.png', 
+                            'testimonial': 'I am extremely satisfied with the work that SGEEDE did for us. They were very prompt with all their responses and made sure they were available throughout the entire project and beyond, offering support continuously. I will definitely use their services in the futures.',
+                            'name' : 'Jared - AP Systems Pty Ltd',
+                            'flag' : '/sgeede_website/static/src/img/odoo/B5.png'
+                        },
+                        {
+                            'index': 2,
+                            'img': '/sgeede_website/static/src/img/docca.png', 
+                            'testimonial': 'We needed a simple solution for some processes in our ERP system. SGEEDE was not only quick to develop a module for our specialized needs, but they even helped remotely in the installation. Their job has proven its value - thats why we have entrusted them with some other development since then',
+                            'name' : 'Miko Peter - rt.docca.hu',
+                            'flag' : '/sgeede_website/static/src/img/odoo/B7.png'
+                        },
+                        {
+                            'index': 3,
+                            'img': '/sgeede_website/static/src/img/sunco.png', 
+                            'testimonial': 'I have used SGEEDE products and services. Their web solutions and ERP solutions are very reliable and robust. We Have used their services in e-Commerce arena. whenever we have any issues, they do not hesitate to help us. Their e-commerce solution has helped us manage performance shoes, fashions and accessories near Singapore, Malaysia and Indonesia.',
+                            'name' : 'Roger Chan - Sales Director of Sunco Systems Pte Ltd',
+                            'flag' : '/sgeede_website/static/src/img/odoo/B2.png'
+                        },
+                        {
+                            'index': 4,
+                            'img': '/sgeede_website/static/src/img/client/logo-megamall.png', 
+                            'testimonial': 'SGEEDE are very open to hearing suggestions from their clients, they are quick, responsive and works hard to understand your needs.',
+                            'name' : 'Jeff - Megamall BC',
+                            'flag' : '/sgeede_website/static/src/img/odoo/B1.png'
+                        },
+                        {
+                            'index': 5,
+                            'img': '/sgeede_website/static/src/img/ayni.png', 
+                            'testimonial': 'I have been looking for a reliable partner to work with for several months. Overprices and delay were always on my way. But with SGEEDE, I found someone to relay on, I can count that they will do the job.',
+                            'name' : 'FSL AYNI S.A.',
+                            'flag' : '/sgeede_website/static/src/img/odoo/B3.png'
+                        },
+                        {
+                            'index': 6,
+                            'img': '/sgeede_website/static/src/img/client/opera-sabun-logo.png', 
+                            'testimonial': 'The different between SGEEDE with other vendor is, they can create and modification system suitable to our needs. And i find no one can do the same. Thanks for the Customize system!',
+                            'name' : 'Opera Sabun',
+                            'flag' : '/sgeede_website/static/src/img/odoo/B1.png'
+                        },
+                        {
+                            'index': 7,
+                            'img': '/sgeede_website/static/src/img/client/aloy-logo-1.png', 
+                            'testimonial': 'SGEEDE ERP plays a very important role in my company. Without SGEEDE, Aloy will not grow so fast in this past few years. Sales, Purchasing, Inventory, Accounting, Modification and many more modules are helping  a lot for our business. Good luck SGEEDE!',
+                            'name' : 'Aloy Shop',
+                            'flag' : '/sgeede_website/static/src/img/odoo/B1.png'
+                        }
+                    ]"/>
+                    <t t-foreach="datas" t-as="data">
+                        <div class="s_ts_card_wrapper s_show s_hidden">
+                            <div class="s_ts_card s_ts_card_main">
+                                <div class="s_ts_card_info">
+                                    <t t-if="data['name'] in ['Jeff - Megamall BC', 'Miko Peter - rt.docca.hu', 'Jared - AP Systems Pty Ltd']">
+                                        <div class="s_ts_card_img">
+                                            <img t-att-src="data['img']" class="s_ts_card_img_xl" />
+                                        </div>
+                                    </t>
+                                    <t t-else="">
+                                        <div class="s_ts_card_img">
+                                            <img t-att-src="data['img']" />
+                                        </div>
+                                    </t>
+                                    <div>
+                                        <i class="fa fa-star s_ts_star_active"></i>
+                                        <i class="fa fa-star s_ts_star_active"></i>
+                                        <i class="fa fa-star s_ts_star_active"></i>
+                                        <i class="fa fa-star s_ts_star_active"></i>
+                                        <i class="fa fa-star s_ts_star_active"></i>
+                                    </div>
+                                </div>
+                                <p><t t-esc="data['testimonial']"/></p>
+                                <span><t t-esc="data['name']"/> <img t-att-src="data['flag']" class="testimonial-img"/></span>
+                            </div>
+                        </div>
+                    </t>
+                    <div class="s_chevron_main s_chevron_left" id="s_ts_main_left"><i class="fa fa-chevron-left"></i></div>
+                    <div class="s_chevron_main s_chevron_right" id="s_ts_main_right"><i class="fa fa-chevron-right"></i></div>
+                </div>
+            </div>
+        </template>
+
+        <!-- Testimonials Home Layout -->
+        <template id="sgeede_website.testimonial_home_layout" name="Home Testimonial">
+            <section id="s_ts_home_wrapper">
+                <div class="container-xxl s_ts_home_container">
+                    <h3>Testimonials &amp; Trusted by</h3>
+                    <div class="d-flex align-items-center justify-content-center s_ts_item s_ts_home_item">
+                        <t t-foreach="datas" t-as="data">
+                            <div t-att-class="'s_ts_home_card_wrapper ' + ('active' if data['index'] == 2 else '')" t-att-data-index="data['index']">
+                                <div class="s_ts_card">
+                                    <div class="s_ts_card_info">
+                                        <t t-if="data['name'] in ['Jeff - Megamall BC', 'Miko Peter - rt.docca.hu', 'Jared - AP Systems Pty Ltd']">
+                                            <div class="s_ts_card_img">
+                                                <img t-att-src="data['img']" class="s_ts_card_img_xl" />
+                                            </div>
+                                        </t>
+                                        <t t-else="">
+                                            <div class="s_ts_card_img">
+                                                <img t-att-src="data['img']" />
+                                            </div>
+                                        </t>
+                                        <div>
+                                            <i class="fa fa-star s_ts_star_active"></i>
+                                            <i class="fa fa-star s_ts_star_active"></i>
+                                            <i class="fa fa-star s_ts_star_active"></i>
+                                            <i class="fa fa-star s_ts_star_active"></i>
+                                            <i class="fa fa-star s_ts_star_active"></i>
+                                        </div>
+                                    </div>
+                                    <p class="testimonial_text" t-att-data-testimonial="data['testimonial']"><t t-esc="data['testimonial']"/></p>
+                                    <span><t t-esc="data['name']"/> <img t-att-src="data['flag']" class="testimonial-img"/></span>
+                                </div>
+                            </div>
+                        </t>
+                        <div class="s_chevron_testimonial s_chevron_left" id="s_ts_chev_left"><i class="fa fa-chevron-left"></i></div>
+                        <div class="s_chevron_testimonial s_chevron_right" id="s_ts_chev_right"><i class="fa fa-chevron-right"></i></div>
+                    </div>
+                </div>
+            </section>
+        </template>
+
+        <template id="sgeede_website.dropdown_link">
+            <t t-set="countryCode" t-value="code if code and code == 'id' else 'sg'"/>
+            <div class="s_dropdown_container mx-4 my-auto">
+                <span>Service</span>
+                <i class="fa fa-chevron-down s_chevron_down" ></i>
+                <div class='s_dropdown'>
+                    <span class="s_dropdown_item"><a t-attf-href="/#{countryCode}/page/erp-software">ERP Software</a></span>
+                    <span class="s_dropdown_item"><a t-attf-href="/#{countryCode}/page/ec-software">eCommerce Connect</a></span>
+                    <span class="s_dropdown_item"><a t-attf-href="/#{countryCode}/page/manufacture">MRP Software</a></span>  
+                    <span class="s_dropdown_item"><a t-attf-href="/#{countryCode}/page/odoo">Odoo Solution</a></span>
+                </div>
+            </div>
+            <div class="s_dropdown_mobile_container">
+                <span>Service <i class="fa fa-chevron-down s_chevron_down" ></i></span>
+                <div class='s_mobile_dropdown'>
+                    <span class="navbar-item"><a t-attf-href="/#{countryCode}/page/erp-software">ERP Software</a></span>
+                    <span class="navbar-item"><a t-attf-href="/#{countryCode}/page/ec-software">eCommerce Connect</a></span>
+                    <span class="navbar-item"><a t-attf-href="/#{countryCode}/page/manufacture">MRP Software</a></span>  
+                    <span class="navbar-item"><a t-attf-href="/#{countryCode}/page/odoo">Odoo Solution</a></span>
+                </div>
+            </div>
+        </template>
+
+        <template id="sgeede_website.country_dropdown_link">
+            <div class="s_dropdown_country_container mx-4 my-auto">
+                <img src="/sgeede_website/static/src/img/globe.svg" alt="Globe" class="globe-icon"/>
+                <span><t t-esc="'SG' if code == 'sg' else 'ID'"/></span>
+                <div class='s_dropdown s_dropdown_country'>
+                    <span class="s_dropdown_item"><a href="/id">Indonesia</a></span>
+                    <span class="s_dropdown_item"><a href="/sg">Singapore</a></span>
+                </div>
+                <div class='s_dropdown_mobile_country hidden'>
+                    <span class="s_dropdown_item"><a href="/id">Indonesia</a></span>
+                    <span class="s_dropdown_item"><a href="/sg">Singapore</a></span>
+                </div>
+            </div>
+        </template>
+
+        <template id="sgeede_website.maps">
+            <section class="s_map" data-map-type="m" data-map-zoom="12" data-snippet="s_map" data-map-address="Indonesia" data-name="Map">
+                <div class="map_container o_not_editable map_custom_container">
+                    <div class="css_non_editable_mode_hidden">
+                        <div class="missing_option_warning alert alert-info rounded-0 fade show d-none d-print-none o_default_snippet_text">
+                            An address must be specified for a map to be embedded
+                        </div>
+                    </div>
+                    <iframe class="s_map_embedded o_not_editable" src="https://maps.google.com/maps?q=250%20Executive%20Park%20Blvd%2C%20Suite%203400%20San%20Francisco%20California%20(US)%20United%20States&amp;t=m&amp;z=12&amp;ie=UTF8&amp;iwloc=&amp;output=embed" width="100%" height="100%" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+                    <div class="s_map_color_filter"></div>
+                </div>
+            </section>
+        </template>
+
+        <template id="sgeede_website.chat_whatsapp" name="SGEEDE Chat Whatsapp">
+            <div class="sg-whatsapp-wrapper">
+                <div class="sg-whatsapp-box">
+                    <div class="heading">
+                        <button class="btn-close" type="button"><i class="fa fa-angle-left"></i></button>
+                        <div class="avatar">
+                            <img src="/sgeede_website/static/src/img/SGEEDE-fillout.png" alt="SGEEDE" class="sg-icon"/>
+                        </div>
+                        <div class="name">SGEEDE</div>
+                    </div>
+                    <div class="chatbox">
+                        <div class="welcome-text">
+                            <span class="greeting"></span>, welcome to <strong>sgeede.com</strong> is there anything we can help you with? 
+                            <div class="notice">
+                                <span class="time"></span>
+                                <img src="/sgeede_website/static/src/img/whatsapp-box/doublecheck.svg" alt="SGEEDE" class="sg-icon"/>
+                            </div>
+                        </div>
+                    </div>
+                    <form class="whatsapp-form" action="" data-phone="6281991686103">
+                        <input name="wa_message" type="text" class="form-control" placeholder="Reply to SGEEDE" autocomplete="off"/>
+                        <button class="btn btn-send" type="submit">
+                            <img src="/sgeede_website/static/src/img/whatsapp-box/send.svg" alt="SGEEDE" class="sg-icon"/>
+                        </button>
+                    </form>
+                </div>
+
+                <a class="sg-btn-whatsapp">How can we help you? 
+                    <div class="sg-icon"/>
+                </a>
+            </div>
+        </template>
+
+        <template id="website_knowledge.layout" name="Knowledge Public Layout" inherit_id="web.frontend_layout" primary="True">
+            <xpath expr="//div[@id='wrapwrap']" position="before">
+                <t t-set="no_header" t-value="True"/>
+                <t t-set="no_footer" t-value="True"/>
+                <t t-set="no_livechat" t-value="True"/>
+            </xpath>
+        </template>
+
+        <template id="article_view_public" inherit_id="website_knowledge.article_view_public">
+            <xpath expr="//div[hasclass('o_knowledge_public_virality')]" position="before">
+                <div class="d-flex align-items-center p-3">
+                    <span><strong>Credited by</strong> : <t t-out="article.create_uid.name"/></span>
+                </div>
+            </xpath>
+        </template>
+    </data>
+</odoo>

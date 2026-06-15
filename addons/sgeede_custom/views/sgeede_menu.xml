@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <menuitem
+            id="group_menu_account_report_root"
+            name="SGEEDE Group"
+            web_icon="sgeede_custom,static/description/icon.png"
+            groups="sgeede_custom.group_sgeede_account_report"
+            sequence="40">
+            <menuitem id="sgeede_account_report_menu" name="Data Reporting" sequence="6">
+                <menuitem id="menu_action_sgeede_data_profit_and_loss" name="Profit &amp; Loss Data" action="action_sgeede_profit_and_loss_data_report"/>
+                <menuitem id="menu_action_sgeede_data_balance_sheet" name="Balance Sheet Data" action="action_sgeede_balance_sheet_data_report"/>
+                <menuitem id="menu_action_sgeede_server_api_log" name="API Logs" action="action_sgeede_server_api_log"/>
+                <menuitem id="action_manual_sync_report_menu" name="Manual Sync" sequence="15">
+                    <menuitem id="menu_action_manual_sync_profit_and_loss" name="Sync Profit &amp; Loss" action="action_sgeede_account_report_manual"/>
+                    <menuitem id="menu_action_manual_sync_balance_sheet" name="Sync Balance Sheet" action="action_sgeede_account_report_manual"/>
+                </menuitem>
+            </menuitem>
+            <menuitem
+                id="menu_action_sgeede_sync_profit_and_loss_report"
+                name="Group Profit &amp; Loss"
+                action="sgeede_custom.action_sgeede_sync_account_report"
+                sequence="60"/>
+            <menuitem
+                id="menu_action_sgeede_sync_balance_sheet_report"
+                name="Group Balance Sheet"
+                action="sgeede_custom.action_sgeede_sync_balance_sheet_report"
+                sequence="60"/>
+        </menuitem>
+    </data>
+</odoo>

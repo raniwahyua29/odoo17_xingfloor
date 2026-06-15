@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_purchase_order_form" model="ir.ui.view">
+        <field name="name">xf.purchase.order.form</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group//group//field[@name='currency_id']" position="after">
+                <field name="sale_ids" widget="many2many_tags" force_save="1" invisible="1"/>
+                <field name="is_lh_order" widget="boolean_toggle" readonly="state in ['purchase','done']" groups="xingfloor_custom.xf_group_living_hut_administrator"/>
+            </xpath>
+            <xpath expr="//group//group//field[@name='date_order']" position="before">
+                <field name="create_date" string="Create Date"></field>
+            </xpath>
+            <xpath expr="//field[@name='order_line']//tree//field[@name='name']" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']//tree//field[@name='product_qty']" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']//tree//field[@name='price_unit']" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']//tree//field[@name='price_subtotal']" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']//tree//field[@name='product_qty']" position="attributes">
+                <attribute name="sum">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']//tree//field[@name='name']" position="after">
+                <field name="analytic_account_id" optional="show" options="{'no_open':True,'no_create': True}" readonly="state in ['purchase','done']"/>
+            </xpath>
+            <page name="purchase_delivery_invoice" position="after">
+                <page string="Notes" name="notes">
+                    <field name="internal_note_display" nolabel="1" placeholder="Internal notes"/>
+                </page>
+            </page>
+            <xpath expr="//field[@name='fiscal_position_id']" position="after">
+                    <label string="Fax" for="number"/>
+                    <field name="number" nolabel="1"/>
+            </xpath>
+            <xpath expr="//field[@name='picking_type_id']" position="after">
+                <field name="shipping_to" readonly="state in ['purchase','done']"/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_status']" position="attributes">
+                <attribute name="readonly">0</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="xf_purchase_order_kpis_tree_inherit" model="ir.ui.view">
+        <field name="name">xf.purchase.order.inherit.purchase.order.tree</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_kpis_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree//field[@name='company_id'][1]" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+            <xpath expr="//tree//field[@name='invoice_status']" position="after">
+                <field name="company_id" readonly="1" options="{'no_create': True}" groups="base.group_multi_company" optional="show"></field>
+            </xpath>
+            <xpath expr="//tree//field[@name='name']" position="before">
+                <field name="date_approve" optional="show" />
+            </xpath>
+            <xpath expr="//tree//field[@name='partner_id']" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <xpath expr="//tree//field[@name='partner_id']" position="after">
+                <field name="origin" position="move" />
+                <field name="amount_total" position="move" />
+                <field name="date_order" position="move" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

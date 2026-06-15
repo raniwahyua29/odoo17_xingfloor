@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="sgeede_res_partner_form_view_inherit" model="ir.ui.view">
+            <field name="name">sgeede.res.partner.form.view.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page[@name='internal_notes']" position="after">
+                    <page name="customer_discount_setting" string="Discount Setting">
+                        <group>
+                            <group>
+                                <field name="is_apply_discount"/>
+                                <field name="discount_type" invisible="is_apply_discount == False" required="is_apply_discount == True"/>
+                                <label for="discount_percentage" invisible="discount_type == 'fixed' or is_apply_discount == False"/>
+                                <div name="discount_percentage" class="d-flex" invisible="discount_type == 'fixed' or is_apply_discount == False">
+                                    <field name="discount_percentage"/>
+                                    <span>%</span>
+                                </div>
+                                <field name="discount_amount" widget="monetary" invisible="discount_type == 'percentage' or is_apply_discount == False"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

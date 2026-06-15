@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Aging report xlsx -->
+    <record id="xf_aging_report_xlsx_action" model="ir.actions.report">
+       <field name="name">Aging Report</field>
+       <field name="model">xf.generate.aging.report.wizard</field>
+       <field name="report_type">xlsx</field>
+       <field name="report_name">xingfloor_custom.xf_aging_report_xlsx</field>
+       <field name="report_file">xingfloor_custom.xf_aging_report_xlsx</field>
+       <field name="print_report_name">'Aging Report'</field>
+    </record>
+
+    <!-- SOA report xlsx -->
+    <record id="xf_soa_report_xlsx_action" model="ir.actions.report">
+      <field name="name">SOA Report</field>
+      <field name="model">xf.generate.soa.report.wizard</field>
+      <field name="report_type">xlsx</field>
+      <field name="report_name">xingfloor_custom.xf_soa_report_xlsx</field>
+      <field name="report_file">xingfloor_custom.xf_soa_report_xlsx</field>
+      <field name="print_report_name">'SOA Report'</field>
+   </record>
+
+    <!-- SOA report pdf -->
+    <record id="os_soa_pdf_report_action" model="ir.actions.report">
+        <field name="name">SOA Report</field>
+        <field name="model">xf.generate.soa.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">xingfloor_custom.xf_soa_pdf_report</field>
+        <field name="report_file">xingfloor_custom.xf_soa_pdf_report</field>
+        <field name="binding_model_id" ref="xingfloor_custom.model_xf_generate_soa_report_wizard"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="xingfloor_custom.xf_soa_report_paperformat_landscape" />
+        <field name="print_report_name">'SOA Report'</field>
+    </record>
+
+    <record id="os_partner_soa_pdf_report_action" model="ir.actions.report">
+        <field name="name">Partner SOA Report</field>
+        <field name="model">xf.generate.soa.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">xingfloor_custom.xf_partner_soa_pdf_report</field>
+        <field name="report_file">xingfloor_custom.xf_partner_soa_pdf_report</field>
+        <field name="binding_model_id" ref="xingfloor_custom.model_xf_generate_soa_report_wizard"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="xingfloor_custom.xf_partner_soa_report_paperformat_landscape" />
+        <field name="print_report_name">'SOA Report'</field>
+    </record>
+
+    <!-- Outstanding Balance Report -->
+    <record id="os_outstanding_balance_pdf_report_action" model="ir.actions.report">
+        <field name="name">Outstanding Balance Report</field>
+        <field name="model">xf.generate.outstanding.balance.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">xingfloor_custom.xf_outstanding_balance_pdf_report</field>
+        <field name="report_file">xingfloor_custom.xf_outstanding_balance_pdf_report</field>
+        <field name="binding_model_id" ref="xingfloor_custom.model_xf_generate_outstanding_balance_report_wizard"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="xingfloor_custom.xf_outstanding_balance_report_paperformat_landscape" />
+        <field name="print_report_name">'Outstanding Balance Report'</field>
+    </record>
+
+    <record id="xf_outstanding_balance_report_xlsx_action" model="ir.actions.report">
+       <field name="name">Outstanding Balance Report</field>
+       <field name="model">xf.generate.outstanding.balance.report.wizard</field>
+       <field name="report_type">xlsx</field>
+       <field name="report_name">xingfloor_custom.xf_outstanding_balance_report_xlsx</field>
+       <field name="report_file">xingfloor_custom.xf_outstanding_balance_report_xlsx</field>
+       <field name="print_report_name">'Outstanding Balance Report'</field>
+    </record>
+
+    <!-- Penalty report xlsx -->
+    <record id="xf_penalty_report_xlsx_action" model="ir.actions.report">
+       <field name="name">Penalty Report</field>
+       <field name="model">xf.penalty.report.wizard</field>
+       <field name="report_type">xlsx</field>
+       <field name="report_name">xingfloor_custom.xf_penalty_report_xlsx</field>
+       <field name="report_file">xingfloor_custom.xf_penalty_report_xlsx</field>
+       <field name="print_report_name">'Penalty Report'</field>
+    </record>
+
+   <!-- Subcon report xlsx -->
+   <record id="xf_subcon_report_xlsx_action" model="ir.actions.report">
+      <field name="name">Subcon Report</field>
+      <field name="model">xf.generate.subcon.report.wizard</field>
+      <field name="report_type">xlsx</field>
+      <field name="report_name">xingfloor_custom.xf_subcon_report_xlsx</field>
+      <field name="report_file">xingfloor_custom.xf_subcon_report_xlsx</field>
+      <field name="print_report_name">'Subcon Report'</field>
+   </record>
+
+   <!-- Sales team report xlsx -->
+   <record id="xf_sales_team_report_xlsx_action" model="ir.actions.report">
+      <field name="name">Sales Team Report</field>
+      <field name="model">xf.generate.sales.team.report.wizard</field>
+      <field name="report_type">xlsx</field>
+      <field name="report_name">xingfloor_custom.xf_sales_team_report_xlsx</field>
+      <field name="report_file">xingfloor_custom.xf_sales_team_report_xlsx</field>
+      <field name="print_report_name">'Sales Team Report'</field>
+   </record>
+
+   <!-- Site Survey Report -->
+   <record id="action_report_site_survey" model="ir.actions.report">
+        <field name="name">Site Survey</field>
+        <field name="model">xf.site.survey</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">xingfloor_custom.report_site_survey</field>
+        <field name="report_file">xingfloor_custom.report_site_survey</field>
+        <field name="print_report_name">'Site Survey - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_xf_site_survey"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="xingfloor_custom.xf_custom_report_site_survey_a4" />
+    </record>
+
+   <!-- WO report xlsx -->
+   <record id="xf_wo_report_xlsx_action" model="ir.actions.report">
+      <field name="name">Installer Used Qty Report</field>
+      <field name="model">xf.generate.wo.report.wizard</field>
+      <field name="report_type">xlsx</field>
+      <field name="report_name">xingfloor_custom.xf_wo_report_xlsx</field>
+      <field name="report_file">xingfloor_custom.xf_wo_report_xlsx</field>
+      <field name="print_report_name">'Installer Used Qty Report'</field>
+   </record>
+
+   <!-- Touch Up Order report xlsx -->
+   <record id="xf_touch_up_order_report_xlsx_action" model="ir.actions.report">
+      <field name="name">Touch Up Order Report</field>
+      <field name="model">xf.generate.touch.up.order.report.wizard</field>
+      <field name="report_type">xlsx</field>
+      <field name="report_name">xingfloor_custom.xf_touch_up_order_report_xlsx</field>
+      <field name="report_file">xingfloor_custom.xf_touch_up_order_report_xlsx</field>
+      <field name="print_report_name">'Touch Up Order Report'</field>
+   </record>
+
+   <record id="purchase.action_report_purchase_order" model="ir.actions.report">
+         <field name="report_name">xingfloor_custom.report_purchase_order_document</field>
+         <field name="report_file">xingfloor_custom.report_purchase</field>
+         <field name="print_report_name">'PO - %s' % (object.name)</field>
+   </record>
+
+   <record id="action_report_commission_summary" model="ir.actions.report">
+      <field name="name">Commission Summary</field>
+      <field name="model">xf.generate.commission.report.wizard</field>
+      <field name="report_name">xingfloor_custom.report_commission_summary</field>
+      <field name="report_file">xingfloor_custom.report_commission_summary</field>
+      <field name="report_type">qweb-pdf</field>
+      <field name="binding_model_id" eval="False"/>
+      <field name="print_report_name">
+      "Commission Report - %s (%s to %s)" % (
+         dict(object._fields['commission_type'].selection).get(object.commission_type, ''),
+         object.start_date and object.start_date.strftime('%d-%m-%Y') or '',
+         object.end_date and object.end_date.strftime('%d-%m-%Y') or ''
+      )
+      </field>
+   </record>
+
+
+
+    <record id="xf_invoice_report_xlsx_action" model="ir.actions.report">
+        <field name="name">Invoices (Excel)</field>
+        <field name="model">account.move</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">xingfloor_custom.xf_invoice_report_xlsx</field>
+        <field name="report_file">xingfloor_custom.xf_invoice_report_xlsx</field>
+        <field name="print_report_name">'Invoice - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

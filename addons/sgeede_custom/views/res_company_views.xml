@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="res_company_form_view_inherit_custom" model="ir.ui.view">
+            <field name="name">res.company.form.inherit.custom</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='default_discount_account']" position="after">
+                    <field name="url_data"/>
+                    <field name="database_name"/>
+                    <field name="username_key"/>
+                    <field name="password_key"/>
+                </xpath>
+
+                <xpath expr="//page[@name='branches']" position="after">
+                    <page string="HR Settings">
+                        <group>
+                            <group>
+                                <field name="contract_document"/>
+                                <field name="contract_sequence"/>
+                                <field name="project_document"/>
+                                <field name="emails_reminder" placeholder="list of emails e.g. example@gmail.com,example@sgeede.com"/>
+                            </group>
+                        </group>
+                    </page>
+
+                    <page string="Server Settings">
+                        <field name="sgeede_server_ids">
+                            <tree editable="bottom">
+                                <field name="name"/>
+                                <field name="base_url"/>
+                                <field name="database_name"/>
+                                <field name="username_key" password="true"/>
+                                <field name="password_key" password="true"/>
+                                <field name="apply_lock_date"/>
+                                <field name="apply_profit_and_loss"/>
+                                <field name="apply_balance_sheet"/>
+                                <field name="version"/>
+                                <field name="sync_company_id" optional="hide"/>
+                            </tree>
+                        </field>
+                    </page>
+
+                    <page string="AWS Settings">
+                        <group>
+                            <group>
+                                <field name="aws_region_name"/>
+                                <field name="aws_access_key_id"/>
+                                <field name="aws_secret_access_key"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

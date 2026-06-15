@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_view_reason_list_master_tree" model="ir.ui.view">
+        <field name="name">xf.reason.list.master.tree</field>
+        <field name="model">xf.reason.list.master</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom" edit="1" delete="1" create="1">
+                <field name="name" required="1"></field>
+                <field name="is_other_reason" widget="boolean_toggle"></field>
+                <field name="is_default" widget="boolean_toggle"></field>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_xf_reason_list_master" model="ir.actions.act_window">
+        <field name="name">Reason List</field>
+        <field name="res_model">xf.reason.list.master</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create New Reason List</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,928 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="xf_external_layout_standart_inherit" inherit_id="web.external_layout_standard">
+        <xpath expr="//div[@t-att-style='report_header_style']" position="replace">
+            <t t-foreach="docs" t-as="doc">
+                <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
+                    <!-- <t t-if="doc._name == 'sale.order' or (doc._name == 'account.move' and doc.move_type in ['in_invoice', 'out_invoice'])"> -->
+                        <t t-set="doc_type" t-value="''"/>
+                        <t t-if="doc._name == 'sale.order'">
+                            <t t-set="doc_type"
+                            t-value="'PRO-FORMA Invoice' if doc._context.get('proforma') else ('Repair Order' if doc.is_repair_order == True else ('Confirmation Order' if doc.state == 'sale' else 'Quotation'))"/>
+                        </t>
+                        <t t-elif="doc._name == 'account.move'">
+                            <t t-set="is_rental_report" t-value="print_rental_deposit"/>
+                            
+                            <t t-set="doc_type" t-value="{
+                                'out_invoice': 'Invoice' if is_rental_report else 'Tax Invoice',
+                                'in_invoice': 'Bill', 
+                                'out_refund': 'Credit Note',
+                                'in_refund': 'Debit Note',
+                                'entry': 'Journal Entry'
+                            }.get(doc.move_type, '')"/>
+                        </t>
+                        <t t-elif="doc._name == 'stock.picking'">
+                            <t t-set="picking_code" t-value="'RET' if doc.picking_type_id.sequence_code == 'RET' else doc.picking_type_code"/>
+                            <t t-set="doc_type" t-value="{
+                                'internal': 'Internal Transfer',
+                                'outgoing': 'Delivery Order',
+                                'RET': 'Return Customer',
+                                'incoming': 'Goods Receipt Note',
+                            }.get(picking_code, '')"/>
+                        </t>
+                        <t t-elif="doc._name == 'account.payment'">
+                            <t t-set="doc_type" t-value="'Payment Receipt'"/>
+                        </t>
+                        <t t-elif="doc._name == 'project.task'">
+                            <t t-set="doc_type" t-value="'Work Order' if doc.project_task_type == 'installation' else ''"/>
+                        </t>
+                        <t t-elif="doc._name == 'purchase.order'">
+                            <t t-set="doc_type" t-value="'Purchase Order' if doc.state in ['purchase', 'done'] else 'Request for Quotation'"/>
+                        </t>
+                        <t t-elif="doc._name == 'xf.generate.commission.report.wizard'">
+                            <t t-if="doc.is_quarter and doc.commission_type == 'salesperson'">
+                                <t t-set="doc_type" t-value="'Quarterly Commission Salesperson'"/>
+                            </t>
+                            <t t-else="">
+                                <t t-set="doc_type"
+                                t-value="'Commission %s' % (dict(doc._fields['commission_type'].selection).get(doc.commission_type, '').title())"/>
+                            </t>
+                        </t>
+
+
+                        <div class="row pb-4">
+                            <t t-if="doc.company_id and doc.company_id.xf_report_header_logo">
+                                    <table width="100%" style="border: 0px solid white; margin: auto;">
+                                        <tr>
+                                            <td>
+                                                <t t-if="doc_type == 'Bill' or print_report_supplier">
+                                                    <div style="font-size: 2.1em;">
+                                                        <t t-if="">
+                                                            Purchase Invoice
+                                                        </t>
+                                                        <t else="">
+                                                            <t t-esc="doc_type" />
+                                                        </t>
+                                                    </div>
+                                                </t>
+                                                <t t-else="">
+                                                    <div class="document_type" style="font-size: 2.1em;">
+                                                        <t t-esc="doc_type" />
+                                                    </div>
+                                                    <br/>
+                                                    <div style="font-size: 1.1em;">
+                                                        <t t-if="doc._name != 'xf.generate.commission.report.wizard'">No.</t> <t t-esc="doc.name"/>
+                                                    </div>
+                                                </t>
+
+                                            </td>
+
+                                            <t t-set="header_company" t-value="doc.company_id"/>
+
+                                            <t t-if="doc._name == 'sale.order' and doc.is_lh_order">
+                                                <t t-set="header_company" t-value="env['res.company'].browse(4)"/>
+                                            </t>
+
+                                            <td class="d-flex justify-content-end" style="padding-right: .5em;">
+
+                                                <t t-set="header_company" t-value="doc.company_id"/>
+
+                                                <t t-if="doc._name == 'sale.order' and doc.is_lh_order">
+                                                    <t t-set="header_company" t-value="env['res.company'].browse(4)"/>
+                                                </t>
+
+                                                <img 
+                                                    t-attf-src="data:image/*;base64,{{header_company.xf_report_header_logo}}" 
+                                                    t-att-alt="header_company.name"
+                                                    t-attf-style="display: inline-block; 
+                                                                width: auto;
+                                                                height: {{95 if header_company.id == 1 else 55}}px;
+                                                                margin-top: {{0 if header_company.id == 1 else 10}}px;"
+                                                />
+                                            </td>
+
+                                        </tr>
+                                    </table>
+                            </t>
+                        </div>
+                    
+                    <div style="border-bottom: 1px solid black;"/>
+                    
+                    <div t-if="doc_type == 'Bill' or print_report_supplier" style="font-size:12px; margin-top:10px;">
+
+                        <table class="header-table" style="width:100%; border-collapse:collapse; border: 0px solid white;">
+
+                            <!-- ROW 1 -->
+                            <tr>
+                                <td style="font-weight:900;">Supplier</td><td>:</td>
+                                <td style="padding-left:6px;">
+                                    <t t-if="o.partner_id.parent_id and o.partner_id.parent_id.name">
+                                        <span t-field="o.partner_id.parent_id.name"/>
+                                    </t>
+                                    <t t-else=""><span t-field="o.partner_id.name"/></t>
+                                </td>
+
+                                <td style="font-weight:900;">No.</td><td>:</td>
+                                <td style="padding-left:6px;"><span t-field="o.name"/></td>
+                            </tr>
+
+                            <!-- ROW 2 -->
+                            <tr>
+                                <td style="font-weight:900;">Address</td><td>:</td>
+                                <td style="padding-left:6px;">
+                                    <t t-if="o.partner_id.parent_id">
+                                        <t t-if="o.partner_id.parent_id.street"><span t-field="o.partner_id.parent_id.street"/></t>
+                                        <t t-if="o.partner_id.parent_id.street2"> <span t-field="o.partner_id.parent_id.street2"/></t>
+                                        <t t-if="o.partner_id.parent_id.zip"> <span t-field="o.partner_id.parent_id.zip"/></t>
+                                        <t t-if="o.partner_id.parent_id.country_id"> <span t-field="o.partner_id.parent_id.country_id.name"/></t>
+                                    </t>
+                                    <t t-else="">
+                                        <t t-if="o.partner_id.street"><span t-field="o.partner_id.street"/></t>
+                                        <t t-if="o.partner_id.street2"> <span t-field="o.partner_id.street2"/></t>
+                                        <t t-if="o.partner_id.zip"> <span t-field="o.partner_id.zip"/></t>
+                                        <t t-if="o.partner_id.country_id"> <span t-field="o.partner_id.country_id.name"/></t>
+                                    </t>
+                                </td>
+
+                                <td style="font-weight:900;">Invoice Date</td><td>:</td>
+                                <td style="padding-left:6px;"><span t-field="o.invoice_date"/></td>
+                            </tr>
+
+                            <!-- ROW 3 -->
+                            <tr>
+                                <td style="font-weight:900;">Attention</td><td>:</td>
+                                <td style="padding-left:6px;"><span t-field="o.attention" t-if="o.attention"/> <t t-else="">-</t></td>
+
+                                <td style="font-weight:900;">Supplier Invoice</td><td>:</td>
+                                <td style="padding-left:6px;"><span t-field="o.supplier_invoice" t-if="o.supplier_invoice"/> <t t-else="">-</t></td>
+                            </tr>
+
+                            <!-- ROW 4 -->
+                            <tr>
+                                <td style="font-weight:900;">Mobile Number</td><td>:</td>
+                                <td style="padding-left:6px;"><span t-field="o.partner_id.phone" t-if="o.partner_id.phone"/> <t t-else="">-</t></td>
+
+                                <td style="font-weight:900;">Reference No.</td><td>:</td>
+                                <td style="padding-left:6px;"><span t-field="o.reference_no" t-if="o.reference_no"/> <t t-else="">-</t></td>
+                            </tr>
+
+                            <!-- ROW 5 -->
+                            <tr>
+                                <td style="font-weight:900;">Deliveries</td><td>:</td>
+                                <td style="padding-left:6px;"><span t-field="o.delivery_orders" t-if="o.delivery_orders"/> <t t-else="">-</t></td>
+
+                                <td style="font-weight:900;">PO</td><td>:</td>
+                                <td style="padding-left:6px;">
+                                    <t t-if="po">No. <span t-esc="po.name"/></t>
+                                    <t t-else="">-</t>
+                                </td>
+                            </tr>
+
+                            <!-- ROW 6 -->
+                            <tr>
+                                <td style="font-weight:900;">Currency</td><td>:</td>
+                                <td style="padding-left:6px;"><span t-field="o.currency_id.name" t-if="o.currency_id"/> <t t-else="">-</t></td>
+
+                                <td style="font-weight:900;">GRN</td><td>:</td>
+                                <td style="padding-left:6px;">
+                                    <t t-if="po.picking_ids">
+                                        No. <span t-esc="', '.join(po.picking_ids.mapped('name'))"/>
+                                    </t>
+                                    <t t-else="">-</t>
+                                </td>
+                            </tr>
+
+                            <!-- ROW 7 -->
+                            <tr>
+                                <td style="font-weight:900;">Exchange Rate</td><td>:</td>
+                                <td style="padding-left:6px;">
+                                    <t t-if="o.currency_id and o.company_currency_id">
+                                        <span t-esc="o.currency_id.name"/> →
+                                        <span t-esc="o.company_currency_id.name"/> :
+                                        <span t-esc="rate"/>
+                                    </t>
+                                    <t t-else="">-</t>
+                                </td>
+
+                                <td style="font-weight:900;">Payment Terms</td><td>:</td>
+                                <td style="padding-left:6px;">
+                                    <span t-field="o.invoice_payment_term_id" t-if="o.invoice_payment_term_id"/>
+                                    <t t-else="">-</t>
+                                </td>
+                            </tr>
+
+                            <!-- ROW 7 -->
+                            <tr>
+                                <td style="font-weight:900;"></td><td></td>
+                                <td style="padding-left:6px;">
+                                </td>
+
+                                <td style="font-weight:900;">Page</td><td>:</td>
+                                <td style="padding-left:6px;"><span class="page"/> / <span class="topage"/></td>
+                            </tr>
+
+                        </table>
+                    </div>
+
+                    <div t-if="doc_type == 'Bill' or print_report_supplier" style="border-top: 1px solid black; margin-top: 20px; margin-bottom: 5px;"/>
+
+                </div>
+            </t>
+        </xpath>
+
+        <xpath expr="//div[@class='text-center']" position="replace">
+            <!-- <t t-if="doc._name == 'sale.order' or (doc._name == 'account.move' and doc.move_type in ['in_invoice', 'out_invoice'])"> -->
+                <div style="border-top: 1px solid black" class="pt-3 pb-2"></div>
+                <div class="row w-100 d-flex justify-content-between align-items-center position-relative">
+                    <div class="company_detail col-6">
+                        <table style="border: 0px solid white;">
+                            <tr>
+                                <td class="py-1" colspan="3" style="font-size: 14px;">
+                                    <t t-out="o.company_id.xf_report_footer_name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="pt-1 pb-2" colspan="3" style="font-size: 14px;">
+                                    <t t-esc="doc.company_id.street"/>
+        , 
+                                    <t t-esc="doc.company_id.street2"/>
+        .
+                                </td>
+                            </tr>
+                            <tr style="font-size: 14px">
+                                <td class="py-1">
+                                    Phone
+                                </td>
+                                <td class="py-1 px-1">:</td>
+                                <td class="py-1">
+                                    <t t-esc="doc.company_id.phone"/>
+                                </td>
+                            </tr>
+                            <!-- <tr style="font-size: 14px">
+                                <td class="py-1">
+                                    Fax
+                                </td>
+                                <td class="py-1 px-1">:</td>
+                                <td class="py-1">
+                                    <t t-esc="doc.company_id.fax"/>
+                                </td>
+                            </tr> -->
+                            <tr style="font-size: 14px">
+                                <td class="py-1">
+                                    E-mail
+                                </td>
+                                <td class="py-1 px-1">:</td>
+                                <td class="py-1">
+                                    <t t-esc="doc.company_id.email"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="social_media col-5 position-absolute" style="right: -1em; top: 0%;">
+                        <table style="border: 1px solid white">
+                            <tr style="font-size: 14px">
+                                <td class="py-1 px-2">
+                                    <a t-attf-href="https://www.facebook.com/XingFloors/" target="_blank" style="color: black;" class="d-flex align-items-center justify-content-center">
+                                        <div>
+                                            <i class="fa fa-facebook-square px-2" style="color: #1877F2; font-size: 20px;"/>
+                                        </div>
+                                        <span class="pb-1">
+                                            <t t-esc="doc.company_id.social_facebook"/>
+                                        </span>
+                                    </a>
+                                </td>
+                                <td class="py-1 px-2">
+                                    <a t-attf-href="https://www.instagram.com/xingfloors/" target="_blank" style="color: black;" class="d-flex align-items-center justify-content-center">
+                                        <div>
+                                            <i class="fa fa-instagram px-2" style="color: #E1306C; font-size: 20px;"/>
+                                        </div>
+                                        <span class="pb-1">
+                                            <t t-esc="doc.company_id.social_instagram"/>
+                                        </span>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr style="font-size: 14px">
+                                <td class="py-1 px-2">
+                                    <a t-attf-href="https://youtu.be/0Yyol8CSnCg" target="_blank" style="color: black;" class="d-flex align-items-center justify-content-center">
+                                        <div>
+                                            <i class="fa fa-youtube-play px-2" style="color: #FF0000; font-size: 20px;"></i>
+                                        </div>
+                                        <span class="pb-1">
+                                            <t t-esc= "doc.company_id.social_youtube"/>
+                                        </span>
+                                    </a>
+                                </td>
+                                <td class="py-1 px-2">
+                                    <a t-attf-href="https://wa.me/6596529079" target="_blank" style="color: black;" class="d-flex align-items-center justify-content-center">
+                                        <div>
+                                            <i class="fa fa-whatsapp px-2" style="color: #25D366; font-size: 20px;"></i>
+                                        </div>
+                                        <span class="pb-1">
+                                            <t t-esc= "doc.company_id.mobile"/>
+                                        </span>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr style="font-size: 14px;">
+                                <td class="py-1 px-2">
+                                    <a t-attf-href="https://www.xingfloors.sg/" target="_blank" style="color: black;" class="d-flex align-items-center justify-content-center">
+                                        <div>
+                                            <i class="fa-solid fa-globe px-2" style="color: #1877F2; font-size: 20px;"></i>
+                                        </div>
+                                        <span class="pb-1">
+                                            <t t-esc= "doc.company_id.website"/>
+                                        </span>
+                                    </a>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="w-100 term_and_condition_link pt-3 pb-1 text-center">Terms &amp; Conditions : www.xingfloors.sg/terms</div>
+            <!-- </t> -->
+            <!-- <t t-else="">
+                <div class="text-center">
+                    <div style="border-top: 1px solid black" class="py-2"></div>
+                    <ul class="list-inline">
+                        <div t-field="company.report_footer"/>
+                    </ul>
+                    <div t-if="report_type == 'pdf'" class="text-muted">
+                            Page:
+                        <span class="page"/>
+                            of
+                        <span class="topage"/>
+                    </div>
+                    <div t-if="report_type == 'pdf' and display_name_in_footer" class="text-muted">
+                        <span t-out="o.name">(document name)</span>
+                    </div>
+                </div>
+            </t> -->
+        </xpath>
+</template>
+
+<template id="xf_external_layout_striped" inherit_id="web.external_layout_striped">
+<xpath expr="//div[@t-att-style='report_header_style']" position="replace">
+    <t t-foreach="docs" t-as="doc">
+        <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
+            <!-- <t t-if="doc._name == 'sale.order' or (doc._name == 'account.move' and doc.move_type in ['in_invoice', 'out_invoice'])"> -->
+                <t t-set="doc_type" t-value="''"/>
+                <t t-if="doc._name == 'sale.order'">
+                    <t t-set="doc_type" t-value="'Sales Order' if doc.state == 'sale' else 'Quotation'"/>
+                </t>
+                <t t-elif="doc._name == 'account.move'">
+                    <t t-set="doc_type" t-value="{
+                        'out_invoice': 'Invoice',
+                        'in_invoice': 'Bill', 
+                        'out_refund': 'Credit Note',
+                        'in_refund': 'Debit Note',
+                    }.get(doc.move_type, '')"/>
+                </t>
+                <t t-elif="doc._name == 'stock.picking'">
+                    <t t-set="picking_code" t-value="'RET' if doc.picking_type_id.sequence_code == 'RET' else doc.picking_type_code"/>
+                    <t t-set="doc_type" t-value="{
+                        'internal': 'Internal Transfer',
+                        'outgoing': 'Delivery Order',
+                        'RET': 'Return Customer',
+                        'incoming': 'Goods Receipt Note',
+                    }.get(picking_code, '')"/>
+                </t>
+                <t t-elif="doc._name == 'account.payment'">
+                    <t t-set="doc_type" t-value="'Payment Receipt'"/>
+                </t>
+                <t t-elif="doc._name == 'project.task'">
+                    <t t-set="doc_type" t-value="'Work Order' if doc.project_task_type == 'installation' else ''"/>
+                </t>
+                <t t-elif="doc._name == 'purchase.order'">
+                    <t t-set="doc_type" t-value="'Purchase Order' if doc.state in ['purchase', 'done'] else 'Request for Quotation'"/>
+                </t>
+                <div class="row pb-3">
+                    <t t-if="doc.company_id and doc.company_id.xf_report_header_logo">
+                        <table width="100%" style="border: 0px solid white; margin: auto;">
+                            <tr>
+                                <td style="padding-left: .5em;">
+                                    <div class="document_type" style="font-size: 2.1em;">
+                                        <t t-esc="doc_type"/>
+                                    </div>
+                                    <br/>
+                                    <div style="font-size: 1.1em; padding-left: .25em;">
+                                        <t t-esc="doc.name"></t>
+                                    </div>
+                                </td>
+                                <td class="d-flex justify-content-end" style="padding-right: .5em">
+                                    <img t-attf-src="data:image/*;base64,{{doc.company_id.xf_report_header_logo}}" t-att-alt="company.name" width="110" height="95" style="display: inline-block;" />
+                                </td>
+                            </tr>
+                        </table>
+                    </t>
+                </div>
+            <!-- </t> -->
+            <!-- <t t-else="">
+                <div class="row">
+                            <t t-if="doc.company_id and doc.company_id.xf_report_header and doc.company_id.xf_report_header_logo">
+                                <table width="100%" style="border: 0px solid white;">
+                                    <tr>
+                                        <td width="35%" style="vertical-align: bottom; text-align: right; padding-right: 2rem;">
+                                            <img t-attf-src="data:image/*;base64,{{doc.company_id.xf_report_header_logo}}" t-att-alt="company.name" width="85" height="75"/>
+                                        </td>
+                                        <td width="65%" style="vertical-align: bottom;">
+                                            <img t-attf-src="data:image/*;base64,{{doc.company_id.xf_report_header}}" t-att-alt="company.name" />
+                                        </td>
+                                    </tr>
+                                </table>
+                            </t>
+                        </div>
+                        <div style="padding-top: 0.5rem;"/>
+                        <t t-if="doc.company_id and doc.company_id.xf_report_header and doc.company_id.xf_report_header_logo">
+                            <table width="100%" style="border: 0px solid white;">
+                                <tr>
+                                    <td style="text-align: center; font-size: 14px;">
+                                        <span t-esc="doc.company_id.street"/>
+,
+                                        <span t-esc="doc.company_id.street2"/>
+.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center; font-size: 14px;">
+                                    TEL : <span t-esc="doc.company_id.phone"/>
+ 
+                                    FAX : <span t-esc="doc.company_id.fax"/>
+ 
+                                    E-mail : <span t-esc="doc.company_id.email"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: center; font-size: 14px;">
+                                    CO &amp; GST Reg No : <span t-esc="doc.company_id.vat"/>
+                            </td>
+                        </tr>
+                    </table>
+                </t>
+                <t t-else="">
+
+                </t>
+            </t> -->
+            <div style="border-top: 1px solid black;"/>
+        </div>
+    </t>
+</xpath>
+<xpath expr="//div[@class='text-center']" position="before">
+    <!--terms and conditions-->
+    <t t-if="o and o._name == 'account.move'">
+        <div class="text-muted last-page" t-if="not is_html_empty(o.narration) and o.move_type in ('out_invoice', 'in_invoice')" name="comment">
+            <span t-field="o.narration"/>
+        </div>
+    </t>
+    <t t-if="doc and doc._name == 'sale.order'">
+        <span t-field="doc.note" t-attf-style="#{'text-align:justify;text-justify:inter-word;' if doc.company_id.terms_type != 'html' else ''}" name="order_note" class="last-page"/>
+        <!-- <p t-if="not is_html_empty(doc.payment_term_id.note)">
+                    <span t-field="doc.payment_term_id.note" class="last-page">The payment should also be transmitted with love</span>
+                </p> -->
+
+        <!-- <div class="d-flex last-page" style=" padding: 50px 0 10px 0;">
+    <div class="text-center border-top border-2 border-dark" style="width: 40%;">
+        <strong>Confirmation chop &amp; sign</strong>
+    </div>
+    <div class="text-center border-top border-2 border-dark position-absolute" style="width: 40%; right: 15px;">
+        <strong>FOR XING TEK FLOORING PTE LTD</strong>
+    </div>
+</div> -->
+    </t>
+</xpath>
+<xpath expr="//div[@class='text-center']" position="replace">
+    <!-- <t t-if="doc._name == 'sale.order' or (doc._name == 'account.move' and doc.move_type in ['in_invoice', 'out_invoice'])"> -->
+        <div style="border-top: 1px solid black" class="pt-3 pb-2"></div>
+        <div class="row w-100 d-flex justify-content-between align-items-center position-relative">
+            <div class="company_detail col-6">
+                <table style="border: 0px solid white;">
+                    <tr>
+                        <td class="py-1" colspan="3" style="font-size: 14px;">
+                                    XING TEK FLOORING PTE LTD
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="pt-1 pb-2" colspan="3" style="font-size: 14px;">
+                            <t t-esc="doc.company_id.street"/>
+, 
+                            <t t-esc="doc.company_id.street2"/>
+.
+                        </td>
+                    </tr>
+                    <tr style="font-size: 14px">
+                        <td class="py-1">
+                                    Phone
+                        </td>
+                        <td class="py-1 px-1">:</td>
+                        <td class="py-1">
+                            <t t-esc="doc.company_id.phone"/>
+                        </td>
+                    </tr>
+                    <tr style="font-size: 14px">
+                        <td class="py-1">
+                                    Fax
+                        </td>
+                        <td class="py-1 px-1">:</td>
+                        <td class="py-1">
+                            <t t-esc="doc.company_id.fax"/>
+                        </td>
+                    </tr>
+                    <tr style="font-size: 14px">
+                        <td class="py-1">
+                                    E-mail
+                        </td>
+                        <td class="py-1 px-1">:</td>
+                        <td class="py-1">
+                            <t t-esc="doc.company_id.email"/>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="social_media col-5 position-absolute" style="right: -2em; top: 0%;">
+                <table style="border: 1px solid white">
+                    <tr style="font-size: 14px">
+                        <td class="py-1 px-2">
+                            <a t-attf-href="https://www.facebook.com/XingFloors/" target="_blank" style="color: black;" class="d-flex align-items-center justify-content-center">
+                                <div>
+                                    <i class="fa fa-facebook-square px-2" style="color: #1877F2; font-size: 20px;"/>
+                                </div>
+                                <span class="pb-1">@XingFloors</span>
+                            </a>
+                        </td>
+                        <td class="py-1 px-2">
+                            <a t-attf-href="https://www.instagram.com/xingfloors/" target="_blank" style="color: black;" class="d-flex align-items-center justify-content-center">
+                                <div>
+                                    <i class="fa fa-instagram px-2" style="color: #E1306C; font-size: 20px;"/>
+                                </div>
+                                <span class="pb-1">@xingfloors</span>
+                            </a>
+                        </td>
+                    </tr>
+                    <tr style="font-size: 14px">
+                        <td class="py-1 px-2">
+                            <a t-attf-href="https://youtu.be/0Yyol8CSnCg" target="_blank" style="color: black;" class="d-flex align-items-center justify-content-center">
+                                <div>
+                                    <i class="fa fa-youtube-play px-2" style="color: #FF0000; font-size: 20px;"></i>
+                                </div>
+                                <span class="pb-1">@xingfloors1389</span>
+                            </a>
+                        </td>
+                        <td class="py-1 px-2">
+                            <a t-attf-href="https://wa.me/6596529079" target="_blank" style="color: black;" class="d-flex align-items-center justify-content-center">
+                                <div>
+                                    <i class="fa fa-whatsapp px-2" style="color: #25D366; font-size: 20px;"></i>
+                                </div>
+                                <span class="pb-1">6596529079</span>
+                            </a>
+                        </td>
+                    </tr>
+                    <tr style="font-size: 14px;">
+                        <td class="py-1 px-2">
+                            <a t-attf-href="https://www.xingfloors.sg/" target="_blank" style="color: black;" class="d-flex align-items-center justify-content-center">
+                                <div>
+                                    <i class="fa-solid fa-globe px-2" style="color: #1877F2; font-size: 20px;"></i>
+                                </div>
+                                <span class="pb-1">www.xingfloors.sg</span>
+                            </a>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div class="w-100 term_and_condition_link pt-3 pb-1 text-center">Terms &amp; Conditions : www.xingfloors.sg/terms</div>
+    <!-- </t> -->
+    <!-- <t t-else="">
+        <div class="text-center">
+            <div style="border-top: 1px solid black" class="py-2"></div>
+            <ul class="list-inline">
+                <div t-field="company.report_footer"/>
+            </ul>
+            <div t-if="report_type == 'pdf'" class="text-muted">
+                            Page:
+                <span class="page"/>
+                            of
+                <span class="topage"/>
+            </div>
+            <div t-if="report_type == 'pdf' and display_name_in_footer" class="text-muted">
+                <span t-out="o.name">(document name)</span>
+            </div>
+        </div>
+    </t> -->
+</xpath>
+</template>
+
+<template id="xf_external_layout_boxed" inherit_id="web.external_layout_boxed">
+    <xpath expr="//div[@t-att-style='report_header_style']" position="replace">
+        <t t-foreach="docs" t-as="doc">
+            <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
+            <t t-set="doc_type" t-value="''"/>
+            <t t-if="doc._name == 'sale.order'">
+                <t t-set="doc_type" t-value="'Sales Order' if doc.state == 'sale' else 'Quotation'"/>
+            </t>
+            <t t-elif="doc._name == 'account.move'">
+                <t t-set="doc_type" t-value="{
+                    'out_invoice': 'Invoice',
+                    'in_invoice': 'Bill', 
+                    'out_refund': 'Credit Note',
+                    'in_refund': 'Debit Note',
+                }.get(doc.move_type, '')"/>
+            </t>
+            <t t-elif="doc._name == 'stock.picking'">
+                <t t-set="picking_code" t-value="'RET' if doc.picking_type_id.sequence_code == 'RET' else doc.picking_type_code"/>
+                <t t-set="doc_type" t-value="{
+                    'internal': 'Internal Transfer',
+                    'outgoing': 'Delivery Order',
+                    'RET': 'Return Customer',
+                    'incoming': 'Goods Receipt Note',
+                }.get(picking_code, '')"/>
+            </t>
+            <t t-elif="doc._name == 'account.payment'">
+                <t t-set="doc_type" t-value="'Payment Receipt'"/>
+            </t>
+            <t t-elif="doc._name == 'project.task'">
+                <t t-set="doc_type" t-value="'Work Order' if doc.project_task_type == 'installation' else ''"/>
+            </t>
+            <t t-elif="doc._name == 'purchase.order'">
+                <t t-set="doc_type" t-value="'Purchase Order' if doc.state in ['purchase', 'done'] else 'Request for Quotation'"/>
+            </t>
+
+            <!-- <t t-if="doc._name == 'sale.order' or (doc._name == 'account.move' and doc.move_type in ['in_invoice', 'out_invoice'])"> -->
+                <div class="row pb-3">
+                    <t t-if="doc.company_id and doc.company_id.xf_report_header_logo">
+                        <table width="100%" style="border: 0px solid white; margin: auto;">
+                            <tr>
+                                <td style="padding-left: .5em; padding-top: -1em;">
+                                    <!-- <t t-if="doc._name == 'sale.order'"> -->
+                                        <div class="document_type" style="font-size: 2.1em;">
+                                            <t t-esc="doc_type"/>
+                                        </div>
+                                        <br/>
+                                        <div style="font-size: 1.1em; padding-left: .25em;">
+                                            <t t-esc="doc.name"></t>
+                                        </div>
+                                    <!-- </t>
+                                    <t t-elif="doc._name == 'account.move'">
+                                        <div class="document_type" style="font-size: 2.1em;">
+                                            <t t-if="doc.move_type == 'out_invoice'">
+                                                Invoice
+                                            </t>
+                                            <t t-elif="doc.move_type == 'in_invoice'">
+                                                Bill
+                                            </t>
+                                            <t t-elif="doc.move_type == 'out_refund'">
+                                                Credit Note
+                                            </t>
+                                            <t t-elif="doc.move_type == 'in_refund'">
+                                                Debit Note
+                                            </t>
+                                        </div>
+                                        <br/>
+                                        <div style="font-size: 1.1em; padding-left: .25em;">
+                                            <t t-esc="doc.name"></t>
+                                        </div>
+                                    </t>
+                                    <t t-elif="doc._name == 'stock.picking'">
+                                        <div class="document_type" style="font-size: 2.1em;">
+                                            <t t-if="doc.picking_type_code == 'internal'">
+                                                Internal Transfer
+                                            </t>
+                                            <t t-elif="doc.picking_type_code == 'out_going'">
+                                                Delivery Order
+                                            </t>
+                                            <t t-elif="doc.picking_type_id.code == 'RET'">
+                                                Return Customer
+                                            </t>
+                                            <t t-elif="doc.picking_type_code == 'incoming'">
+                                                Goods Receipt Note
+                                            </t>
+                                        </div>
+                                        <br/>
+                                        <div style="font-size: 1.1em; padding-left: .25em;">
+                                            <t t-esc="doc.name"></t>
+                                        </div>
+                                    </t> -->
+                                </td>
+                                <td class="d-flex justify-content-end" style="padding-right: .5em">
+                                    <img t-attf-src="data:image/*;base64,{{doc.company_id.xf_report_header_logo}}" t-att-alt="company.name" width="110" height="95" style="display: inline-block;" />
+                                </td>
+                            </tr>
+                        </table>
+                    </t>
+                </div>
+            <!-- </t> -->
+            <!-- <t t-else="">
+                <div class="row">
+                            <t t-if="doc.company_id and doc.company_id.xf_report_header and doc.company_id.xf_report_header_logo">
+                                <table width="100%" style="border: 0px solid white;">
+                                    <tr>
+                                        <td width="35%" style="vertical-align: bottom; text-align: right; padding-right: 2rem;">
+                                            <img t-attf-src="data:image/*;base64,{{doc.company_id.xf_report_header_logo}}" t-att-alt="company.name" width="85" height="75"/>
+                                        </td>
+                                        <td width="65%" style="vertical-align: bottom;">
+                                            <img t-attf-src="data:image/*;base64,{{doc.company_id.xf_report_header}}" t-att-alt="company.name" />
+                                        </td>
+                                    </tr>
+                                </table>
+                            </t>
+                        </div>
+                        <div style="padding-top: 0.5rem;"/>
+                        <t t-if="doc.company_id and doc.company_id.xf_report_header and doc.company_id.xf_report_header_logo">
+                            <table width="100%" style="border: 0px solid white;">
+                                <tr>
+                                    <td style="text-align: center; font-size: 14px;">
+                                        <span t-esc="doc.company_id.street"/>
+,
+                                        <span t-esc="doc.company_id.street2"/>
+.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center; font-size: 14px;">
+                                    TEL : <span t-esc="doc.company_id.phone"/>
+ 
+                                    FAX : <span t-esc="doc.company_id.fax"/>
+ 
+                                    E-mail : <span t-esc="doc.company_id.email"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: center; font-size: 14px;">
+                                    CO &amp; GST Reg No : <span t-esc="doc.company_id.vat"/>
+                            </td>
+                        </tr>
+                    </table>
+                </t>
+                <t t-else="">
+
+                </t>
+            </t> -->
+    <div style="border-bottom: 2px solid black;"/>
+</div>
+</t>
+</xpath>
+<xpath expr="//div[@class='pt-5']" position="replace"></xpath>
+<xpath expr="//div[@class='text-center']" position="replace">
+<!-- <t t-if="doc._name == 'sale.order' or (doc._name == 'account.move' and doc.move_type in ['in_invoice', 'out_invoice'])"> -->
+<div style="border-top: 1px solid black" class="pt-3 pb-2"></div>
+<div class="row w-100 d-flex justify-content-between align-items-center position-relative">
+    <div class="company_detail col-6">
+        <table style="border: 0px solid white;">
+            <tr>
+                <td class="py-1" colspan="3" style="font-size: 14px;">
+                                    XING TEK FLOORING PTE LTD
+                </td>
+            </tr>
+            <tr>
+                <td class="pt-1 pb-2" colspan="3" style="font-size: 14px;">
+                    <t t-esc="doc.company_id.street"/>
+, 
+                    <t t-esc="doc.company_id.street2"/>
+.
+                </td>
+            </tr>
+            <tr style="font-size: 14px">
+                <td class="py-1">
+                                    Phone
+                </td>
+                <td class="py-1 px-1">:</td>
+                <td class="py-1">
+                    <t t-esc="doc.company_id.phone"/>
+                </td>
+            </tr>
+            <tr style="font-size: 14px">
+                <td class="py-1">
+                                    Fax
+                </td>
+                <td class="py-1 px-1">:</td>
+                <td class="py-1">
+                    <t t-esc="doc.company_id.fax"/>
+                </td>
+            </tr>
+            <tr style="font-size: 14px">
+                <td class="py-1">
+                                    E-mail
+                </td>
+                <td class="py-1 px-1">:</td>
+                <td class="py-1">
+                    <t t-esc="doc.company_id.email"/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="social_media col-5 position-absolute" style="right: -2em; top: 0%;">
+        <table style="border: 1px solid white">
+            <tr style="font-size: 14px">
+                <td class="py-1 px-2">
+                    <a t-attf-href="https://www.facebook.com/XingFloors/" target="_blank" style="color: black;" class="d-flex align-items-center justify-content-center">
+                        <div>
+                            <i class="fa fa-facebook-square px-2" style="color: #1877F2; font-size: 20px;"/>
+                        </div>
+                        <span class="pb-1">@XingFloors</span>
+                    </a>
+                </td>
+                <td class="py-1 px-2">
+                    <a t-attf-href="https://www.instagram.com/xingfloors/" target="_blank" style="color: black;" class="d-flex align-items-center justify-content-center">
+                        <div>
+                            <i class="fa fa-instagram px-2" style="color: #E1306C; font-size: 20px;"/>
+                        </div>
+                        <span class="pb-1">@xingfloors</span>
+                    </a>
+                </td>
+            </tr>
+            <tr style="font-size: 14px">
+                <td class="py-1 px-2">
+                    <a t-attf-href="https://youtu.be/0Yyol8CSnCg" target="_blank" style="color: black;" class="d-flex align-items-center justify-content-center">
+                        <div>
+                            <i class="fa fa-youtube-play px-2" style="color: #FF0000; font-size: 20px;"></i>
+                        </div>
+                        <span class="pb-1">@xingfloors1389</span>
+                    </a>
+                </td>
+                <td class="py-1 px-2">
+                    <a t-attf-href="https://wa.me/6596529079" target="_blank" style="color: black;" class="d-flex align-items-center justify-content-center">
+                        <div>
+                            <i class="fa fa-whatsapp px-2" style="color: #25D366; font-size: 20px;"></i>
+                        </div>
+                        <span class="pb-1">6596529079</span>
+                    </a>
+                </td>
+            </tr>
+            <tr style="font-size: 14px;">
+                <td class="py-1 px-2">
+                    <a t-attf-href="https://www.xingfloors.sg/" target="_blank" style="color: black;" class="d-flex align-items-center justify-content-center">
+                        <div>
+                            <i class="fa-solid fa-globe px-2" style="color: #1877F2; font-size: 20px;"></i>
+                        </div>
+                        <span class="pb-1">www.xingfloors.sg</span>
+                    </a>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+<div class="w-100 term_and_condition_link pt-3 pb-1 text-center">Terms &amp; Conditions : www.xingfloors.sg/terms</div>
+<!-- </t> -->
+<!-- <t t-else="">
+<div class="text-center">
+    <div style="border-top: 1px solid black" class="py-2"></div>
+    <ul class="list-inline">
+        <div t-field="company.report_footer"/>
+    </ul>
+    <div t-if="report_type == 'pdf'" class="text-muted">
+                            Page:
+        <span class="page"/>
+                            of
+        <span class="topage"/>
+    </div>
+    <div t-if="report_type == 'pdf' and display_name_in_footer" class="text-muted">
+        <span t-out="o.name">(document name)</span>
+    </div>
+</div>
+</t> -->
+</xpath>
+</template>
+</odoo>
+
+<!-- <table width="100%" style="border: 0px solid white; border-collapse: collapse;">
+                    <div style="position: absolute; left: 1rem; top: 2px; width: 125px;">
+                        <img t-attf-src="data:image/*;base64,{{doc.company_id.xf_report_header_logo}}" t-att-alt="company.name" width="125" height="110"/>
+                    </div>
+                    <tr>
+                        <td style="vertical-align: top">
+                            <table width="100%" style="border: 0px solid white; border-collapse: collapse;">
+                                <tr>
+                                    <td style="text-align: center; font-size: 25px; font-weight: 900; padding: 0; margin: 0;">
+                                        <span t-esc="doc.company_id.xf_report_xlsx_header"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center; font-size: 14px; padding: 0; margin: 0;">
+                                        <span t-esc="doc.company_id.street"/>
+,
+                                        <span t-esc="doc.company_id.street2"/>
+.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center; font-size: 14px; padding: 0; margin: 0;">
+                                                        TEL : <span t-esc="doc.company_id.phone"/>
+ 
+                                                        E-mail : <span t-esc="doc.company_id.email"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center; font-size: 14px; padding: 0; margin: 0;">
+                                                        CO &amp; GST Reg No : <span t-esc="doc.company_id.vat"/>
+                                </td>
+                            </tr>
+                        </table>
+                        <table width="100%" style="border: 0px solid white;">
+                            <tr>
+                                <td style="text-align: right; font-size: 1.3rem; font-weight: 700; color: #7b2323; padding-right: 1rem;">
+                                    <span t-esc="doc.name"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table> -->

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="xingfloor_custom.KanbanRecordMenu" t-inherit="web.KanbanRecordMenu" t-inherit-mode="extension">
+        <xpath expr="//Dropdown//t" position="replace">
+            <t t-set-slot="toggler">
+                <t t-if="record.is_fsm">
+                    <span class="fa fa-ellipsis-v pt-3" />
+                </t>
+                <t t-else="">
+                    <span class="fa fa-ellipsis-v"/>
+                </t>
+            </t>
+        </xpath>
+    </t>
+</templates>

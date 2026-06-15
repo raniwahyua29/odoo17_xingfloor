@@ -1,0 +1,12 @@
+<odoo>
+    <record id="xf_commission_summary_tree" model="ir.ui.view">
+        <field name="name">xf.commission.summary.tree</field>
+        <field name="model">xf.commission.summary</field>
+        <field name="arch" type="xml">
+            <tree create="0" edit="0" delete="0">
+                <field name="user_id"/>
+                <field name="commission_amount"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

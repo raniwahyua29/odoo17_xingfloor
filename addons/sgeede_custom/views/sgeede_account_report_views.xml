@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_sgeede_profit_and_loss_data_tree" model="ir.ui.view">
+            <field name="name">sgeede.profit.and.loss.data.tree</field>
+            <field name="model">sgeede.account.report</field>
+            <field name="arch" type="xml">
+                <tree editable="bottom" default_order="date_start desc">
+                    <header>
+                        <button name="action_sync_profit_and_loss" string="Sync Profit &amp; Loss" type="object"/>
+                    </header>
+                    <field name="sgeede_server_id" required="1"/>
+                    <field name="date_start" required="1"/>
+                    <field name="date_end" required="1"/>
+                    <field name="total_revenue" readonly="1"/>
+                    <field name="total_cogs" readonly="1"/>
+                    <field name="total_expense" readonly="1"/>
+                    <field name="total_nett_profit" readonly="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_sgeede_balance_sheet_data_tree" model="ir.ui.view">
+            <field name="name">sgeede.balance.sheet.data.tree</field>
+            <field name="model">sgeede.account.report</field>
+            <field name="arch" type="xml">
+                <tree editable="bottom" default_order="date_start desc">
+                    <header>
+                        <button name="action_sync_balance_sheet" string="Sync Balance Sheet" type="object"/>
+                    </header>
+                    <field name="sgeede_server_id" required="1"/>
+                    <field name="date_start" required="1"/>
+                    <field name="date_end" required="1"/>
+                    <field name="total_asset" readonly="1"/>
+                    <field name="total_liability" readonly="1"/>
+                    <field name="total_equity" readonly="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_sgeede_account_report_search" model="ir.ui.view">
+            <field name="name">sgeede.account.report.search</field>
+            <field name="model">sgeede.account.report</field>
+            <field name="arch" type="xml">
+                <search string="Search Sgeede Account Report">
+                    <field name="sgeede_server_id" string="Server"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Server" name="group_by_server" domain="[]" context="{'group_by': 'sgeede_server_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+
+        <record id="action_sgeede_profit_and_loss_data_report" model="ir.actions.act_window">
+            <field name="name">Profit and Loss Data</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">sgeede.account.report</field>
+            <field name="view_mode">tree</field>
+            <field name="context">{'search_default_group_by_server': 1, 'tree_view_ref': 'sgeede_custom.view_sgeede_profit_and_loss_data_tree'}</field>
+        </record>
+
+        <record id="action_sgeede_balance_sheet_data_report" model="ir.actions.act_window">
+            <field name="name">Balance Sheet Data</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">sgeede.account.report</field>
+            <field name="view_mode">tree</field>
+            <field name="context">{'search_default_group_by_server': 1, 'tree_view_ref': 'sgeede_custom.view_sgeede_balance_sheet_data_tree'}</field>
+        </record>
+
+        <record id="action_sgeede_account_report_manual" model="ir.actions.server">
+            <field name="name">Manual Sync Profit and Loss</field>
+            <field name="model_id" ref="sgeede_custom.model_sgeede_account_report"/>
+            <field name="state">code</field>
+            <field name="code">action = model.action_manual_sync_profit_and_loss()</field>
+        </record>
+
+        <record id="action_sgeede_balance_sheet_manual" model="ir.actions.server">
+            <field name="name">Manual Sync Balance Sheet</field>
+            <field name="model_id" ref="sgeede_custom.model_sgeede_account_report"/>
+            <field name="state">code</field>
+            <field name="code">action = model.action_manual_sync_balance_sheet()</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_company_form_inherit" model="ir.ui.view">
+            <field name="name">base.res.company.form.inherit</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form" />
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position='inside'>
+                    <page name="reschedule" string="Reschedule Configuration">
+                        <group>
+                            <field name="xf_pre_confirm_user_type_ids" string="Allowed User Before Confirmation" widget="many2many_tags" options="{'no_create': True}"/>
+                            <field name="xf_post_confirm_user_type_ids" string="Allowed User After Confirmation" widget="many2many_tags" options="{'no_create': True}"/>
+                        </group>
+                    </page>
+                    <page string="Supply &amp; Install Configuration" name="supply_install_config">
+                        <field name="xf_supply_tye_ids">
+                            <tree editable="bottom" edit="1" delete="1" create="1">
+                                <field name="supply_type_id"/>
+                                <field name="name_for_general"/>
+                                <field name="name_for_salesperson"/>
+                                <field name="name_for_team"/>
+                                <field name="name_for_sales_team"/>
+                            </tree>
+                        </field>
+                    </page>
+                    <page string="Report Configuration">
+                        <group>
+                            <group string="PDF Configuration">
+                                <field name="xf_report_header_logo" widget="image"/>
+                                <field name="xf_report_header" widget="image"/>
+                                <field name="report_header"/>
+                                <field name="external_report_layout_id"/>
+                            </group>
+                            <group string="Xlsx Configuration">
+                                <field name="xf_report_xlsx_header"/>
+                                <field name="xf_report_footer_name"/>
+                                <field name="xf_soa_report_xlsx_details"/>
+                                <field name="xf_soa_range_due_date"/>
+                                <field name="xf_soa_note"/>
+                                <br/>
+                                <br/>
+                                <field name="xf_aging_range_due_date"/>
+                                <field name="xf_aging_range_due_date_2"/>
+                            </group>
+                        </group>
+                    </page>
+                    <page string="Accounting Configuration">
+                        <group>
+                            <group string="Default Account for Contacts">
+                                <field name="xf_account_receivable_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                                <field name="xf_account_payable_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                            </group>
+                            <group string="Rebate Configuration">
+                                <field name="xf_rebate_account_id" string="Rebate Account Indoor" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                                <field name="xf_rebate_account_outdoor_id" string="Rebate Account Outdoor" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                            </group>
+                            <group string="Sponsor Order Configuration">
+                                <field name="xf_sponsor_order_discount_account_label" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                                <field name="xf_sponsor_order_discount_account_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                            </group>
+                            <group string="Default Journal">
+                                <field name="xf_topup_journal_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                                <field name="xf_touchup_journal_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                                <field name="xf_repair_journal_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                                <field name="xf_sponsor_journal_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                                <field name="xf_exchange_journal_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                                <field name="xf_payment_journal_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                            </group>
+                            <group string="Labour &amp; Trip Fee Configuration">
+                                <span class="text-muted">Trip Fee</span><br/>
+                                <field name="xf_default_journal_entry_id" options="{'no_quick_create': True, 'no_create_edit' : True}" string="Journal"/>
+                                <field name="xf_trip_fee_account_id" string="Account" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                                <field name="xf_trip_fee" string="Amount"/>
+                                <field name="xf_touchup_trip_fee" string="Touch Up Amount"/>
+                                <field name="xf_trip_fee_cogs_account_id" string="COGS Account" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                                <br/>
+                                <br/>
+                                <span class="text-muted">Labour</span><br/>
+                                <field name="xf_activate_labour_fee_by_uom" string="Activate by UoM"/>
+                                <field name="xf_labour_fee_account_id" string="Account" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                                <field name="xf_labour_fee_cogs_account_id" string="COGS Account" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                            </group>
+                            <group string="Lump Sum Configuration">
+                                <field name="xf_rounding_product_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                            </group>
+                        </group>
+                    </page>
+                    <page string="Sync Configuration">
+                        <group>
+                            <group string="Payable Account" invisible="name == 'XingFloors'">
+                                <field name="xf_xtf_partner_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                                <field name="xf_payable_journal_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                                <field name="xf_source_account_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                                <field name="xf_xtf_payable_acc_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                            </group>
+                            <group  string="Receivable Account" invisible="name == 'XingFloors'">
+                                <field name="xf_receivable_journal_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                                <field name="xf_inv_source_account_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                                <field name="xf_xtf_receivable_acc_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                            </group>
+                            <group string="API Details" invisible="name != 'XingFloors'">
+                                <field name="xf_url_data"/>
+                                <field name="xf_database_name"/>
+                                <field name="xf_username_key"/>
+                                <field name="xf_password_key"/>
+                            </group>
+                        </group>
+                    </page>
+                    <page string="Sequence Configuration">
+                        <group>
+                            <field name="sequence_ids" widget="many2many_tags" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                        </group>
+                    </page>
+                    <page string="Schedule Configuration">
+                        <group>
+                            <group>
+                                <field name="driver_role_id"/>
+                                <field name="installer_role_id"/>
+                                <field name="book_role_id"/>
+                                <label for="planning_hours" string="Time Range (Hours)"/>
+                                <div class="row">
+                                    <field name="planning_hours" widget="float_time" class="oe_inline"/>
+                                    <span class="oe_inline">To</span>
+                                    <field name="planning_hours_to" widget="float_time" nolabel="1" class="oe_inline"/>
+                                </div>
+                                <field name="driver_installer_menu_ids" widget="many2many_tags" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+                <xpath expr="//page[@name='general_info']//group//group//field[@name='vat']" position="before">
+                    <field name="fax"/>
+                </xpath>
+                <xpath expr="//page[@name='general_info']//group//group//field[@name='vat']" position="after">
+                    <field name="is_contractor"/>
+                </xpath>
+                <xpath expr="//field[@name='mobile']" position="attributes">
+                     <attribute name="string">WhatsApp Mobile</attribute>
+                </xpath>
+                <xpath expr="//group[@name='social_media']" position="replace">
+                    <group string="Social Media" name="social_media" groups="base.group_no_one">
+                        <field name="social_twitter"/>
+                        <field name="social_facebook"/>
+                        <field name="social_github"/>
+                        <field name="social_linkedin"/>
+                        <field name="social_youtube"/>
+                        <field name="social_instagram"/>
+                        <field name="social_tiktok"/>
+                    </group>
+
+                    <group string="Bank Details" name="bank_detail_group">
+                        <field name="acc_number"/>
+                        <field name="acc_holder_name"/>
+                        <field name="bank_id"/>
+                        <field name="partner_id"/>
+                        <field name="currency_id"/>
+                        <field name="uen"/>
+                         <field name="bank_email"/>
+                        <field name="paynow_qr" widget="image"
+                            style="margin-left: 0px; width: 120px;"
+                            options="{'preview_image': 'paynow_qr'}"/>
+                    </group>
+            </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="group_sgeede_account_report" model="res.groups">
+            <field name="name">SGEEDE Account Report</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="sgeede_hardware_preparation_tree" model="ir.ui.view">
+            <field name="name">sgeede.hardware.preparation.tree</field>
+            <field name="model">stock.warehouse.orderpoint</field>
+            <field name="arch" type="xml">
+                <tree string="Hardware Preparation" editable="bottom" js_class="stock_orderpoint_list" sample="1" multi_edit="1" export_xlsx="1" decoration-danger="balance &lt; product_min_qty">
+                    <field name="product_id" readonly="product_id" force_save="1" context="{'default_detailed_type': 'product'}"/>
+                    <field name="product_min_qty" optional="show" string="Min Qty"/>
+                    <field name="product_max_qty" optional="show" string="Max Qty"/>
+                    <field name="qty_on_hand" force_save="1" string="Stock"/>
+                    <field name="forecast_in"/>
+                    <field name="forecast_out"/>
+                    <field name="balance"/>
+                    <field name="lead_time" force_save="1"/>
+                    <field name="date_next_incoming"/>
+                    <field name="description" force_save="1"/>
+                    <field name="active" column_invisible="True"/>
+                    <field name="company_id" column_invisible="True"/>
+                    <field name="product_category_id" column_invisible="True"/>
+                    <field name="product_tmpl_id" column_invisible="True"/>
+                    <field name="unwanted_replenish" column_invisible="True"/>
+                    <field name="location_id" options="{'no_create': True}" groups="stock.group_stock_multi_locations" optional="hide"/>
+                    <field name="warehouse_id" options="{'no_create': True}" groups="stock.group_stock_multi_warehouses" optional="hide"/>
+                    <field name="visibility_days" optional="hidden"/>
+                    <field name="route_id" options="{'no_create': True, 'no_open': True}" optional="hidden"/>
+                    <field name="trigger" optional="hide"/>
+                    <field name="group_id" optional="hide" groups="stock.group_adv_location"/>
+                    <field name="qty_multiple" optional="hide"/>
+                    <field name="qty_to_order" column_invisible="True"/>
+                    <field name="product_uom_name" string="UoM" groups="uom.group_uom"/>
+                    <field name="company_id" optional="hide" readonly="1" groups="base.group_multi_company"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_hardware_preparation" model="ir.actions.act_window">
+            <field name="name">Hardware Preparation</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">stock.warehouse.orderpoint</field>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="sgeede_hardware_preparation_tree"/>
+        </record>
+
+        <menuitem id="menu_hardware_preparation"
+            name="Hardware Preparation"
+            sequence="99"
+            parent="stock.menu_stock_root"
+            action="action_hardware_preparation">
+        </menuitem>
+    </data>
+</odoo>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_job_position_tree" model="ir.ui.view">
+        <field name="name">xf.job.position.tree</field>
+        <field name="model">xf.job.position</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom" create="1" edit="1" delete="1">
+                <field name="name"/>
+                <field name="is_home_owner"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_xf_job_position" model="ir.actions.act_window">
+        <field name="name">Job Position</field>
+        <field name="res_model">xf.job.position</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new Job Position
+            </p>
+        </field>
+    </record>
+</odoo>

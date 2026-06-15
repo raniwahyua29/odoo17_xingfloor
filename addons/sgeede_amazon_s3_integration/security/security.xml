@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_sgeede_amazon_s3_manager" model="ir.module.category">
+        <field name="name">Amazon S3 Manager</field>
+        <field name="description">Manage Amazon S3 Buckets and Objects</field>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="group_sgeede_amazon_s3_administrator" model="res.groups">
+        <field name="name">Administrator</field>
+        <field name="category_id" ref="module_category_sgeede_amazon_s3_manager"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">This group has full access to manage Amazon S3 buckets and objects.</field>
+    </record>
+</odoo>

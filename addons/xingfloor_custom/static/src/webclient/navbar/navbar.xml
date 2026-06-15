@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-inherit="web_enterprise.EnterpriseNavBar" t-inherit-mode="extension">
+        <xpath expr="//header/nav" position="after">
+            <div id="announcement-container">
+                <marquee id="msg_announ" class=""><div class="msg_announ"/></marquee>
+            </div>
+        </xpath>    
+    </t>
+</templates>

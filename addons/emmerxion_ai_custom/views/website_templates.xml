@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="emmerxion_ai_chat" name="Emmerxion AI Chat">
+        <html t-att="html_data or {}">
+            <head>
+                <meta charset="utf-8"/>
+                <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+                <title t-esc="title or 'Emmerxion'"/>
+                <link type="image/x-icon" rel="shortcut icon" t-att-href="website.image_url(website, 'favicon') or '/web/static/img/favicon.ico'"/>
+                <script id="web.layout.odooscript" type="text/javascript">
+                    var odoo = {
+                        csrf_token: "<t t-nocache="The csrf token must always be up to date." t-esc="request.csrf_token(None)"/>",
+                        debug: "<t t-esc="debug"/>",
+                    };
+                </script>
+                <t t-call-assets="web.assets_frontend"/>
+            </head>
+            <body t-att-class="body_classname">
+                <div id="chat-widget" class="visible">
+                    <div class="container">
+                        <div id="chat-container">
+                            <div id="chat-title">Chat Title</div>
+                            <div id="chat-messages">
+                                <div class="chat-message-container" t-if="intro_msg">
+                                    <div class="chat-message-header">Chat AI:</div>
+                                    <div class="chat-message-body"><t t-raw="intro_msg"/></div>
+                                </div>
+                            </div>
+                            <div id="chat-input-container">
+                                <input id="chat-input" type="text" placeholder="Write your message"/>
+                                <button id="chat-send">Send</button>
+                                <div id="loading">
+                                    <div class="spinner"></div>
+                                    <div class="message">Loading...</div>
+                                </div>        
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </body>
+        </html>
+    </template>
+</odoo>

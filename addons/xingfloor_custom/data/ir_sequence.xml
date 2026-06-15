@@ -1,0 +1,471 @@
+<odoo>
+    <data>
+        <!-- API LOG SEQUENCE -->
+        <record id="xf_api_log_sequence" model="ir.sequence">
+            <field name="code">xf.api.log.sequence</field>
+            <field name="name">XF API Log Sequence</field>
+            <field name="prefix">XFLOG</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="1"/>
+        </record>
+
+        <!-- XTF -->
+        <record id="xtf_reserve_order_sequence" model="ir.sequence">
+            <field name="code">xf.reserve.code.seq</field>
+            <field name="name">XTF Reserve Order Sequence</field>
+            <field name="prefix">RSV-</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="1"/>
+        </record>
+
+        <!-- XTC SEQUENCE -->
+        <record id="xtc_sale_quotation_sequence" model="ir.sequence">
+            <field name="code">xf.sale.quo.seq</field>
+            <field name="name">XTC Sale Quotation Sequence</field>
+            <field name="prefix">XTC-SQ-</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="3"/>
+        </record>
+
+
+        <record id="xtc_sale_order_sequence" model="ir.sequence">
+            <field name="code">xf.sale.order.seq</field>
+            <field name="name">XTC Sale Order Sequence</field>
+            <field name="prefix">XTC-SO-</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="3"/>
+        </record>
+
+        <record id="xtc_site_survey_sequence" model="ir.sequence">
+            <field name="code">xf.site.survey</field>
+            <field name="name">XTC Site Survey Sequence</field>
+            <field name="prefix">SV/</field>
+            <field name="suffix">/%(month)s/%(year)s</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="3"/>
+        </record>
+
+        <record id="xtc_account_move_out_sequence" model="ir.sequence">
+            <field name="code">xf.account.move.out</field>
+            <field name="name">XTC Invoice Sequence</field>
+            <field name="prefix">XTC-INV-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="3"/>
+        </record>
+
+        <record id="xtc_purchase_order_sequence" model="ir.sequence">
+            <field name="code">xf.purchase.order</field>
+            <field name="name">XTC Purchase Order Sequence</field>
+            <field name="prefix">XTC-PO-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="3"/>
+        </record>
+
+        <record id="xtc_prepare_order_sequence" model="ir.sequence">
+            <field name="code">xf.stock.prepare</field>
+            <field name="name">XTC Prepare Order Sequence</field>
+            <field name="prefix">XTC-PICK-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="3"/>
+        </record>
+
+        <record id="xtc_receipt_order_sequence" model="ir.sequence">
+            <field name="code">xf.stock.receipt</field>
+            <field name="name">XTC Receipt Note Sequence</field>
+            <field name="prefix">XTC-GRN-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="3"/>
+        </record>
+
+        <record id="xtc_delivery_order_sequence" model="ir.sequence">
+            <field name="code">xf.stock.picking</field>
+            <field name="name">XTC Delivery Order Sequence</field>
+            <field name="prefix">XTC-DO-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="3"/>
+        </record>
+        
+        <record id="xtc_return_sales_sequence" model="ir.sequence">
+            <field name="code">xf.stock.sales.return</field>
+            <field name="name">XTC Stock Sales Return Sequence</field>
+            <field name="prefix">XTC-RET-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="3"/>
+        </record>
+
+        <record id="xtc_work_order_sequence" model="ir.sequence">
+            <field name="code">xf.task.workorder</field>
+            <field name="name">XTC Work Order Sequence</field>
+            <field name="prefix">XTC-WO-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="3"/>
+        </record>
+
+        <record id="xtc_bill_note_sequence" model="ir.sequence">
+            <field name="code">xf.account.move.in</field>
+            <field name="name">XTC Bill Sequence</field>
+            <field name="prefix">XTC-PI-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="3"/>
+        </record>
+
+        <record id="xtc_credit_note_sequence" model="ir.sequence">
+            <field name="code">xf.account.move.refund_out</field>
+            <field name="name">XTC CN Sequence</field>
+            <field name="prefix">XTC-CN-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="3"/>
+        </record>
+
+        <record id="xtc_debit_note_sequence" model="ir.sequence">
+            <field name="code">xf.account.move.refund_in</field>
+            <field name="name">XTC DN Sequence</field>
+            <field name="prefix">XTC-DN-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="3"/>
+        </record>
+
+        <record id="xtc_payment_inbound_sequence" model="ir.sequence">
+            <field name="code">xf.account.payment.inbound</field>
+            <field name="name">XTC Payment Receiving Sequence</field>
+            <field name="prefix">XTC-OR-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="3"/>
+        </record>
+
+        <record id="xtc_payment_outbound_sequence" model="ir.sequence">
+            <field name="code">xf.account.payment.outbound</field>
+            <field name="name">XTC Payment Sending Sequence</field>
+            <field name="prefix">XTC-PV-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="3"/>
+        </record>
+
+        <record id="xtc_exchange_order_sequence" model="ir.sequence">
+            <field name="code">xf.exchange.order</field>
+            <field name="name">XTC Exchange Order Sequence</field>
+            <field name="prefix">XTC-EO</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="3"/>
+        </record>
+
+        <record id="xtc_other_order_sequence" model="ir.sequence">
+            <field name="code">xf.other.order</field>
+            <field name="name">XTC Other Order Sequence</field>
+            <field name="prefix">XTC-OR</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="3"/>
+        </record>
+
+        <record id="xtc_repair_order_sequence" model="ir.sequence">
+            <field name="code">xf.repair.order</field>
+            <field name="name">XTC Repair Order Sequence</field>
+            <field name="prefix">XTC-R</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="3"/>
+        </record>
+
+        <record id="xtc_sponsor_order_sequence" model="ir.sequence">
+            <field name="code">xf.sponsor.order</field>
+            <field name="name">XTC Sponsor Order Sequence</field>
+            <field name="prefix">XTC-SP</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="3"/>
+        </record>
+
+        <record id="xtc_top_up_order_sequence" model="ir.sequence">
+            <field name="code">xf.top.up.order</field>
+            <field name="name">XTC Top Up Order Sequence</field>
+            <field name="prefix">XTC-TP</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="3"/>
+        </record>
+
+        <record id="xtc_touch_up_order_sequence" model="ir.sequence">
+            <field name="code">xf.touch.up.order</field>
+            <field name="name">XTC Touch Up Order Sequence</field>
+            <field name="prefix">XTC-TC</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="3"/>
+        </record>
+
+
+        <record id="xtc_warranty_order_sequence" model="ir.sequence">
+            <field name="code">xf.warranty.order</field>
+            <field name="name">XTC Warranty Order Sequence</field>
+            <field name="prefix">SO-</field>
+            <field name="suffix">-WRT</field>
+            <field name="padding">7</field>
+            <field name="number_next">2500001</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="1"/>
+        </record>
+
+        <record id="xtc_warranty_order_draft_sequence" model="ir.sequence">
+            <field name="name">XTC Warranty Quotation</field>
+            <field name="code">xf.warranty.order.draft</field>
+            <field name="prefix">WRT</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="1"/>
+        </record>
+
+        <!-- LH SEQUENCE -->
+        <record id="lh_sale_quotation_sequence" model="ir.sequence">
+            <field name="code">xf.sale.quo.seq</field>
+            <field name="name">LH Sale Quotation Sequence</field>
+            <field name="prefix">LH-SQ-</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="4"/>
+        </record>
+
+        <record id="lh_sale_order_sequence" model="ir.sequence">
+            <field name="code">xf.sale.order.seq</field>
+            <field name="name">LH Sale Order Sequence</field>
+            <field name="prefix">LH-SO-</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="4"/>
+        </record>
+
+        <record id="lh_site_survey_sequence" model="ir.sequence">
+            <field name="code">xf.site.survey</field>
+            <field name="name">LH Site Survey Sequence</field>
+            <field name="prefix">SV/</field>
+            <field name="suffix">/%(month)s/%(year)s</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="4"/>
+        </record>
+
+        <record id="lh_account_move_out_sequence" model="ir.sequence">
+            <field name="code">xf.account.move.out</field>
+            <field name="name">LH Invoice Sequence</field>
+            <field name="prefix">LHINV-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="4"/>
+        </record>
+
+        <record id="lh_purchase_order_sequence" model="ir.sequence">
+            <field name="code">xf.purchase.order</field>
+            <field name="name">LH Purchase Order Sequence</field>
+            <field name="prefix">LH-PO-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="4"/>
+        </record>
+
+        <record id="lh_prepare_order_sequence" model="ir.sequence">
+            <field name="code">xf.stock.prepare</field>
+            <field name="name">LH Prepare Order Sequence</field>
+            <field name="prefix">LH-PICK-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="4"/>
+        </record>
+
+        <record id="lh_receipt_order_sequence" model="ir.sequence">
+            <field name="code">xf.stock.receipt</field>
+            <field name="name">LH Receipt Note Sequence</field>
+            <field name="prefix">LH-GRN-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="4"/>
+        </record>
+
+        <record id="lh_delivery_order_sequence" model="ir.sequence">
+            <field name="code">xf.stock.picking</field>
+            <field name="name">LH Delivery Order Sequence</field>
+            <field name="prefix">LH-DO-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="4"/>
+        </record>
+        
+        <record id="lh_return_sales_sequence" model="ir.sequence">
+            <field name="code">xf.stock.sales.return</field>
+            <field name="name">LH Stock Sales Return Sequence</field>
+            <field name="prefix">LH-RET-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="4"/>
+        </record>
+
+        <record id="lh_work_order_sequence" model="ir.sequence">
+            <field name="code">xf.task.workorder</field>
+            <field name="name">LH Work Order Sequence</field>
+            <field name="prefix">LH-WO-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="4"/>
+        </record>
+
+        <record id="lh_bill_note_sequence" model="ir.sequence">
+            <field name="code">xf.account.move.in</field>
+            <field name="name">LH Bill Sequence</field>
+            <field name="prefix">LH-PI-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="4"/>
+        </record>
+
+        <record id="lh_credit_note_sequence" model="ir.sequence">
+            <field name="code">xf.account.move.refund_out</field>
+            <field name="name">LH CN Sequence</field>
+            <field name="prefix">LH-CN-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="4"/>
+        </record>
+
+        <record id="lh_debit_note_sequence" model="ir.sequence">
+            <field name="code">xf.account.move.refund_in</field>
+            <field name="name">LH DN Sequence</field>
+            <field name="prefix">LH-DN-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="4"/>
+        </record>
+
+        <record id="lh_payment_inbound_sequence" model="ir.sequence">
+            <field name="code">xf.account.payment.inbound</field>
+            <field name="name">LH Payment Receiving Sequence</field>
+            <field name="prefix">LHOR-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="4"/>
+        </record>
+
+        <record id="lh_payment_outbound_sequence" model="ir.sequence">
+            <field name="code">xf.account.payment.outbound</field>
+            <field name="name">LH Payment Sending Sequence</field>
+            <field name="prefix">LH-PV-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="4"/>
+        </record>
+
+        <record id="lh_exchange_order_sequence" model="ir.sequence">
+            <field name="code">xf.exchange.order</field>
+            <field name="name">LH Exchange Order Sequence</field>
+            <field name="prefix">LH-EO</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="4"/>
+        </record>
+
+        <record id="lh_other_order_sequence" model="ir.sequence">
+            <field name="code">xf.other.order</field>
+            <field name="name">LH Other Order Sequence</field>
+            <field name="prefix">LHOR</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="4"/>
+        </record>
+
+        <record id="lh_repair_order_sequence" model="ir.sequence">
+            <field name="code">xf.repair.order</field>
+            <field name="name">LH Repair Order Sequence</field>
+            <field name="prefix">LH-R</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="4"/>
+        </record>
+
+        <record id="lh_sponsor_order_sequence" model="ir.sequence">
+            <field name="code">xf.sponsor.order</field>
+            <field name="name">LH Sponsor Order Sequence</field>
+            <field name="prefix">LH-SP</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="4"/>
+        </record>
+
+        <record id="lh_top_up_order_sequence" model="ir.sequence">
+            <field name="code">xf.top.up.order</field>
+            <field name="name">LH Top Up Order Sequence</field>
+            <field name="prefix">LH-TP</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="4"/>
+        </record>
+
+        <record id="lh_touch_up_order_sequence" model="ir.sequence">
+            <field name="code">xf.touch.up.order</field>
+            <field name="name">LH Touch Up Order Sequence</field>
+            <field name="prefix">LH-TC</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="4"/>
+        </record>
+    </data>
+</odoo>

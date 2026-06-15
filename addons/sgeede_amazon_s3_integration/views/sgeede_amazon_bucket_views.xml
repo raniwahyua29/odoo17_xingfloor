@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_sgeede_amazon_bucket_form" model="ir.ui.view">
+        <field name="name">sgeede.amazon.bucket.form</field>
+        <field name="model">sgeede.amazon.bucket</field>
+        <field name="arch" type="xml">
+            <form string="Amazon S3 Bucket">
+                <header>
+                    <button name="action_test_bucket_connection_by_name" type="object" string="Test Connection" class="oe_highlight" />
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name" required="1" />
+                        <field name="region" required="1" />
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sgeede_amazon_bucket_tree" model="ir.ui.view">
+        <field name="name">sgeede.amazon.bucket.tree</field>
+        <field name="model">sgeede.amazon.bucket</field>
+        <field name="arch" type="xml">
+            <tree string="Amazon S3 Buckets">
+                <field name="name" optional="show" />
+                <field name="region" optional="show" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_sgeede_amazon_bucket_kanban" model="ir.ui.view">
+        <field name="name">sgeede.amazon.bucket.kanban</field>
+        <field name="model">sgeede.amazon.bucket</field>
+        <field name="arch" type="xml">
+            <kanban string="Amazon S3 Buckets">
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="o_kanban_details">
+                            <strong><field name="name"/></strong>
+                            <div class="o_kanban_content">
+                                <field name="region"/>
+                            </div>
+                            <div class="o_kanban_footer">
+                                <span class="o_kanban_footer_text">
+                                    <span>Total Usage: </span>
+                                    <field name="total_object_size" /> MB
+                                </span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_sgeede_amazon_bucket_search" model="ir.ui.view">
+        <field name="name">sgeede.amazon.bucket.search</field>
+        <field name="model">sgeede.amazon.bucket</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="region" />
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sgeede_amazon_bucket" model="ir.actions.act_window">
+        <field name="name">Buckets</field>
+        <field name="res_model">sgeede.amazon.bucket</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="search_view_id" ref="view_sgeede_amazon_bucket_search" />
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Manage your Amazon S3 buckets here.
+            </p>
+        </field>
+    </record>
+</odoo>

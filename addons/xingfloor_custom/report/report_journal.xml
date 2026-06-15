@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <template id="report_journal_entry_document">
+
+            <!-- MAIN CONTENT -->
+            <t t-set="o_main_content">
+                <t t-foreach="docs" t-as="o">
+
+                    <div class="page" style="font-size: 12px; margin-top: -50px;">
+
+                        <div class="row" style="margin-bottom: 16px;">
+                            <div class="col-6" style="font-size:17px;">
+
+                                <table border="0" cellpadding="0" cellspacing="0" 
+                                    style="border:0 !important; border-collapse:collapse; width:100%;">
+                                    <tbody style="border:0 !important;">
+                                        <tr style="border:0 !important;">
+                                            <td style="border:0 !important; padding:2px 0; width:90px;">
+                                                <span style="font-weight: 900;">Journal</span>
+                                            </td>
+                                            <td style="border:0 !important; padding:2px 6px; width:10px;">:</td>
+                                            <td style="border:0 !important; padding:2px 0;">
+                                                <span t-esc="o.journal_id.name"/>
+                                            </td>
+                                        </tr>
+
+                                        <tr style="border:0 !important;">
+                                            <td style="border:0 !important; padding:2px 0;">
+                                                <span style="font-weight: 900;">Date</span>
+                                            </td>
+                                            <td style="border:0 !important; padding:2px 6px;">:</td>
+                                            <td style="border:0 !important; padding:2px 0;">
+                                                <span t-esc="o.date.strftime('%d/%m/%Y')"/>
+                                            </td>
+                                        </tr>
+
+                                        <tr style="border:0 !important;">
+                                            <td style="border:0 !important; padding:2px 0;">
+                                                <span style="font-weight: 900;">Reference</span>
+                                            </td>
+                                            <td style="border:0 !important; padding:2px 6px;">:</td>
+                                            <td style="border:0 !important; padding:2px 0;">
+                                                <span t-esc="o.ref or ''"/>
+                                            </td>
+                                        </tr>
+
+                                        <tr style="border:0 !important;">
+                                            <td style="border:0 !important; padding:2px 0;">
+                                                <span style="font-weight: 900;">Project</span>
+                                            </td>
+                                            <td style="border:0 !important; padding:2px 6px;">:</td>
+                                            <td style="border:0 !important; padding:2px 0;">
+                                                <span t-esc="o.analytic_plan_id.display_name or ''"/>
+                                            </td>
+                                        </tr>
+
+                                        <tr style="border:0 !important;">
+                                            <td style="border:0 !important; padding:2px 0;">
+                                                <span style="font-weight: 900;">Department</span>
+                                            </td>
+                                            <td style="border:0 !important; padding:2px 6px;">:</td>
+                                            <td style="border:0 !important; padding:2px 0;">
+                                                <span t-esc="o.department_id.name or ''"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                            </div>
+                        </div>
+
+                        <!-- ================= LINE TABLE ================= -->
+                        <table class="table table-sm"
+                               style="width:100%; border-collapse: collapse; border:1px solid #000; font-size: 16px;">
+
+                            <thead>
+                                <tr style="background-color:#763131; color:#fff;">
+                                <th style="border:1px solid #000; text-align:center; vertical-align:middle; width:4%;">No</th>
+                                    <th style="border:1px solid #000; text-align:center; vertical-align:middle; width:20%;">Account</th>
+                                    <th style="border:1px solid #000; text-align:center; vertical-align:middle; width:15%;">Partner</th>
+                                    <th style="border:1px solid #000; text-align:center; vertical-align:middle; width:15%;">Analytic</th>
+                                    <th style="border:1px solid #000; text-align:center; vertical-align:middle; width:8%;">Amount Currency</th>
+                                    <th style="border:1px solid #000; text-align:center; vertical-align:middle; width:9%;">Debit</th>
+                                    <th style="border:1px solid #000; text-align:center; vertical-align:middle; width:9%;">Credit</th>
+                                </tr>
+                            </thead>
+
+                            <tbody style="font-size: 16px;">
+                                <t t-set="row_number" t-value="0"/>
+                                <t t-foreach="o.line_ids.with_context(active_test=False)" t-as="line">
+                                    <t t-if="line.account_id">
+                                        <t t-set="row_number" t-value="row_number + 1"/>
+                                        <tr>
+                                            <td style="border:1px solid #000; text-align:center;">
+                                                <span t-esc="row_number"/>
+                                            </td>
+
+                                            <td style="border:1px solid #000;">
+                                                <span t-esc="line.account_id.code"/> –
+                                                <span t-esc="line.account_id.name"/>
+                                            </td>
+
+                                            <td style="border:1px solid #000;">
+                                                <span t-esc="line.partner_id.name or ''"/>
+                                            </td>
+                                            <td style="border:1px solid #000;">
+                                                <t t-if="line.analytic_distribution">
+                                                    <t t-foreach="line.analytic_distribution.items()" t-as="dist">
+                                                        <t t-set="aa_ids"
+                                                        t-value="[int(x) for x in dist[0].split(',')]"/>
+
+                                                        <t t-set="aa_recs"
+                                                        t-value="env['account.analytic.account'].browse(aa_ids)"/>
+
+                                                        <t t-foreach="aa_recs" t-as="aa">
+                                                            <div>
+                                                                <span t-esc="aa.name"/>
+                                                                <span t-if="dist[1]"> : <span t-esc="dist[1]"/>%</span>
+                                                            </div>
+                                                        </t>
+                                                    </t>
+                                                </t>
+                                            </td>
+                                            <td style="border:1px solid #000; text-align:center; vertical-align:middle;">
+                                                <t t-if="line.amount_currency">
+                                                    <span t-field="line.amount_currency"
+                                                        t-options='{"widget":"monetary","display_currency":line.currency_id}'/>
+                                                </t>
+                                            </td>
+
+                                            <td style="border:1px solid #000; text-align:center; vertical-align:middle;">
+                                                <span t-field="line.debit"
+                                                    t-options='{"widget":"monetary","display_currency":o.currency_id}'/>
+                                            </td>
+
+                                            <td style="border:1px solid #000; text-align:center; vertical-align:middle;">
+                                                <span t-field="line.credit"
+                                                    t-options='{"widget":"monetary","display_currency":o.currency_id}'/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </t>
+                            </tbody>
+                        </table>
+
+                    </div>
+                </t>
+            </t>
+
+            <!-- ================= EXTERNAL LAYOUT ================= -->
+            <t t-call="web.external_layout">
+                <main>
+                    <t t-raw="o_main_content"/>
+                </main>
+            </t>
+
+        </template>
+
+    </data>
+</odoo>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id ="view_xf_project_task_material_usage_form" model="ir.ui.view">
+        <field name="name">Material Usage Form</field>
+        <field name="model">xingfloor.project.task.material</field>
+        <field name="arch" type="xml">
+            <form string="Material Usage">
+                <sheet>
+                    <group>
+                        <field name="is_can_edit_material_usage" invisible="1"/>
+                        <field name="material_usage_used_qty" />
+                    </group>
+                    <field name="xf_material_usage_ids" readonly="not is_can_edit_material_usage">
+                        <tree editable="bottom">
+                            <field name="user_id" />
+                            <field name="used_qty" />
+                            <field name="create_date" readonly="1" />
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

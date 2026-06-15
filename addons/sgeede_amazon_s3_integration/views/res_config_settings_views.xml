@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.sgeede.amazon.s3.integration</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="5"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Amazon S3 Configuration" string="Amazon S3 Configuration" name="sgeede_amazon_s3_integration" logo="/sgeede_amazon_s3_integration/static/description/icon.png">
+                    <block title="Environment" name="Environment">
+                        <setting id="sgeede_amazon_s3_environment">
+                            <label for="sgeede_amazon_s3_environment" string="Environment" />
+                            <br />
+                            <field name="sgeede_amazon_s3_environment" />
+                            <br />
+                            <label for="sgeede_amazon_s3_region" string="Amazon S3 Region" />
+                            <br />
+                            <field name="sgeede_amazon_s3_region" />
+                            <br />
+                            <label for="sgeede_amazon_s3_bucket_id" string="Amazon S3 Bucket" />
+                            <br />
+                            <field name="sgeede_amazon_s3_bucket_id" widget="many2one" options="{'no_create': True}" />
+                            <br />
+                            <label for="sgeede_amazon_s3_presigned_expiration" string="Presigned URL Expiration (seconds)" />
+                            <br />
+                            <field name="sgeede_amazon_s3_presigned_expiration"/>
+                            <div class="alert alert-warning" style="margin-top:8px;">
+                                <i class="fa fa-exclamation-triangle" style="margin-right:6px;color:#d9534f;"/>
+                                Maximum allowed by AWS is <b>604800 seconds (7 days)</b>. If you set a higher value, the link will not work.
+                            </div>       
+                        </setting>
+                        <setting id="sgeede_amazon_s3_unique_key">
+                            <label for="sgeede_amazon_s3_unique_key" string="Unique Key (Read-Only)" />
+                            <br />
+                            <field name="sgeede_amazon_s3_unique_key" readonly="1" help="This key is used to identify the Amazon S3 integration instance. It is automatically generated and should not be changed. If you need to reset it, please contact support."/>
+                            <br />
+                            <button name="generate_unique_key" string="Generate Unique Key" type="object" class="btn btn-primary" help="Generate a new unique key for the Amazon S3 integration." />
+                            <div class="alert alert-danger" style="margin-top:8px;">
+                                <i class="fa fa-exclamation-circle" style="margin-right:6px;color:#d9534f;"/>
+                                <b>Important:</b> After restoring or duplicating a database, you <u>must</u> generate a new unique key.<br/>
+                                This ensures your Amazon S3 integration works correctly and avoids conflicts with other instances.
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Credentials" name="Credentials">
+                        <setting id="sgeede_amazon_s3_credential">
+                            <label for="sgeede_amazon_s3_access_key" string="Amazon S3 Access Key" />
+                            <br />
+                            <field name="sgeede_amazon_s3_access_key" password="True" />
+                            <br />
+                            <label for="sgeede_amazon_s3_secret_key" string="Amazon S3 Secret Key" />
+                            <br />
+                            <field name="sgeede_amazon_s3_secret_key" password="True" />
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_sgeede_amazon_s3_integration_configuration" model="ir.actions.act_window">
+        <field name="name">Configurations</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_id" ref="base.res_config_settings_view_form"/>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module' : 'sgeede_amazon_s3_integration', 'bin_size': False}</field>
+    </record>
+</odoo>

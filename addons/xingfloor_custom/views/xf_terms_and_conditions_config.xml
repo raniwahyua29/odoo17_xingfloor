@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="xf_terms_and_conditions_configuration_tree" model="ir.ui.view">
+        <field name="name">xf.terms.and.conditions.config.tree</field>
+        <field name="model">xf.terms.and.conditions.config</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="create_uid"/>
+                <field name="name" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="xf_terms_and_conditions_configuration_form" model="ir.ui.view">
+        <field name="name">xf.terms.and.conditions.config.form</field>
+        <field name="model">xf.terms.and.conditions.config</field>
+        <field name="arch" type="xml">
+            <form string="Terms and Conditions Configuration">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="note" />
+                            <field name="main_term_condition" options="{'codeview': True}" widget="html"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" />
+                    <field name="activity_ids" />
+                    <field name="message_ids" />
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_xf_terms_and_conditions_configuration" model="ir.actions.act_window">
+        <field name="name">Terms and Conditions Configuration</field>
+        <field name="res_model">xf.terms.and.conditions.config</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new Terms and Conditions Template!
+            </p>
+        </field>
+    </record>
+</odoo>
+

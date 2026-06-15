@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data>
+		<record model="ir.ui.view" id="email_compose_message_wizard_form_inherit">
+			<field name="name">mail.compose.message.form.inherit</field>
+			<field name="model">mail.compose.message</field>
+			<field name="inherit_id" ref="mail.email_compose_message_wizard_form"/>
+			<field name="arch" type="xml">
+				<xpath expr="//group//field[@name='email_from']" position="after">
+					<field name="active_model" invisible="1"></field>
+				</xpath>
+				<xpath expr="//notebook//page[@name='page_content']//div//group//field[@name='attachment_ids']" position="attributes">
+					<attribute name="invisible">1</attribute>
+				</xpath>
+				<xpath expr="//notebook//page[@name='page_content']//div//group//field[@name='template_id']" position="before">
+					<field name="is_template_readonly" invisible="1"/>
+				</xpath>
+				<xpath expr="//notebook//page[@name='page_content']//div//group//field[@name='template_id']" position="attributes">
+					<attribute name="readonly">is_template_readonly</attribute>
+				</xpath>
+				<xpath expr="//notebook//page[@name='page_settings']" position="attributes">
+					<attribute name="invisible">1</attribute>
+				</xpath>
+				<xpath expr="//notebook//page[@name='page_content']" position="inside">
+					<notebook>
+						<page string="Lines">
+							<field name="line_wizard_ids" string="">
+								<tree editable="bottom">
+									<field name="partner_id"/>
+									<field name="invoice_ids" widget="many2many_tags"/>
+									<field name="attachment_ids" widget="many2many_binary" />
+								</tree>
+							</field>
+						</page>
+					</notebook>
+				</xpath>
+				<xpath expr="//footer//button[@name='action_send_mail']" position="replace">
+					<button string="Send Multiple Emails" type="object" name="send_multiple_emails" class="oe_highlight" context="{'followup': True}"/>
+				</xpath>
+			</field>
+		</record>
+	</data>
+</odoo>

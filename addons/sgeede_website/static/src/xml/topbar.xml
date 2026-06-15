@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-inherit="knowledge.KnowledgeTopbar" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_knowledge_add_buttons')]" position="before">
+            <div class="d-flex gap-1 px-0 py-2 ps-sm-3 pe-sm-2">
+                <span><strong>Credited by</strong> : <t t-out="props.record.data.create_uid[1]"/></span>
+            </div>
+        </xpath>
+    </t>
+</templates>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="res_users_view_form_inherit" model="ir.ui.view">
+            <field name="name">base.res.users.form.inherit</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="base.view_users_form" />
+            <field name="arch" type="xml">
+                <xpath expr="//page[@name='access_rights']//group//field[@name='companies_count']" position='after'>
+                    <field name="xf_user_type_ids" widget="many2many_tags" options="{'no_create': True}" string="Role"/>
+                    <field name="sales_target" string="Sales Target" />
+                    <field name="xf_user_crm_type" string="CRM Type"/>
+                    <field name="subcon" string="Contractor"/>
+                    <field name="is_show_in_planning"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="xf_res_users_view_form" model="ir.ui.view">
+            <field name="name">xf.res.users.form.inherit</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="hr.res_users_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='action_create_employee']" position="attributes">
+                    <attribute name="invisible">not id or employee_id</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="xf_user_role_view_tree" model="ir.ui.view">
+            <field name="name">xf.user.role.view.tree</field>
+            <field name="model">res.users</field>
+            <field name="arch" type="xml">
+                <tree editable="bottom">
+                    <field name="name"/>
+                    <field name="xf_user_type_ids" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True}" />
+                    <field name="is_show_in_planning" widget="boolean_toggle"/>
+                    <field name="supervisor_ids" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True}" />
+                    <field name="menu_ids"  widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True}" />
+                    <field name="company_ids" widget="many2many_tags" options="{'no_create': True, 'color_field': 'color'}"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_xf_user_role_view_tree" model="ir.actions.act_window">
+            <field name="name">Xingfloor Users</field>
+            <field name="res_model">res.users</field>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="xf_user_role_view_tree"/>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create a new Users.
+                </p>
+            </field>
+        </record>
+
+        <record id="xf_res_users_view_form_preferences" model="ir.ui.view">
+            <field name="name">xf.res.users.preferences.form.inherit</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="base.view_users_form_simple_modif"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='property_warehouse_id']" position="after">
+                    <!-- XTF -->
+                    <field name="default_invoice_tnc" string="Default Terms and Conditions Invoice Company XTF" options="{'no_quick_create': True, 'no_create_edit' : True}" />
+                    <field name="default_sale_tnc" string="Default Terms and Conditions Sale Company XTF" options="{'no_quick_create': True, 'no_create_edit' : True}" />
+                    
+                    <!-- LH -->
+                    <field name="default_invoice_tnc_lh" string="Default Terms and Conditions Invoice Company LH" options="{'no_quick_create': True, 'no_create_edit' : True}" />
+                    <field name="default_sale_tnc_lh" string="Default Terms and Conditions Sale Company LH" options="{'no_quick_create': True, 'no_create_edit' : True}" />
+                </xpath>
+                
+            </field>
+        </record>
+        
+    </data>
+</odoo>

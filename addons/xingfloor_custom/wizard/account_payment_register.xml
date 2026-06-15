@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_view_account_payment_register_form_inherit" model="ir.ui.view">
+        <field name="name">xf.account.payment.register.form.inherit</field>
+        <field name="model">account.payment.register</field>
+        <field name="inherit_id" ref="account.view_account_payment_register_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group//group[@name='group2']" position="replace">
+                <group name="group2">
+                    <field name="is_manual_currency_rate" force_save="1"/>
+                    <field name="manual_currency_rate" string="Rate SGD per Unit" invisible="not is_manual_currency_rate" force_save="1" readonly="0"/>
+                    <label for="source_amount" invisible="not is_manual_currency_rate"/>
+                    <div name="amount_in_currency_div" class="o_row" invisible="not is_manual_currency_rate">
+                        <field name="source_amount" readonly="1" force_save="1" string="Invoice Amount in SGD"/>
+                        <field name="main_currency_id" readonly="1" force_save="1" options="{'no_create': True, 'no_open': True}" />
+                    </div>
+                    <field name="amount_in_main_currency" readonly="1" force_save="1" string="Amount to Pay" invisible="not is_manual_currency_rate"/>
+                    <field name="corrective_amount" force_save="1" readonly="1" invisible="not is_manual_currency_rate"/>
+                    <label for="amount"
+                           invisible="not can_edit_wizard"/>
+                    <div name="amount_div" class="o_row"
+                         invisible="not can_edit_wizard">
+                        <field name="amount" readonly="not group_payment"/>
+                        <!-- <field name="corrective_amount" invisible="corrective_amount == 0"/> -->
+                        <field name="currency_id"
+                               required="1"
+                               options="{'no_create': True, 'no_open': True}"
+                               groups="base.group_multi_currency"/>
+                    </div>
+                    <field name="payment_date"/>
+                    <field name="communication"
+                           invisible="not can_edit_wizard or (can_group_payments and not group_payment)"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

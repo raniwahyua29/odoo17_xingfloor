@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="sgeede_account_move_search_inherit" model="ir.ui.view">
+            <field name="name">sgeede.account.move.search.inherit</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='myinvoices']" position="after">
+                    <separator/>
+                    <filter domain="[('is_subscription', '=', True), ('payment_state', 'not in', ('paid', 'in_payment')), ('state', '!=', 'cancel')]" name="subscriptions" help="Subscriptions"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="sgeede_account_move_form_view_inherit" model="ir.ui.view">
+            <field name="name">sgeede.account.move.form.view.inherit</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='button_set_checked']" position="after">
+                    <button name="action_generate_discount_line" type="object" string="Apply Discount" invisible="state != 'draft' or is_partner_discount == False"/>
+                    <field name="is_partner_discount" invisible="1"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

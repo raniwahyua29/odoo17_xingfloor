@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="xf_mail_activity_installation_approve" model="mail.activity.type">
+            <field name="name">Installation Approval</field>
+            <field name="icon">fa-tasks</field>
+        </record>
+    </data>
+</odoo>

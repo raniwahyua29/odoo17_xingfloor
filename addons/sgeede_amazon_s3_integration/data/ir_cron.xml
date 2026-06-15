@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sgeede_amazon_s3_check_file_size" model="ir.cron">
+        <field name="name">Check Amazon S3 File Size</field>
+        <field name="model_id" ref="sgeede_amazon_s3_integration.model_sgeede_amazon_object"/>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_check_file_size()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+    </record>
+</odoo>

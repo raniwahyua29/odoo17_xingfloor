@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="xf_outstanding_balance_report_document" name="Outstanding Balance Report Data">
+        <style>
+
+        </style>
+        <div class="page">
+            <table width="100%">
+                <tr>
+                    <td width="100%" style="font-weight: bold; text-align: center;">
+                        <span t-esc="doc.company_id.xf_report_xlsx_header"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td width="100%" style="font-weight: bold; text-align: center; padding-bottom: 0; padding-top: 1rem;">
+                        <span style="font-size: 20px !important;" t-esc="doc.company_id.xf_soa_report_xlsx_details"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td width="100%" style="text-align: center; font-size: 13px; padding-top: 0;"><span>View Detail</span></td>
+                </tr>
+                <tr>
+                    <td width="100%" style="text-align: center; font-size: 13px;">
+                        <span>Start Date</span>
+                        [<span t-esc="doc.start_date.strftime('%d/%m/%Y')"/>]
+                        <span>To Date</span>
+                        [<span t-esc="doc.end_date.strftime('%d/%m/%Y')"/>]
+                    </td>
+                </tr>
+            </table>
+            <t t-set="total_sum_bill" t-value="0"/>
+            <t t-set="total_sum_payment" t-value="0"/>
+            <t t-set="total_sum_cn" t-value="0"/>
+            <t t-set="total_sum" t-value="0"/>
+            <table class="table table-striped pt-5" width="100%" style="border-collapse: separate; border-spacing: 0 5px;">
+                <thead style="display: table-header-group;">
+                    <t>
+                        <tr>
+                            <th width="6%" style="border-bottom: 1px solid black; padding-bottom: 0.5rem; font-size: 13px; font-weight: bold; text-align: left;">Date</th>
+                            <th width="13%" style="border-bottom: 1px solid black; padding-bottom: 0.5rem; font-size: 13px; font-weight: bold; text-align: left;">Bill No.</th>
+                            <th width="25%" style="border-bottom: 1px solid black; padding-bottom: 0.5rem; font-size: 13px; font-weight: bold; text-align: left;">Description</th>
+                            <th width="4%" style="border-bottom: 1px solid black; padding-bottom: 0.5rem; font-size: 13px; font-weight: bold; text-align: middle;">Days</th>
+                            <th width="6%" style="border-bottom: 1px solid black; padding-bottom: 0.5rem; font-size: 13px; font-weight: bold; text-align: left;">Due Date</th>
+                            <th width="7%" style="border-bottom: 1px solid black; padding-bottom: 0.5rem; font-size: 13px; font-weight: bold; text-align: left;">Agent</th>
+                            <th width="9%" style="border-bottom: 1px solid black; padding-bottom: 0.5rem; font-size: 13px; font-weight: bold; text-align: right;">Bill Amount</th>
+                            <th width="9%" style="border-bottom: 1px solid black; padding-bottom: 0.5rem; font-size: 13px; font-weight: bold; text-align: right;">C/N</th>
+                            <th width="10%" style="border-bottom: 1px solid black; padding-bottom: 0.5rem; font-size: 13px; font-weight: bold; text-align: right;">Current Payment</th>
+                            <th width="11%" style="border-bottom: 1px solid black; padding-bottom: 0.5rem; font-size: 13px; font-weight: bold; text-align: right;">Outstanding Balance</th>
+                        </tr>
+                    </t>
+                </thead>
+                <tbody>
+                    <!-- <tr>
+                        <td colspan="10">
+                            <div style="border-top: 1px solid black; padding-bottom: 0.5rem;" class="w-100"/>
+                            
+                        </td>
+                    </tr> -->
+                    <t t-if="doc.report_type == 'summary'">
+                        <t t-set="datas" t-value="doc._get_values()"/>
+                        <t t-foreach="datas.items()" t-as="item">
+                            <t t-set="customer_invoices" t-value="item[1]"/>
+                            <t t-if="customer_invoices">
+                                <t t-set="customer_code" t-value="customer_invoices[0]['customer_code']"/>
+                                <t t-set="currency_name" t-value="customer_invoices[0]['currency_id']"/>
+                                <tr>
+                                    <td width="6%" style="vertical-align: center; font-size: 12px; font-weight: bold; text-align: left;">
+                                        <span t-esc="customer_code"/>
+                                    </td>
+                                    <td width="60%" colspan="5" style="vertical-align: center; font-size: 12px; font-weight: bold; text-align: left;">
+                                        <span t-esc="item[0]"/>
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; font-weight: bold; text-align: right;">
+                                        <span t-esc="currency_name"/>
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; font-weight: bold; text-align: right;">
+                                        <span t-esc="currency_name"/>
+                                    </td>
+                                  <!--   <td width="10%" style="vertical-align: center; font-size: 12px; font-weight: bold; text-align: right;">
+                                        <span t-esc="currency_name"/>
+                                    </td> -->
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; font-weight: bold; text-align: right;">
+                                        <span t-esc="currency_name"/>
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; font-weight: bold; text-align: right;">
+                                        <span t-esc="currency_name"/>
+                                    </td>
+                                </tr>
+                                <t t-set="total_bill" t-value="0"/>
+                                <t t-set="total_cn" t-value="0"/>
+                                <t t-set="total_paid" t-value="0"/>
+                                <t t-set="total_payment" t-value="0"/>
+                                <t t-set="total_oustanding" t-value="0"/>
+                                <t t-foreach="customer_invoices" t-as="get_total">
+                                    <t t-set="total_bill" t-value="total_bill + float(get_total['amount'])"/>
+                                    <t t-set="total_cn" t-value="total_cn + float(get_total['cn'])"/>
+                                    <t t-set="total_paid" t-value="total_paid + float(get_total['current_paid'])"/>
+                                    <t t-set="total_payment" t-value="total_payment + float(get_total['payment_amount'])"/>
+                                    <t t-set="total_oustanding" t-value="total_oustanding +float(get_total['balance'])"/>
+                                </t>
+
+                                <t t-foreach="customer_invoices" t-as="line">
+                                    <tr style="height: 2rem;">
+                                        <td width="6%" style="vertical-align: middle; font-size: 12px; text-align: left;">
+                                            <span t-esc="line['invoice_date']"/>
+                                        </td>
+                                        <td width="13%" style="vertical-align: middle; font-size: 12px; text-align: center; border-left: 1px solid black;">
+                                            <span t-esc="line['name']"/>
+                                        </td>
+                                        <td width="25%" style="vertical-align: middle; font-size: 12px; text-align: left;">
+                                            <span t-esc="line['description']"/>
+                                        </td>
+                                        <td width="4%"
+                                            t-att-style="'vertical-align: middle; font-size: 12px; text-align: center; color: red;' if line.get('is_days_overdue') else 'vertical-align: middle; font-size: 12px; text-align: center;'">
+                                            <span t-esc="line['days_left']"/>
+                                        </td>
+                                        <td width="6%" style="vertical-align: middle; font-size: 12px; text-align: left;">
+                                            <span t-esc="line['invoice_date_due']"/>
+                                        </td>
+                                        <td width="7%" style="vertical-align: middle; font-size: 12px; text-align: left;">
+                                            <span t-esc="line['agent']"/>
+                                        </td>
+                                        <td width="9%"
+                                            t-att-style="'vertical-align: middle; font-size: 12px; text-align: right; color: red;' if line.get('is_days_overdue') else 'vertical-align: middle; font-size: 12px; text-align: right;'">
+                                            <span t-esc="'{:,.2f}'.format(line['amount'])"/>
+                                        </td>
+                                        <td width="9%" style="vertical-align: middle; font-size: 12px; text-align: right;">
+                                            <span t-esc="'{:,.2f}'.format(line['cn'])"/>
+                                        </td>
+                                       <!--  <td width="10%"  style="vertical-align: middle; font-size: 12px; text-align: right;">
+                                            <span t-esc="'{:,.2f}'.format(line['current_paid'])"/>
+                                        </td> -->
+                                        <td width="10%" style="vertical-align: middle; font-size: 12px; text-align: right;">
+                                            <span t-esc="'{:,.2f}'.format(line['payment_amount'])"/>
+                                        </td>
+                                        <td width="11%"
+                                            t-att-style="'vertical-align: middle; font-size: 12px; text-align: right; color: red;' if line.get('is_days_overdue') else 'vertical-align: middle; font-size: 12px; text-align: right;'">
+                                            <span t-esc="'{:,.2f}'.format(line['balance'])"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <tr style="margin-top: 3rem !important;">
+                                    <td colspan="10" style="vertical-align: center; font-size: 12px; text-align: left; border-bottom: 1px dashed black;" width="100%"/>
+                                </tr>
+                                <tr style="margin-top: 3rem !important;">
+                                    <td width="60%" colspan="6" style="vertical-align: center; font-size: 12px; text-align: left;">
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; text-align: right;">
+                                        <span t-esc="'{:,.2f}'.format(total_bill)"/>
+                                        <t t-set="total_sum_bill" t-value="total_sum_bill+total_bill"/> 
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; text-align: right;">
+                                        <span t-esc="'{:,.2f}'.format(total_cn)"/>
+                                        <t t-set="total_sum_cn" t-value="total_sum_cn+total_cn"/> 
+                                    </td>
+                                    <!-- <td width="10%"  style="vertical-align: center; font-size: 12px; text-align: right;">
+                                        <span t-esc="'{:,.2f}'.format(total_paid)"/>
+                                    </td> -->
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; text-align: right;">
+                                        <span t-esc="'{:,.2f}'.format(total_payment)"/>
+                                        <t t-set="total_sum_payment" t-value="total_sum_payment+total_payment"/>  
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; text-align: right;">
+                                        <span t-esc="'{:,.2f}'.format(total_oustanding)"/>
+                                        <t t-set="total_sum" t-value="total_sum+total_oustanding"/>
+                                    </td>
+                                </tr>
+                                <tr style="margin-top: 3rem !important;">
+                                    <td colspan="10" style="vertical-align: center; font-size: 12px; text-align: left; padding-bottom: 1rem;" width="100%"/>
+                                </tr>
+                            </t>
+                        </t>
+                    </t>
+
+
+                    <t t-else="">
+                        <t t-set="datas" t-value="doc._get_soa_salesperson_values()"/>
+                        <t t-foreach="datas.items()" t-as="item">
+                            <t t-set="customer_invoices" t-value="item[1]"/>
+                            <t t-if="customer_invoices">
+                                <t t-set="customer_code" t-value="customer_invoices[0]['customer_code']"/>
+                                <t t-set="currency_name" t-value="customer_invoices[0]['currency_id']"/>
+                                <tr>
+                                    <td width="6%" style="vertical-align: center; font-size: 12px; font-weight: bold; text-align: left;">
+                                        <span t-esc="customer_code"/>
+                                    </td>
+                                    <td width="60%" colspan="5" style="vertical-align: center; font-size: 12px; font-weight: bold; text-align: left;">
+                                        <span t-esc="item[0]"/>
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; font-weight: bold; text-align: right;">
+                                        <span t-esc="currency_name"/>
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; font-weight: bold; text-align: right;">
+                                        <span t-esc="currency_name"/>
+                                    </td>
+                                    <!-- <td width="10%" style="vertical-align: center; font-size: 12px; font-weight: bold; text-align: right;">
+                                        <span t-esc="currency_name"/>
+                                    </td> -->
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; font-weight: bold; text-align: right;">
+                                        <span t-esc="currency_name"/>
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; font-weight: bold; text-align: right;">
+                                        <span t-esc="currency_name"/>
+                                    </td>
+                                </tr>
+                                <t t-set="total_bill" t-value="0"/>
+                                <t t-set="total_cn" t-value="0"/>
+                                <t t-set="total_paid" t-value="0"/>
+                                <t t-set="total_payment" t-value="0"/>
+                                <t t-set="total_oustanding" t-value="0"/>
+                                <t t-foreach="customer_invoices" t-as="get_total">
+                                    <t t-set="total_bill" t-value="total_bill + float(get_total['amount'])"/>
+                                    <t t-set="total_cn" t-value="total_cn + float(get_total['cn'])"/>
+                                    <t t-set="total_paid" t-value="total_paid + float(get_total['current_paid'])"/>
+                                    <t t-set="total_payment" t-value="total_payment + float(get_total['payment_amount'])"/>
+                                    <t t-set="total_oustanding" t-value="total_oustanding +float(get_total['balance'])"/>
+                                </t>
+
+                                <t t-foreach="customer_invoices" t-as="line">
+                                    <tr style="height: 2rem;">
+                                        <td width="6%" style="vertical-align: middle; font-size: 12px; text-align: left;">
+                                            <span t-esc="line['invoice_date']"/>
+                                        </td>
+                                        <td width="13%" style="vertical-align: middle; font-size: 12px; text-align: center; border-left: 1px solid black;">
+                                            <span t-esc="line['name']"/>
+                                        </td>
+                                        <td width="25%" style="vertical-align: middle; font-size: 12px; text-align: left;">
+                                            <span t-esc="line['description']"/>
+                                        </td>
+                                        <td width="4%"
+                                            t-att-style="'vertical-align: middle; font-size: 12px; text-align: center; color: red;' if line.get('is_days_overdue') else 'vertical-align: middle; font-size: 12px; text-align: center;'">
+                                            <span t-esc="line['days_left']"/>
+                                        </td>
+                                        <td width="6%" style="vertical-align: middle; font-size: 12px; text-align: left;">
+                                            <span t-esc="line['invoice_date_due']"/>
+                                        </td>
+                                        <td width="7%" style="vertical-align: middle; font-size: 12px; text-align: left;">
+                                            <span t-esc="line['agent']"/>
+                                        </td>
+                                        <td width="9%"
+                                            t-att-style="'vertical-align: middle; font-size: 12px; text-align: right; color: red;' if line.get('is_days_overdue') else 'vertical-align: middle; font-size: 12px; text-align: right;'">
+                                            <span t-esc="'{:,.2f}'.format(line['amount'])"/>
+                                        </td>
+                                        <td width="9%" style="vertical-align: middle; font-size: 12px; text-align: right;">
+                                            <span t-esc="'{:,.2f}'.format(line['cn'])"/>
+                                        </td>
+                                        <!-- <td width="10%"  style="vertical-align: middle; font-size: 12px; text-align: right;">
+                                            <span t-esc="'{:,.2f}'.format(line['current_paid'])"/>
+                                        </td> -->
+                                        <td width="10%" style="vertical-align: middle; font-size: 12px; text-align: right;">
+                                            <span t-esc="'{:,.2f}'.format(line['payment_amount'])"/>
+                                        </td>
+                                        <td width="11%"
+                                            t-att-style="'vertical-align: middle; font-size: 12px; text-align: right; color: red;' if line.get('is_days_overdue') else 'vertical-align: middle; font-size: 12px; text-align: right;'">
+                                            <span t-esc="'{:,.2f}'.format(line['balance'])"/>
+                                        </td>
+
+                                    </tr>
+                                </t>
+                                <tr style="margin-top: 3rem !important;">
+                                    <td colspan="10" style="vertical-align: center; font-size: 12px; text-align: left; border-bottom: 1px dashed black;" width="100%"/>
+                                </tr>
+                                <tr style="margin-top: 3rem !important;">
+                                    <td width="60%" colspan="6" style="vertical-align: center; font-size: 12px; text-align: left;">
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; text-align: right;">
+                                        <span t-esc="'{:,.2f}'.format(total_bill)"/>
+                                        <t t-set="total_sum_bill" t-value="total_sum_bill+total_bill"/> 
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; text-align: right;">
+                                        <span t-esc="'{:,.2f}'.format(total_cn)"/>
+                                        <t t-set="total_sum_cn" t-value="total_sum_cn+total_cn"/> 
+                                    </td>
+                                    <!-- <td width="10%"  style="vertical-align: center; font-size: 12px; text-align: right;">
+                                        <span t-esc="'{:,.2f}'.format(total_paid)"/>
+                                    </td> -->
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; text-align: right;">
+                                        <span t-esc="'{:,.2f}'.format(total_payment)"/>
+                                        <t t-set="total_sum_payment" t-value="total_sum_payment+total_payment"/>  
+                                    </td>
+                                    <td width="10%" style="vertical-align: center; font-size: 12px; text-align: right;">
+                                        <span t-esc="'{:,.2f}'.format(total_oustanding)"/>
+                                        <t t-set="total_sum" t-value="total_sum+total_oustanding"/>
+                                    </td>
+                                </tr>
+                                <tr style="margin-top: 3rem !important;">
+                                    <td colspan="10" style="vertical-align: center; font-size: 12px; text-align: left; padding-bottom: 1rem;" width="100%"/>
+                                </tr>
+                            </t>
+                        </t>
+                    </t>
+                </tbody>
+            </table>
+            <table class="table" width="100%" style="border-collapse: separate; border-spacing: 0 5px; border-top: 1px solid black;">
+                <tr style="margin-top: 3rem !important;">
+                    <td width="50%" />
+                    <td width="10%" style="vertical-align: center; font-size: 12px; text-align: left; font-weight: bold;">
+                        TOTAL SUM
+                    </td>
+
+
+                    <td width="10%" style="vertical-align: end; font-size: 12px; text-align: right;">
+                        <t t-esc="'{:,.2f}'.format(total_sum_bill)"/>
+                    </td>
+                    <td width="10%" style="vertical-align: end; font-size: 12px; text-align: right;">
+                        <t t-esc="'{:,.2f}'.format(total_sum_cn)"/>
+                    </td>
+                    <td width="10%" style="vertical-align: end; font-size: 12px; text-align: right;">
+                        <t t-esc="'{:,.2f}'.format(total_sum_payment)"/>
+                    </td>
+                    <td width="10%" style="vertical-align: center; font-size: 12px; text-align: right;">
+                        <t t-esc="'{:,.2f}'.format(total_sum)"/>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="footer">
+            <table width="100%" style="border: 0px solid white;">
+                <tr>
+                    <td width="50%">
+                        <t t-set="print_date" t-value="doc.today_date.strftime('%d/%m/%Y')"/>
+                        <span style="font-size: 12px; vertical-align: middle; text-align: left;">Printed on </span>
+                        <span style="font-size: 12px; vertical-align: middle; text-align: left;" t-esc="print_date"/>
+                    </td>
+                    <td style="text-align: right; font-size: 12px; font-weight: bold;" width="50%">
+                        <p>Page <span class="page" /></p>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </template>
+
+    <template id="xf_outstanding_balance_pdf_report" name="Outstanding Balance Report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="xingfloor_custom.xf_outstanding_balance_report_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

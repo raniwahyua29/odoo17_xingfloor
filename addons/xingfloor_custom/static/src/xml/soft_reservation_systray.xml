@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="xingfloor_custom.SoftReservationSystray">
+        <Dropdown position="'bottom-end'" autoOpen="false" beforeOpen.bind="onBeforeOpen" class="'me-3'">
+            <t t-set-slot="toggler">
+                <i class="fa fa-lg fa-th-list" role="img" aria-label="Soft Reservations"/>
+                <span t-if="state.unreadCount > 0" class="o_NotificationBadge_badge badge rounded-pill bg-danger">
+                    <t t-esc="state.unreadCount" />
+                </span>
+            </t>
+            <t t-set-slot="default">
+                <div class="o-mail-ActivityMenu" style="width: 350px; max-height: 400px; overflow-y: auto;">
+                    <div class="p-2 border-bottom d-flex justify-content-between align-items-center">
+                        <span class="fw-bold">Soft Reservation Notifications</span>
+                    </div>
+                    <div t-if="state.notifications.length === 0" class="p-3 text-center text-muted">
+                        No new notifications.
+                    </div>
+                    <div class="list-group list-group-flush">
+                        <t t-foreach="state.notifications" t-as="notif" t-key="notif.id">
+                            <div class="list-group-item list-group-item-action d-flex p-2 cursor-pointer" t-on-click="() => this.openNotification(notif)">
+                                <div class="flex-grow-1 overflow-hidden">
+                                    <div class="d-flex justify-content-between">
+                                        <span class="fw-bold text-truncate"><t t-esc="notif.user_id ? notif.user_id[1] : 'System'"/></span>
+                                        <span class="text-muted small"><t t-esc="notif.create_date"/></span>
+                                    </div>
+                                    <div class="text-muted text-wrap small mt-1">
+                                        <t t-esc="notif.description"/>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-link text-muted ms-2" t-on-click.stop="() => this.markAsRead(notif)" title="Mark as Read">
+                                    <i class="fa fa-times"/>
+                                </button>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </t>
+        </Dropdown>
+    </t>
+</templates>

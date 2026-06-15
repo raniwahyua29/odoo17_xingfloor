@@ -1,0 +1,66 @@
+.o-mail-ChatterContainer {
+    padding: 0.5rem 0 !important;
+
+    @include media-breakpoint-up(md) {
+        padding: 0.5rem 1rem !important;
+    }
+
+    @include media-breakpoint-up(xxl) {
+        padding: 0.5rem 0 !important;
+    }
+
+    .o-mail-Thread {
+        background: #FFFFFF;
+        margin: 16px;
+        border: 1px solid #F0F0F0;
+        border-radius: 0.25rem;
+
+        @include media-breakpoint-down(md) {
+            margin: 0 -16px;
+            border-width: 1px 0 1px 0;
+            border-radius: 0;
+        }
+
+        .o-mail-DateSection {
+            margin-bottom: 5px;
+            text-transform: uppercase;
+
+            hr {
+                height: 0;
+            }
+        }
+
+        .o-mail-Message {
+            padding: 20px !important;
+            background: #F7F8F9;
+            margin: 16px;
+            border-radius: 0.25rem;
+            border: 1px solid #F0F0F0;
+        }
+    }
+
+    .o-mail-Chatter-top {
+        .o-mail-Chatter-topbar {
+            @include media-breakpoint-down(md) {
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+        }
+
+        .o-mail-Followers {
+            sup {
+                background: #DDDDDD;
+                border-radius: 100%;
+                width: 18px;
+                height: 16px;
+                display: inline-block;
+                text-align: center;
+                top: 0px;
+                vertical-align: baseline;
+                padding: 8px 2px !important;
+                font-size: 12px;
+                border: 1px solid #CCCCCC;
+            }
+        }
+    }
+}

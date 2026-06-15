@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_combine_delivery_wizard_form_transfer" model="ir.ui.view">
+        <field name="name">xf.combine.delivery.wizard.transfer.form</field>
+        <field name="model">xf.combine.delivery.wizard.transfer</field>
+        <field name="arch" type="xml">
+            <form string="Combine Delivery">
+                <group>
+                    <field name="sale_order_id" invisible="1"/>
+                    <field name="sale_order_id" invisible="1"/>
+                    <field name="picking_ids"
+                       widget="many2many_tags"
+                       options="{'no_quick_create': True, 'no_create_edit': True}"
+                       required="1"/>
+  
+ 
+                </group>
+                <footer>
+                    <button string="Combine" type="object" name="action_combine" class="btn-primary"/>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

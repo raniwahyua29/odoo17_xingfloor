@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_view_select_partner_form" model="ir.ui.view">
+        <field name="name">xf.view.select.partner.wizard.form</field>
+        <field name="model">xf.select.partner.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Search: Customer">
+                <notebook>
+                    <page>
+                        <field name="xf_select_partnerline_wiz_ids">
+                            <tree editable="bottom" create="0" delete="0" edit="0">
+                                <field name="partner_id"/>
+                                <field name="name"/>
+                                <field name="email"/>
+                                <field name="parent_id"/>
+                                <field name="salesperson_ids" widget="many2many_tags"/>
+                                <button string="Add" name="action_add_partner" type="object" class="oe_highlight"/>
+                            </tree>
+                        </field>
+                    </page>
+                </notebook>
+            </form>
+        </field>
+    </record>
+</odoo>

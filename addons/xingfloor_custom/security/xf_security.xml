@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_sales_manager_group" model="res.groups">
+        <field name="name">Sales Manager XTF (Forecast View Jobsite Access)</field>
+    </record>
+    <record id="xf_pricelist_approver_group" model="res.groups">
+        <field name="name">Pricelist Approver XTF</field>
+    </record>
+    <record id="xf_touchup_repair_minimum_approver_group" model="res.groups">
+        <field name="name">Touchup Repair Minimum Approver XTF</field>
+    </record>
+    <record id="xf_credit_limit_approver_group" model="res.groups">
+        <field name="name">Credit Limit Approver XTF</field>
+    </record>
+    <record id="xf_license_users" model="res.groups">
+        <field name="name">License Users XTF</field>
+    </record>
+    <record id="xf_group_salesperson_1" model="res.groups">
+        <field name="name">Portal User: Salesperson A XTF</field>
+    </record>
+    <record id="xf_group_salesperson_2" model="res.groups">
+        <field name="name">Portal User: Salesperson B XTF</field>
+    </record>
+    <record id="xf_group_prepare" model="res.groups">
+        <field name="name">Portal User: Prepare XTF</field>
+    </record>
+    <record id="xf_group_driver" model="res.groups">
+        <field name="name">Portal User: Driver XTF</field>
+    </record>
+    <record id="xf_group_installer" model="res.groups">
+        <field name="name">Portal User: Installer XTF</field>
+    </record>
+    <record id="xf_group_admin" model="res.groups">
+        <field name="name">Portal User: Admin XTF</field>
+    </record>
+    <record id="xf_group_surveyor" model="res.groups">
+        <field name="name">Portal User: Surveyor XTF</field>
+    </record>
+    <record id="xf_group_installer_and_prepare" model="res.groups">
+        <field name="name">Portal User: Installer &amp; Prepare XTF</field>
+    </record>
+    <record id="xf_group_installer_and_driver" model="res.groups">
+        <field name="name">Portal User: Installer &amp; Driver XTF</field>
+    </record>
+    <record id="xf_group_installment_approver" model="res.groups">
+        <field name="name">Xf Installment Approver XTF</field>
+    </record>
+    <record id="xf_group_margin_view_so_line" model="res.groups">
+        <field name="name">Margin Column SO Line Viewer XTF</field>
+    </record>
+    <record id="xf_group_cost_view_so_line" model="res.groups">
+        <field name="name">Cost Column SO Line Viewer XTF</field>
+    </record>
+    <record id="xf_group_report_administrator" model="res.groups">
+        <field name="name">Report Accounting XTF</field>
+    </record>
+    <record id="xf_group_head_surveyor" model="res.groups">
+        <field name="name">Head Surveyor XTF</field>
+    </record>
+    <record id="xf_group_contact_deletion" model="res.groups">
+        <field name="name">Contact Deletion Admin XTF</field>
+    </record>
+    <record id="xf_group_personal_assistant" model="res.groups">
+        <field name="name">Personal Assistant XTF</field>
+    </record>
+    <record id="xf_group_invoice_creation" model="res.groups">
+        <field name="name">Invoice Creation XTF</field>
+    </record>
+    <record id="xf_group_living_hut_administrator" model="res.groups">
+        <field name="name">Living Hut Administrator XTF</field>
+    </record>
+    <record id="xf_group_bypass_stock_users" model="res.groups">
+        <field name="name">Bypass Stock Users XTF</field>
+    </record>
+    <record id="xf_group_special_lock_date" model="res.groups">
+        <field name="name">Special Lock Date Users XTF</field>
+    </record>
+    <record id="xf_group_subcon_users" model="res.groups">
+        <field name="name">Subcon Users XTF</field>
+    </record>
+</odoo>

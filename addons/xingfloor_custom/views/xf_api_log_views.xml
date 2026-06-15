@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_view_api_log_tree" model="ir.ui.view">
+        <field name="name">xf.api.log.tree</field>
+        <field name="model">xf.api.log</field>
+        <field name="arch" type="xml">
+            <tree create="0" delete="0" edit="0">
+                <field name="create_date"/>
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="message"/>
+                <field name="res_id"/>
+                <field name="res_name"/>
+                <field name="state" decoration-success="state == 'success'" decoration-danger="state == 'failed'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_xf_api_log" model="ir.actions.act_window">
+        <field name="name">API Log Action</field>
+        <field name="res_model">xf.api.log</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{'search_default_today': 1}</field>
+        <field name="search_view_id" ref="xingfloor_custom.xf_api_log_search_view"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new API Log
+            </p>
+        </field>
+    </record>
+</odoo>

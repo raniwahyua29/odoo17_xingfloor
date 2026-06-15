@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_fcm_token_tree_view" model="ir.ui.view">
+        <field name="name">xf.fcm.token.tree.view</field>
+        <field name="model">xf.fcm.token</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="user_id" string="User" />
+                <field name="device_id" string="Device ID" />
+                <field name="fcm_token" string="FCM Token" />
+                <field name="user_agent" string="User Agent" />
+                <field name="create_date" string="Created At" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="xf_fcm_token_form_view" model="ir.ui.view">
+        <field name="name">xf.fcm.token.form.view</field>
+        <field name="model">xf.fcm.token</field>
+        <field name="arch" type="xml">
+            <form string="FCM Token">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="user_id" />
+                            <field name="device_id" />
+                            <field name="fcm_token" />
+                            <field name="user_agent" />
+                            <field name="create_date" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="xf_fcm_token_search_view" model="ir.ui.view">
+        <field name="name">xf.fcm.token.search.view</field>
+        <field name="model">xf.fcm.token</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="user_id" string="User" />
+                <field name="device_id" string="Device ID" />
+                <field name="fcm_token" string="FCM Token" />
+                <field name="user_agent" string="User Agent" />
+                <field name="create_date" string="Created At" />
+            </search>
+        </field>
+    </record>
+
+    <record id="xf_fcm_token_action" model="ir.actions.act_window">
+        <field name="name">FCM Token</field>
+        <field name="res_model">xf.fcm.token</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'create': False, 'group_by': 'user_id'}</field>
+        <field name="search_view_id" ref="xf_fcm_token_search_view" />
+    </record>
+</odoo>

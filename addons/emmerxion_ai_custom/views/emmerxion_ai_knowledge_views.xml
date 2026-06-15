@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_emmerxion_ai_knowledge_tree" model="ir.ui.view">
+        <field name="name">emmerxion.ai.knowledge.tree</field>
+        <field name="model">emmerxion.ai.knowledge</field>
+        <field name="arch" type="xml">
+            <tree string="AI Knowledge">
+                <field name="name"/>
+                <field name="attachment"/>
+                <field name="is_uploaded"/>
+                <field name="is_update_required"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_emmerxion_ai_knowledge_form" model="ir.ui.view">
+        <field name="name">emmerxion.ai.knowledge.form</field>
+        <field name="model">emmerxion.ai.knowledge</field>
+        <field name="arch" type="xml">
+            <form string="AI Knowledge">
+                <header>
+                    <button type="object" name="action_upload_knowledge" invisible="is_uploaded" string="Upload to S3" class="oe_highlight"/>
+                    <button type="object" name="action_upload_knowledge" invisible="not is_uploaded" string="Update to S3" class="oe_highlight"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" invisible="1" required="1"/>
+                            <field name="attachment" filename="name" widget="binary" options="{'accepted_file_extensions': '.pdf'}" required="1"/>
+                            <field name="etag" invisible="not is_uploaded" readonly="1"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+
+                        <group>
+                            <field name="is_uploaded" readonly="1"/>
+                            <field name="is_update_required"/>
+                        </group>
+                    </group>
+
+                    <separator string="Metadata" colspan="4"/>
+                    <field name="ai_knowledge_metadata_ids" nolabel="1">
+                        <tree editable="bottom">
+                            <field name="name" required="1"/>
+                            <field name="value" required="1"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_emmerxion_ai_knowledge_metadata_tree" model="ir.ui.view">
+        <field name="name">emmerxion.ai.knowledge.metadata.tree</field>
+        <field name="model">emmerxion.ai.knowledge.metadata</field>
+        <field name="arch" type="xml">
+            <tree string="AI Knowledge Metadata">
+                <field name="name"/>
+                <field name="value"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_emmerxion_ai_knowledge_metadata_form" model="ir.ui.view">
+        <field name="name">emmerxion.ai.knowledge.metadata.form</field>
+        <field name="model">emmerxion.ai.knowledge.metadata</field>
+        <field name="arch" type="xml">
+            <form string="AI Knowledge">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" required="1"/>
+                        </group>
+                        <group>
+                            <field name="value" required="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_emmerxion_ai_knowledge" model="ir.actions.act_window">
+        <field name="name">AI Knowledge</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">emmerxion.ai.knowledge</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Click create button to create new knowledge file for AI.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_emmerxion_ai_knowledge"
+        parent="menu_emmerxion_ai_root"
+        sequence="5"
+        name="AI Knowledge"
+        action="action_emmerxion_ai_knowledge"/>
+</odoo>

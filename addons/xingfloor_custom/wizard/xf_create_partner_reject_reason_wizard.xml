@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<record id="view_partner_reject_reason_wizard_form" model="ir.ui.view">
+    <field name="name">xf.partner.reject.reason.wizard.form</field>
+    <field name="model">xf.partner.reject.reason.wizard</field>
+    <field name="arch" type="xml">
+        <form string="Reason for Rejection">
+            <sheet>
+                <group>
+                    <field name="reason" widget="textarea"/>
+                </group>
+                <footer>
+                    <button string="Confirm Reject" type="object" name="action_confirm_reject" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </sheet>
+        </form>
+    </field>
+</record>
+</odoo>

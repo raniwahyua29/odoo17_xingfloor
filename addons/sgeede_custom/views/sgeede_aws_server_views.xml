@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_sgeede_aws_server_tree" model="ir.ui.view">
+            <field name="name">Server Analysis</field>
+            <field name="model">sgeede.aws.server</field>
+            <field name="arch" type="xml">
+                <tree editable="bottom" delete="0" decoration-info="percentage_ri &gt; 1" decoration-danger="percentage_ri &lt; 0.25">
+                    <field name="name" readonly="is_api"/>
+                    <field name="category_id"/>
+                    <field name="server_type"/>
+                    <field name="cost" widget='monetary' options="{'currency_field': 'default_currency_id'}"/>
+                    <field name="cost_ri" widget='monetary' options="{'currency_field': 'default_currency_id'}"/>
+                    <field name="subscription_id"/>
+                    <field name="plan_id"/>
+                    <field name="fee_in_currency" widget='monetary' options="{'currency_field': 'default_currency_id'}"/>
+                    <field name="fee" widget='monetary' options="{'currency_field': 'subs_currency_id'}" column_invisible="1"/>
+                    <field name="currency_id" column_invisible="1"/>
+                    <field name="subs_currency_id" column_invisible="1"/>
+                    <field name="margin" readonly="1" digits="[12, 2]" optional="show" sum="Total Margin"/>
+                    <field name="margin_ri" readonly="1" digits="[12, 2]" optional="show" sum="Total Margin RI"/>
+                    <field name="percentage" readonly="1" widget="percentage" optional="show"/>
+                    <field name="percentage_ri" readonly="1" widget="percentage" optional="show"/>
+                    <field name="state_id" required="1" optional="show"/>
+                    <field name="remarks" optional="show"/>
+                    <field name="note" optional="hide"/>
+                    <field name="is_api" column_invisible="1"/>
+                    <field name="default_currency_id" column_invisible="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_sgeede_aws_server_search" model="ir.ui.view">
+            <field name="name">sgeede.aws.server.search</field>
+            <field name="model">sgeede.aws.server</field>
+            <field name="arch" type="xml">
+                <search string="Search AWS Server">
+                    <field name="name" string="Server"/>
+                    <field name="server_type" string="Server Type"/>
+                    <field name="subscription_id" string="Subscription"/>
+                    <field name="percentage" string="Percentage"/>
+                    <field name="percentage_ri" string="Percentage RI"/>
+                    <field name="state_id" string="State"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Server Type" name="group_by_server_type" domain="[]" context="{'group_by': 'server_type'}"/>
+                        <filter string="State" name="group_by_server_state" domain="[]" context="{'group_by': 'state_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_sgeede_aws_server" model="ir.actions.act_window">
+            <field name="name">Server Analysis</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">sgeede.aws.server</field>
+            <field name="view_mode">tree</field>
+        </record>
+
+        <record id="view_sgeede_aws_server_type_tree" model="ir.ui.view">
+            <field name="name">Server Type</field>
+            <field name="model">sgeede.aws.server.type</field>
+            <field name="arch" type="xml">
+                <tree editable="bottom">
+                    <field name="name" required="1"/>
+                    <field name="currency_id" required="1"/>
+                    <field name="cost" required="1"/>
+                    <field name="cost_ri"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_sgeede_aws_server_type" model="ir.actions.act_window">
+            <field name="name">Server Type</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">sgeede.aws.server.type</field>
+            <field name="view_mode">tree</field>
+        </record>
+
+        <record id="view_sgeede_aws_state_tree" model="ir.ui.view">
+            <field name="name">Server State</field>
+            <field name="model">sgeede.aws.server.state</field>
+            <field name="arch" type="xml">
+                <tree editable="bottom">
+                    <field name="name" required="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_sgeede_aws_server_state" model="ir.actions.act_window">
+            <field name="name">Server State</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">sgeede.aws.server.state</field>
+            <field name="view_mode">tree</field>
+        </record>
+
+        <record id="view_sgeede_aws_category_tree" model="ir.ui.view">
+            <field name="name">AWS Categroy</field>
+            <field name="model">sgeede.aws.server.category</field>
+            <field name="arch" type="xml">
+                <tree editable="bottom">
+                    <field name="name" required="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_sgeede_aws_category" model="ir.actions.act_window">
+            <field name="name">AWS Category</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">sgeede.aws.server.category</field>
+            <field name="view_mode">tree</field>
+        </record>
+
+        <menuitem id="account_reports_sgeede_aws_server_menu" name="SGEEDE AWS Server" parent="account.menu_finance_reports" sequence="5">
+            <menuitem id="menu_action_sgeede_aws_server" name="Server Analysis" action="action_sgeede_aws_server"/>
+            <menuitem id="menu_action_sgeede_aws_server_state" name="Server State" action="action_sgeede_aws_server_state"/>
+            <menuitem id="menu_action_sgeede_aws_server_category" name="AWS Category" action="action_sgeede_aws_category"/>
+            <menuitem id="menu_action_sgeede_aws_server_type" name="Server Type" action="action_sgeede_aws_server_type"/>
+        </menuitem>
+    </data>
+</odoo>

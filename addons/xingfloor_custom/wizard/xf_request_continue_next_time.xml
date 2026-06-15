@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_request_continue_next_time_wizard_form" model="ir.ui.view">
+        <field name="name">xf.request.continue.next.time.wizard.form</field>
+        <field name="model">xf.request.continue.next.time.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Request Continue Next Time">
+                <group>
+                    <field name="task_id" readonly="1" invisible="not task_id" />
+                    <field name="installation_date" readonly="1"/>
+                    <field name="reason" required="1" />
+                    <field name="continue_next_time_request_date" required="1"/>
+                </group>
+                <footer>
+                    <button string="Submit" type="object" name="action_request_continue_next_time" class="btn-primary"/>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

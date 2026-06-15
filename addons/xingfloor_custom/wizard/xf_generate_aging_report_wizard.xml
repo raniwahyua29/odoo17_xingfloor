@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_generate_aging_report_wizard_form" model="ir.ui.view">
+        <field name="name">xf.generate.aging.report.wizard.form</field>
+        <field name="model">xf.generate.aging.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Aging Report" class="oe_form">
+                <group>
+                    <group>
+                        <field name="start_date" required="1"/>
+                        <field name="end_date" required="1"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="View Invoices" type="object" name="action_view_invoices" class="btn btn-primary"/>
+                    <button string="Print Xlsx" type="object" name="action_print_aging_xlsx" class="btn btn-primary"/>
+                    <button string="Close" class="btn btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_generate_aging_report_wizard">
+        <field name="name">Aging Report</field>
+        <field name="res_model">xf.generate.aging.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

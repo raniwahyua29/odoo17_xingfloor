@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_emmerxion_ai_chat" model="ir.actions.act_url">
+        <field name="name">Emmerxion AI</field>
+        <field name="url">/emmerxion/ai</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem name="Emmerxion AI"
+        id="menu_emmerxion_ai_root"
+        sequence="100"
+        web_icon="emmerxion_ai_custom,static/description/icon.png"/>
+
+    <menuitem id="menu_emmerxion_ai_chat"
+        parent="menu_emmerxion_ai_root"
+        sequence="10"
+        name="Emmerxion AI"
+        action="action_emmerxion_ai_chat"/>
+</odoo>

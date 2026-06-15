@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_penalty_report_view_wizard" model="ir.ui.view">
+        <field name="name">xf.penalty.report.view.wizard</field>
+        <field name="model">xf.penalty.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Penalty Report" class="oe_form">
+                <group>
+                    <group>
+                        <field name="date_from" required="1"/>
+                        <field name="date_to" required="1"/>
+                    </group>
+                </group>
+                <notebook>
+                    <page string="Penalty Lines">
+                        <field name="penalty_line_ids">
+                            <tree editable="bottom" edit="0" delete="0" create="0">
+                                <field name="installer_id" options="{'no_quick_create': True, 'no_create_edit' : True}" readonly="1" force_save="1"/>
+                                <field name="sale_ids" options="{'no_quick_create': True, 'no_create_edit' : True}" readonly="1" force_save="1" widget="many2many_tags"/>
+                                <field name="touch_up_ids" readonly="1" force_save="1" widget="many2many_tags"/>
+                                <field name="penalty_amount" readonly="1" force_save="1"/>
+                            </tree>
+                        </field>
+                    </page>
+                </notebook>
+                <footer>    
+                   <button name="action_print_pdf" type="object" string="PRINT PDF" class="btn-primary"/>
+                    <button name="action_print_xlsx" type="object" string="PRINT XLSX" class="btn-primary"/>
+                    <button string="Close" class="btn btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="xf_action_open_penalty_report" model="ir.actions.act_window">
+        <field name="name">Penalty Report</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">xf.penalty.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

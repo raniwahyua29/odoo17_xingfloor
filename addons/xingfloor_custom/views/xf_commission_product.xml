@@ -1,0 +1,8 @@
+<odoo>
+    <record id="product_commission" model="product.product">
+        <field name="name">Commission</field>
+        <field name="type">service</field>
+        <field name="purchase_ok">True</field>
+        <field name="sale_ok">False</field>
+    </record>
+</odoo>

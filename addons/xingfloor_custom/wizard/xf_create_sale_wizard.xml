@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xf_create_sale_wizard" model="ir.ui.view">
+        <field name="name">xf.create.sale.wizard.form</field>
+        <field name="model">xf.create.sale.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Create Sale Order" class="oe_form">
+                <sheet>
+                    <group>
+                        <field name="reserve_id" readonly="1" />
+                        <field name="partner_id" readonly="1" />
+                        <field name="jobsite_address" required="1" />
+                        <field name="delivery_date" required="1" />
+                        <field name="installation_date" required="1" />
+                        <field name="driver_id" required="1" />
+                        <field name="installer_domain" invisible="1"></field>
+                        <field name="installer_ids" options="{'no_quick_create': True, 'no_create_edit' : True}" domain="[('id', 'in', installer_domain)]" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_create_so" type="object" string="Create SO" class="btn-primary" />
+                    <button string="Cancel" type="action" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

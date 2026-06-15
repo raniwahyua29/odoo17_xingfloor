@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="account_move_tree_inherit_custom" model="ir.ui.view">
+            <field name="name">account.move.tree.inherit.custom</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_invoice_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='state']" position="after">
+                    <field name="is_sync_invoice" readonly="1"/>
+                </xpath>
+
+                <xpath expr="//field[@name='l10n_id_tax_number']" position="replace">
+                    <field name="description_line"/>
+                </xpath>
+
+                <xpath expr="//button[@name='action_register_payment']" position="after">
+                    <button name="action_open_sync_invoice" type="object" string="Sync Invoice" groups="account.group_account_user"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="account_move_journal_entry_tree_inherit_custom" model="ir.ui.view">
+            <field name="name">account.move.journal.entry.tree.inherit.custom</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='company_currency_id']" position="before">
+                    <header>
+                        <button name="action_open_sync_journal_entry" type="object" string="Sync Journal Entry" groups="account.group_account_user"/>
+                    </header>
+                </xpath>
+                <xpath expr="//field[@name='activity_ids']" position="after">
+                    <field name="is_sync_journal_entry"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="account_move_form_inherit_custom" model="ir.ui.view">
+            <field name="name">account.move.form.inherit.custom</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='invoice_vendor_bill_id']" position="after">
+                    <field name="is_sync_journal_entry" invisible="move_type != 'entry'"/>
+                    <field name="is_sync_invoice" invisible="move_type != 'out_invoice'"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,1178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<!-- ACTION -->
+	<record id="xf_view_reserve_order_form1" model="ir.ui.view">
+        <field name="name">xf.reserve.order.form1</field>
+        <field name="model">sale.order</field>
+        <field name="arch" type="xml">
+			<form string="Sales Order" class="o_sale_order">
+	            <header>
+	                <field name="locked" invisible="1"/>
+	                <field name="is_reserve_order" invisible="1"/>
+	                <field name="authorized_transaction_ids" invisible="1"/>
+	                <button name="payment_action_capture" type="object" data-hotkey="shift+g"
+	                        string="Capture Transaction" class="oe_highlight"
+	                        invisible="1"/>
+	                <button name="payment_action_void" type="object"
+	                        string="Void Transaction" data-hotkey="shift+v"
+	                        confirm="Are you sure you want to void the authorized transaction? This action can't be undone."
+	                        invisible="1"/>
+	                <button id="create_invoice" name="%(sale.action_view_sale_advance_payment_inv)d" string="Create Invoice"
+	                    type="action" class="btn-primary" data-hotkey="q"
+	                    invisible="1"/>
+	                <button id="create_invoice_percentage" name="%(sale.action_view_sale_advance_payment_inv)d" string="Create Invoice"
+	                    type="action" context="{'default_advance_payment_method': 'percentage'}" data-hotkey="q"
+	                    invisible="1"/>
+	                <button name="action_quotation_send" id="send_by_email_primary" string="Send by Email" type="object" data-hotkey="g"
+	                    invisible="1" class="btn-primary"
+	                    context="{'validate_analytic': True}"/>
+	                <button name="action_quotation_send" id="send_proforma_primary" type="object" string="Send PRO-FORMA Invoice" class="btn-primary"
+	                    groups="sale.group_proforma_sales"
+	                    invisible="1" context="{'proforma': True, 'validate_analytic': True}"/>
+	                <button name="action_confirm" id="action_confirm" data-hotkey="q"
+	                    string="Confirm" class="btn-primary" type="object" context="{'validate_analytic': True}"
+	                    invisible="1"/>
+	                <field name="so_state" invisible="1"/>
+	                <button name="action_submit_admin"
+                        type="object"
+                        string="Submit To Admin"
+                        class="btn-primary"
+                        invisible="so_state in ['waiting_admin_approval','waiting_boss_approval'] or reserve_state != 'reserve'"
+                        groups="!xingfloor_custom.xf_credit_limit_approver_group"/>
+	                <field name="is_salesperson" invisible="1"/>
+	                <button name="action_confirm_reserve_order" type="object" id="action_confirm_reserve_order" 
+	                    invisible="so_state not in ['approve','waiting_admin_approval','waiting_boss_approval'] or is_salesperson == True" string="Confirm" class="btn-primary"/>
+	                <button name="action_submit"
+                        type="object"
+                        string="Approval"
+                        class="btn-primary"
+                        invisible="reserve_state != 'reserve' or so_state == 'approve'"
+                        groups="xingfloor_custom.xf_credit_limit_approver_group"/>
+	                <button name="action_quotation_send" id="send_proforma" type="object" string="Send PRO-FORMA Invoice" groups="sale.group_proforma_sales" invisible="1" context="{'proforma': True, 'validate_analytic': True}"/>
+	                <button name="action_quotation_send" id="send_by_email" string="Send by Email" type="object" invisible="1" data-hotkey="g" context="{'validate_analytic': True}"/>
+
+	                <!-- allow to unlock locked orders even if setting is not enabled (e.g. orders synchronized from connectors) -->
+	                <button name="action_unlock" type="object" string="Unlock"
+	                        invisible="1" groups="sales_team.group_sale_manager"/>
+	                <button name="action_preview_sale_order" string="Preview" type="object" class="btn-secondary" invisible="1"/>
+	                <button name="action_cancel" type="object" string="Cancel" invisible="1" data-hotkey="x"/>
+	                <button name="action_draft" invisible="state != 'cancel'" type="object" string="Set to Draft" data-hotkey="w"/>
+	                <t groups="sale.group_auto_done_setting">
+	                    <button name="action_lock" type="object" string="Lock"
+	                        help="If the sale is locked, you can not modify it anymore. However, you will still be able to invoice or deliver."
+	                        invisible="1"
+	                        groups="sales_team.group_sale_manager"/>
+	                </t>
+	                <field name="state" widget="statusbar" statusbar_visible="draft,sent,sale" invisible="1"/>
+	                <field name="reserve_state" widget="statusbar" statusbar_visible="draft,reserve"/>
+	            </header>
+	            <div
+	                 class="alert alert-warning" role="alert"
+	                 invisible="partner_credit_warning == ''">
+	                <field name="partner_credit_warning"/>
+	            </div>
+	            <sheet>
+	                <div class="oe_button_box" name="button_box">
+	                    <button name="action_view_invoice"
+	                        type="object"
+	                        class="oe_stat_button"
+	                        icon="fa-pencil-square-o"
+	                        invisible="invoice_count == 0">
+	                        <field name="invoice_count" widget="statinfo" string="Invoices"/>
+	                    </button>
+	                </div>
+	                <div class="badge rounded-pill text-bg-secondary float-end fs-6 border-0"
+	                    invisible="not locked">
+	                    <i class="fa fa-lock"/>
+	                    Locked
+	                </div>
+	                <div class="oe_title">
+	                    <h1>
+	                        <field name="name" readonly="1"/>
+	                    </h1>
+	                </div>
+	                <group name="sale_header">
+	                    <group name="partner_details">
+	                        <label for="partner_id" string="Customer" class="oe_inline"/>
+			                <div class="o_row">
+			                    <field name="partners" invisible="1"/>
+			                    <field name="supply_type_ids" invisible="1"/>
+			                    <field name="partners_domain" invisible="1"/>
+			                    <field name="payment_state" invisible="1"/>
+			                    <field name="partner_id" widget="res_partner_many2one" context="{'res_partner_search_mode': 'customer', 'show_address': 1, 'show_vat': True, 'show_parent': 1, 'is_from_sale': True, 'xf_filter_salesperson': True }" placeholder="Type to find a customer..." readonly="state in ['cancel', 'sale'] or payment_state" options="{'no_quick_create': True}" domain="[('id', 'in', partners_domain)]"/>
+			                    <field name="is_partner_have_child" invisible="1"/>
+			                    <button type="object" name="action_search_more_partner" class="bg-transparent" invisible="is_partner_have_child">
+			                        <span class="fa fa-search cursor-pointer" style="color: green;"></span>
+			                    </button>
+			                    <button type="object" name="action_search_more_partner" class="bg-transparent" invisible="not is_partner_have_child">
+			                        <span class="fa fa-search cursor-pointer" style="color: red;"></span>
+			                    </button>
+			                </div>
+	                        <field name="jobsite_address" widget="text" readonly="payment_state or state == 'cancel'"/>
+	                        <field name="partner_invoice_id"
+	                              groups="account.group_delivery_invoice_address"
+	                              context="{'default_type':'invoice', 'show_address': False, 'show_vat': False}"
+	                              readonly="state == 'cancel' or locked"/>
+	                        <field name="partner_shipping_id"
+	                              groups="account.group_delivery_invoice_address"
+	                              context="{'default_type':'delivery', 'show_address': False, 'show_vat': False}"
+	                              readonly="state == 'cancel' or locked"/>
+	                    </group>
+	                    <group name="order_details">
+	                        <field name="validity_date" invisible="state == 'sale'" readonly="state in ['cancel', 'sale']"/>
+	                        <div class="o_td_label" groups="base.group_no_one" invisible="state in ['sale', 'cancel']">
+	                            <label for="date_order" string="Quotation Date"/>
+	                        </div>
+	                        <field name="date_order" nolabel="1" groups="base.group_no_one" invisible="state in ['sale', 'cancel']" readonly="state in ['cancel', 'sale']"/>
+	                        <div class="o_td_label" invisible="state in ['draft', 'sent']">
+	                            <label for="date_order" string="Order Date"/>
+	                        </div>
+	                        <field name="date_order" invisible="state in ['draft', 'sent']" readonly="state in ['cancel', 'sale']" nolabel="1"/>
+	                        <field name="has_active_pricelist" invisible="1"/>
+	                        <field name="show_update_pricelist" invisible="1"/>
+	                        <label for="pricelist_id"
+	                               groups="product.group_product_pricelist"
+	                               invisible="not has_active_pricelist"/>
+	                        <div groups="product.group_product_pricelist"
+	                             class="o_row"
+	                             invisible="not has_active_pricelist">
+	                            <field name="pricelist_id" options="{'no_open':True,'no_create': True}" readonly="state in ['cancel', 'sale']"/>
+	                            <button name="action_update_prices" type="object"
+	                                string=" Update Prices"
+	                                help="Recompute all prices based on this pricelist"
+	                                class="btn-link mb-1 px-0" icon="fa-refresh"
+	                                confirm="This will update the unit price of all products based on the new pricelist."
+	                                invisible="not show_update_pricelist or state in ['sale', 'cancel']"/>
+	                        </div>
+	                        <field name="country_code" invisible="1"/>
+	                        <field name="company_id" invisible="1"/>
+	                        <field name="currency_id" invisible="1"/>
+	                        <field name="pricelist_id" invisible="1" readonly="state in ['cancel', 'sale']" groups="!product.group_product_pricelist"/>
+	                        <field name="tax_country_id" invisible="1"/>
+	                        <field name="tax_calculation_rounding_method" invisible="1"/>
+	                        <field name="payment_term_id" options="{'no_open': True, 'no_create': True}"/>
+	                    </group>
+	                </group>
+	                <notebook>
+	                    <page string="Order Lines" name="order_lines">
+	                        <field
+	                            name="order_line"
+	                            widget="section_and_note_one2many"
+	                            mode="tree,kanban">
+	                            <form>
+	                                <field name="display_type" invisible="1"/>
+	                                <!--
+	                                    We need the sequence field to be here for new lines to be added at the correct position.
+	                                    TODO: at some point we want to fix this in the framework so that an invisible field is not required.
+	                                -->
+	                                <field name="sequence" invisible="1"/>
+	                                <field name="product_uom_category_id" invisible="1"/>
+	                                <group>
+	                                    <group invisible="display_type">
+	                                        <field name="product_updatable" invisible="1"/>
+	                                        <field name="product_id"
+	                                            domain="[('sale_ok', '=', True)]"
+	                                            context="{'partner_id':parent.partner_id, 'quantity':product_uom_qty, 'pricelist':parent.pricelist_id, 'uom':product_uom, 'company_id': parent.company_id}"
+	                                            readonly="not product_updatable"
+	                                            required="not display_type"
+	                                            force_save="1"
+	                                            widget="many2one_barcode"/>
+	                                        <field name="product_type" invisible="1"/>
+	                                        <field name="invoice_status" invisible="1"/>
+	                                        <field name="qty_to_invoice" invisible="1"/>
+	                                        <field name="qty_delivered_method" invisible="1"/>
+	                                        <field name="price_total" invisible="1"/>
+	                                        <field name="price_tax" invisible="1"/>
+	                                        <field name="price_subtotal" invisible="1"/>
+	                                        <field name="product_uom_readonly" invisible="1"/>
+	                                        <label for="product_uom_qty"/>
+	                                        <div class="o_row" name="ordered_qty">
+	                                            <field
+	                                                context="{'partner_id':parent.partner_id, 'quantity':product_uom_qty, 'pricelist':parent.pricelist_id, 'uom':product_uom, 'uom_qty_change':True, 'company_id': parent.company_id}"
+	                                                name="product_uom_qty"/>
+	                                            <field name="product_uom" invisible="1" groups="!uom.group_uom"/>
+	                                            <field
+	                                                name="product_uom"
+	                                                force_save="1"
+	                                                groups="uom.group_uom"
+	                                                class="oe_no_button"
+	                                                readonly="product_uom_readonly"
+	                                                required="not display_type"/>
+	                                        </div>
+	                                        <label for="qty_delivered" string="Delivered" invisible="parent.state != 'sale'"/>
+	                                        <div name="delivered_qty" invisible="parent.state != 'sale'">
+	                                            <field name="qty_delivered" readonly="qty_delivered_method != 'manual'"/>
+	                                        </div>
+	                                        <label for="qty_invoiced" string="Invoiced" invisible="parent.state != 'sale'"/>
+	                                        <div name="invoiced_qty" invisible="parent.state != 'sale'">
+	                                            <field name="qty_invoiced"/>
+	                                        </div>
+	                                        <field name="product_packaging_qty" invisible="not product_id or not product_packaging_id" groups="product.group_stock_packaging"/>
+	                                        <field name="product_packaging_id" invisible="not product_id" context="{'default_product_id': product_id, 'tree_view_ref':'product.product_packaging_tree_view', 'form_view_ref':'product.product_packaging_form_view'}" groups="product.group_stock_packaging" />
+	                                        <field name="price_unit"/>
+	                                        <field name="tax_id" widget="many2many_tags" options="{'no_create': True}" context="{'search_view_ref': 'account.account_tax_view_search'}" domain="[('type_tax_use', '=', 'sale'), ('company_id', 'parent_of', parent.company_id), ('country_id', '=', parent.tax_country_id)]"
+	                                            readonly="qty_invoiced &gt; 0"/>
+	                                        <t groups="product.group_discount_per_so_line">
+	                                            <label for="discount"/>
+	                                            <div name="discount">
+	                                                <field name="discount" class="oe_inline"/> %
+	                                            </div>
+	                                        </t>
+	                                        <!--
+	                                            We need the sequence field to be here
+	                                            because we want to be able to overwrite the default sequence value in the JS
+	                                            in order for new lines to be added at the correct position.
+	                                            NOTE: at some point we want to fix this in the framework so that an invisible field is not required.
+	                                        -->
+	                                        <field name="sequence" invisible="1"/>
+	                                    </group>
+	                                    <group invisible="display_type">
+	                                        <label for="customer_lead"/>
+	                                        <div name="lead">
+	                                            <field name="customer_lead" class="oe_inline"/> days
+	                                        </div>
+	                                        <field name="analytic_distribution" widget="analytic_distribution"
+	                                           groups="analytic.group_analytic_accounting"
+	                                           options="{'product_field': 'product_id', 'business_domain': 'sale_order'}"/>
+	                                    </group>
+	                                </group>
+	                                <label for="name" string="Description" invisible="display_type"/>
+	                                <label for="name" string="Section Name (eg. Products, Services)" invisible="display_type != 'line_section'"/>
+	                                <label for="name" string="Note" invisible="display_type != 'line_note'"/>
+	                                <field name="name"/>
+	                                <div name="invoice_lines" groups="base.group_no_one" invisible="display_type">
+	                                    <label for="invoice_lines"/>
+	                                    <field name="invoice_lines"/>
+	                                </div>
+	                                <field name="state" invisible="1"/>
+	                                <field name="company_id" invisible="1"/>
+	                            </form>
+	                            <tree
+	                                string="Sales Order Lines"
+	                                editable="bottom"
+	                                limit="200"
+	                            >
+	                                <control>
+	                                    <create name="add_product_control" string="Add a product"/>
+	                                    <create name="add_section_control" string="Add a section" context="{'default_display_type': 'line_section'}"/>
+	                                    <create name="add_note_control" string="Add a note" context="{'default_display_type': 'line_note'}"/>
+	                                    <button name="action_add_from_catalog" string="Catalog" type="object" class="px-4 btn-link" context="{'order_id': parent.id}"/>
+	                                </control>
+
+	                                <field name="sequence" widget="handle" />
+	                                <!-- We do not display the type because we don't want the user to be bothered with that information if he has no section or note. -->
+	                                <field name="display_type" column_invisible="True"/>
+	                                <field name="product_uom_category_id" column_invisible="True"/>
+	                                <field name="product_type" column_invisible="True"/>
+	                                <field name="product_updatable" column_invisible="True"/>
+	                                <field name="is_downpayment" column_invisible="True"/>
+	                                <field
+	                                    name="product_id"
+	                                    column_invisible="1"
+	                                    readonly="not product_updatable"
+	                                    required="not display_type"
+	                                    force_save="1"
+	                                    context="{
+	                                        'partner_id': parent.partner_id,
+	                                        'quantity': product_uom_qty,
+	                                        'pricelist': parent.pricelist_id,
+	                                        'uom':product_uom,
+	                                        'company_id': parent.company_id,
+	                                        'default_lst_price': price_unit,
+	                                        'default_description_sale': name,
+	                                    }"
+	                                    options="{
+	                                        'no_open': True,
+	                                    }"
+	                                    domain="[('sale_ok', '=', True)]"
+	                                    widget="sol_product_many2one"/>
+	                                <field name="product_template_id"
+	                                    string="Product"
+	                                    column_invisible="False"
+	                                    readonly="not product_updatable"
+	                                    required="not display_type"
+	                                    force_save="1"
+	                                    context="{
+	                                        'partner_id': parent.partner_id,
+	                                        'quantity': product_uom_qty,
+	                                        'pricelist': parent.pricelist_id,
+	                                        'uom':product_uom,
+	                                        'company_id': parent.company_id,
+	                                        'default_list_price': price_unit,
+	                                        'default_description_sale': name
+	                                    }"
+	                                    options="{
+	                                        'no_open': True,
+	                                    }"
+	                                    domain="[('sale_ok', '=', True)]"
+	                                    widget="sol_product_many2one"
+	                                    placeholder="Type to find a product..."/>
+	                                <field name="name" widget="section_and_note_text" optional="show"/>
+	                                <field name="product_template_attribute_value_ids" column_invisible="1"/>
+	                                <field name="analytic_distribution" widget="analytic_distribution"
+	                                           optional="hide"
+	                                           groups="analytic.group_analytic_accounting"
+	                                           options="{'product_field': 'product_id', 'business_domain': 'sale_order', 'amount_field': 'price_subtotal'}"/>
+	                                <field
+	                                    name="product_uom_qty"
+	                                    decoration-info="(not display_type and invoice_status == 'to invoice')" decoration-bf="(not display_type and invoice_status == 'to invoice')"
+	                                    context="{
+	                                        'partner_id': parent.partner_id,
+	                                        'quantity': product_uom_qty,
+	                                        'pricelist': parent.pricelist_id,
+	                                        'uom': product_uom,
+	                                        'company_id': parent.company_id
+	                                    }"
+	                                    readonly="is_downpayment"/>
+	                                <field
+	                                    name="qty_delivered"
+	                                    decoration-info="(not display_type and invoice_status == 'to invoice')" decoration-bf="(not display_type and invoice_status == 'to invoice')"
+	                                    string="Delivered"
+	                                    column_invisible="parent.state != 'sale'"
+	                                    readonly="qty_delivered_method != 'manual' or is_downpayment"
+	                                    optional="show"/>
+	                                <field name="qty_delivered_method" column_invisible="True"/>
+	                                <field
+	                                    name="qty_invoiced"
+	                                    decoration-info="(not display_type and invoice_status == 'to invoice')" decoration-bf="(not display_type and invoice_status == 'to invoice')"
+	                                    string="Invoiced"
+	                                    column_invisible="parent.state != 'sale'"
+	                                    optional="show"/>
+	                                <field name="qty_to_invoice" column_invisible="True"/>
+	                                <field name="product_uom_readonly" column_invisible="True"/>
+	                                <field name="product_uom" column_invisible="True" groups="!uom.group_uom"/>
+	                                <field
+	                                    name="product_uom"
+	                                    force_save="1"
+	                                    string="UoM"
+	                                    readonly="product_uom_readonly"
+	                                    required="not display_type"
+	                                    context="{'company_id': parent.company_id}"
+	                                    groups="uom.group_uom"
+	                                    options='{"no_open": True}'
+	                                    optional="show"/>
+	                                <field
+	                                    name="customer_lead"
+	                                    optional="hide"
+	                                    readonly="parent.state not in ['draft', 'sent', 'sale'] or is_downpayment"/>
+	                                <field name="product_packaging_qty" invisible="not product_id or not product_packaging_id" groups="product.group_stock_packaging" optional="show"/>
+	                                <field name="product_packaging_id" invisible="not product_id" context="{'default_product_id': product_id, 'tree_view_ref':'product.product_packaging_tree_view', 'form_view_ref':'product.product_packaging_form_view'}" groups="product.group_stock_packaging" optional="show"/>
+	                                <field
+	                                    name="price_unit"
+	                                    readonly="qty_invoiced &gt; 0"/>
+	                                <field
+	                                    name="tax_id"
+	                                    widget="many2many_tags"
+	                                    options="{'no_create': True}"
+	                                    domain="[('type_tax_use', '=', 'sale'), ('company_id', 'parent_of', parent.company_id), ('country_id', '=', parent.tax_country_id)]"
+	                                    context="{'active_test': True}"
+	                                    readonly="qty_invoiced &gt; 0 or is_downpayment"
+	                                    optional="show"/>
+	                                <field name="discount" string="Disc.%" groups="product.group_discount_per_so_line" optional="show"/>
+	                                <field name="is_downpayment" column_invisible="True"/>
+	                                <field name="price_subtotal" string="Tax excl." invisible="is_downpayment"/>
+	                                <field name="price_total"
+	                                       string="Tax incl."
+	                                       column_invisible="parent.tax_calculation_rounding_method == 'round_globally'"
+	                                       invisible="is_downpayment"
+	                                       optional="hide"/>
+	                                <!-- Others fields -->
+	                                <field name="tax_calculation_rounding_method" column_invisible="True"/>
+	                                <field name="state" column_invisible="True"/>
+	                                <field name="invoice_status" column_invisible="True"/>
+	                                <field name="currency_id" column_invisible="True"/>
+	                                <field name="price_tax" column_invisible="True"/>
+	                                <field name="company_id" column_invisible="True"/>
+	                            </tree>
+	                            <kanban class="o_kanban_mobile">
+	                                <field name="name"/>
+	                                <field name="product_id"/>
+	                                <field name="product_uom_qty"/>
+	                                <field name="product_uom"/>
+	                                <field name="price_subtotal"/>
+	                                <field name="price_total"/>
+	                                <field name="price_tax"/>
+	                                <field name="price_total"/>
+	                                <field name="price_unit"/>
+	                                <field name="display_type"/>
+	                                <field name="tax_id"/>
+	                                <field name="company_id"/>
+	                                <field name="tax_calculation_rounding_method"/>
+	                                <control>
+	                                    <create name="add_product_control" string="Add a product"/>
+	                                    <create name="add_section_control" string="Add a section" context="{'default_display_type': 'line_section'}"/>
+	                                    <create name="add_note_control" string="Add a note" context="{'default_display_type': 'line_note'}"/>
+	                                    <button name="action_add_from_catalog"
+	                                            context="{'order_id': parent.id}"
+	                                            string="Catalog"
+	                                            type="object"
+	                                            class="btn-secondary"/>
+	                                </control>
+	                                <templates>
+	                                    <t t-name="kanban-box">
+	                                        <div t-attf-class="oe_kanban_card oe_kanban_global_click ps-0 pe-0 {{ record.display_type.raw_value ? 'o_is_' + record.display_type.raw_value : '' }}">
+	                                            <t t-if="!record.display_type.raw_value">
+	                                                <div class="row g-0">
+	                                                    <div class="col-2 pe-3">
+	                                                        <img t-att-src="kanban_image('product.product', 'image_128', record.product_id.raw_value)" t-att-title="record.product_id.value" t-att-alt="record.product_id.value" style="max-width: 100%;"/>
+	                                                    </div>
+	                                                    <div class="col-10">
+	                                                        <div class="row">
+	                                                            <div class="col">
+	                                                                <strong t-out="record.product_id.value" />
+	                                                            </div>
+	                                                            <div class="col-auto">
+	                                                                <strong>Tax excl.: </strong>
+	                                                                <t t-set="line_price" t-value="record.price_subtotal.value"/>
+	                                                                <strong class="float-end text-end" t-out="line_price" />
+	                                                            </div>
+	                                                        </div>
+	                                                        <div class="row">
+	                                                            <div class="col-12 text-muted">
+	                                                                Quantity:
+	                                                                <t t-out="record.product_uom_qty.value"/> <t t-out="record.product_uom.value"/>
+	                                                            </div>
+	                                                        </div>
+	                                                        <div class="row">
+	                                                            <div class="col text-muted">
+	                                                                Unit Price:
+	                                                                <t t-out="record.price_unit.value"/>
+	                                                            </div>
+	                                                            <div class="col-auto" t-if="record.tax_calculation_rounding_method.raw_value === 'round_per_line'">
+	                                                                <strong>Tax incl.: </strong>
+	                                                                <t t-set="line_price" t-value="record.price_total.value"/>
+	                                                                <strong class="float-end text-end" t-out="line_price" />
+	                                                            </div>
+	                                                        </div>
+	                                                        <t t-if="record.discount?.raw_value">
+	                                                            <div class="row">
+	                                                                <div class="col-12 text-muted">
+	                                                                    Discount:
+	                                                                    <t t-out="record.discount.value"/>%
+	                                                                </div>
+	                                                            </div>
+	                                                        </t>
+	                                                    </div>
+	                                                </div>
+	                                            </t>
+	                                            <t t-if="record.display_type.raw_value === 'line_section' || record.display_type.raw_value === 'line_note'">
+	                                                <div class="row">
+	                                                    <div class="col-12">
+	                                                        <t t-out="record.name.value"/>
+	                                                    </div>
+	                                                </div>
+	                                            </t>
+	                                        </div>
+	                                    </t>
+	                                </templates>
+	                            </kanban>
+	                        </field>
+	                        <div class="float-end d-flex gap-1 mb-2 ms-1"
+	                             name="so_button_below_order_lines">
+	                            <button string="Discount"
+	                                    name="action_open_discount_wizard"
+	                                    type="object"
+	                                    class="btn btn-secondary"
+	                                    groups="product.group_discount_per_so_line"/>
+	                        </div>
+	                        <group name="note_group" col="6" class="mt-2 mt-md-0">
+	                            <group colspan="4">
+	                                <field  colspan="2" name="note" nolabel="1" placeholder="Terms and conditions..."/>
+	                            </group>
+	                            <group class="oe_subtotal_footer" colspan="2" name="sale_total">
+	                                <field name="tax_totals" widget="account-tax-totals-field" nolabel="1" colspan="2" readonly="1"/>
+	                            </group>
+	                            <div class="clearfix"/>
+	                        </group>
+	                    </page>
+	                    <page string="Other Info" name="other_information">
+	                        <group>
+	                            <group name="sales_person" string="Sales">
+	                                <field name="user_id" widget="many2one_avatar_user"/>
+	                                <field name="team_id" context="{'kanban_view_ref': 'sales_team.crm_team_view_kanban'}" options="{'no_create': True}"/>
+	                                <field name="company_id" options="{'no_create': True}" groups="base.group_multi_company"/>
+	                                <field name="require_signature"
+	                                       readonly="state in ['cancel', 'sale']"/>
+	                                <label for="require_payment"/>
+	                                <div id="require_payment">
+	                                    <field name="require_payment"
+	                                        readonly="state in ['cancel', 'sale']"/>
+	                                    <span class="mx-3" invisible="not require_payment">of</span>
+	                                    <field name="prepayment_percent"
+	                                        readonly="state in ['cancel', 'sale']"
+	                                        invisible="not require_payment"
+	                                        widget="percentage"
+	                                        style="width: 3rem"/>
+	                                </div>
+	                                <field name="reference" readonly="1" invisible="not reference"/>
+	                                <field name="client_order_ref"/>
+	                                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color', 'no_create_edit': True}"/>
+	                            </group>
+	                            <group name="sale_info" string="Invoicing">
+	                                <field name="show_update_fpos" invisible="1"/>
+	                                <label for="fiscal_position_id"/>
+	                                <div class="o_row">
+	                                    <field name="fiscal_position_id" options="{'no_create': True}"/>
+	                                    <button name="action_update_taxes" type="object"
+	                                        string=" Update Taxes"
+	                                        help="Recompute all taxes based on this fiscal position"
+	                                        class="btn-link mb-1 px-0" icon="fa-refresh"
+	                                        confirm="This will update all taxes based on the currently selected fiscal position."
+	                                        invisible="not show_update_fpos or state in ['sale', 'cancel']"/>
+	                                </div>
+	                                <field name="partner_invoice_id" groups="!account.group_delivery_invoice_address" invisible="1"/>
+	                                <field name="analytic_account_id" context="{'default_partner_id':partner_invoice_id, 'default_name':name}" readonly="invoice_count != 0 and state == 'sale'" groups="analytic.group_analytic_accounting" force_save="1"/>
+	                                <field name="journal_id" groups="base.group_no_one" readonly="invoice_count != 0 and state == 'sale'"/>
+	                                <field name="invoice_status" invisible="state != 'sale'" groups="base.group_no_one"/>
+	                                <!-- test_event_configurator -->
+	                                <field name="invoice_status" invisible="1" groups="!base.group_no_one"/>
+	                            </group>
+	                            <group name="sale_shipping" string="Shipping">
+	                                <label for="commitment_date" string="Delivery Date"/>
+	                                <div name="commitment_date_div" class="o_row">
+	                                    <field name="commitment_date" readonly="state == 'cancel' or locked"/>
+	                                    <span name="expected_date_span" class="text-muted">Expected: <field name="expected_date" class="oe_inline" widget="date"/></span>
+	                                </div>
+	                            </group>
+	                            <group string="Tracking" name="sale_reporting">
+	                                <field name="origin"/>
+	                                <field name="campaign_id" options="{'create_name_field': 'title'}"/>
+	                                <field name="medium_id"/>
+	                                <field name="source_id"/>
+	                            </group>
+	                        </group>
+	                    </page>
+	                    <page groups="base.group_no_one" string="Customer Signature" name="customer_signature" invisible="not require_signature and not signed_by and not signature and not signed_on">
+	                        <group>
+	                            <field name="signed_by" readonly="signature"/>
+	                            <field name="signed_on" readonly="signature"/>
+	                            <field name="signature" widget="image"/>
+	                        </group>
+	                    </page>
+	                </notebook>
+	            </sheet>
+	            <div class="oe_chatter">
+	                <field name="message_follower_ids"/>
+	                <field name="activity_ids"/>
+	                <field name="message_ids"/>
+	            </div>
+	        </form>
+	    </field>
+	</record>
+
+	<record id="xf_view_reserve_order_form2" model="ir.ui.view">
+        <field name="name">xf.reserve.order.form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="xingfloor_custom.xf_view_reserve_order_form1"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="delete">false</attribute>
+            </xpath>
+
+            <xpath expr="//page[@name='other_information']//field[@name='team_id']" position="replace">
+                <field name="team_id" context="{'kanban_view_ref': 'sales_team.crm_team_view_kanban', 'tree_view_ref': 'xingfloor_custom.xf_crm_team_view_tree'}" options="{'no_create_edit': True, 'no_create': True, 'no_open': True, 'limit': 0}"/>
+            </xpath>
+            <!-- <xpath expr="//group[@name='sale_header']//group[@name='partner_details']//field['partner_id']" position="replace">
+
+                <label for="partner_id" string="Customer" class="oe_inline"/>
+                <div class="o_row">
+                    <field name="partners" invisible="1"/>
+                    <field name="partners_domain" invisible="1"/>
+                    <field name="partner_id" widget="res_partner_many2one" context="{'res_partner_search_mode': 'customer', 'show_address': 1, 'show_vat': True, 'show_parent': 1, 'is_from_sale': True, 'xf_filter_salesperson': True }" placeholder="Type to find a customer..." readonly="state in ['cancel', 'sale'] or payment_state" options="{'no_quick_create': True}" domain="[('id', 'in', partners_domain)]"/>
+                    <field name="is_partner_have_child" invisible="1"/>
+                    <button type="object" name="action_search_more_partner" class="bg-transparent" invisible="is_partner_have_child">
+                        <span class="fa fa-search cursor-pointer" style="color: green;"></span>
+                    </button>
+                    <button type="object" name="action_search_more_partner" class="bg-transparent" invisible="not is_partner_have_child">
+                        <span class="fa fa-search cursor-pointer" style="color: red;"></span>
+                    </button>
+                </div>
+            </xpath> -->
+            <xpath expr="//group[@name='sale_header']//group[@name='partner_details']//field[@name='partner_invoice_id']" position="attributes">
+                <attribute name='invisible'>1</attribute>
+            </xpath>
+           <!--  <xpath expr="//page[@name='optional_products']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath> -->
+            <xpath expr="//field[@name='order_line']/tree/field[@name='price_unit']" position="attributes">
+                <attribute name="column_invisible">parent.is_touch_up_user</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='tax_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='discount']" position="attributes">
+                <attribute name="column_invisible">parent.is_touch_up_user</attribute>
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='price_subtotal']" position="replace">
+                <field name="price_subtotal" optional="hide" string="Tax excl." invisible="is_downpayment" column_invisible="parent.is_touch_up_user"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='price_total']" position="attributes">
+                <attribute name="column_invisible">parent.tax_calculation_rounding_method == 'round_globally' or parent.is_touch_up_user</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='name']" position="after">
+                <field name="uom_reference" optional="show"/>
+                <field name="optional_from_popover" readonly="0" force_save="1" optional="hide" string="Package"/>
+                <field name="product_custom_attribute_value_ids" column_invisible="1"/>
+                <field name="product_no_variant_attribute_value_ids" column_invisible="1"/>
+                <field name="is_supply_and_install" column_invisible="1"></field>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='product_packaging_qty']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='product_packaging_id']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <field name="is_topup_partial" invisible="1"/>
+                <div class="alert alert-danger" role="alert" style="margin-bottom:0px;" invisible="not is_topup_partial">
+                    This sales order have a add on product and partial invoice. can do combine in previous invoice by click combine button under 
+                    <bold>
+                        <a>Add On Product Material page</a>
+                    </bold>
+                     or split by 
+                    <bold>
+                        <a>create invoice button</a>
+                    </bold>
+                </div>
+                <field name="move_line_check" invisible="1"/>
+                <div class="alert alert-danger" role="alert" style="margin-bottom:0px;" invisible="not move_line_check">
+                    <bold>This sales order have more than one serial number to use in delivery. Please make sure to check and input correctly in smart button delivery.</bold>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='order_line']" position="attributes">
+                <attribute name="readonly">payment_state or (state == 'cancel')</attribute>
+            </xpath>
+            <xpath expr="//div[@class='oe_button_box']" position="inside">
+                <!-- Sale Ref -->
+                <button name="action_view_exchange_sale_order" string="Sales Order" type="object" class="oe_stat_button" icon="fa-file-text-o" invisible="not exchange_sale_id">
+                    <field name="exchange_sale_id" invisible="1" />
+                </button>
+                <button name="action_view_touchup_sale_order" string="Sales Order" type="object" class="oe_stat_button" icon="fa-file-text-o" invisible="not sale_id">
+                    <field name="sale_id" invisible="1"/>
+                </button>
+                <button name="action_view_topup_sale_order" string="Sales Order" type="object" class="oe_stat_button" icon="fa-file-text-o" invisible="not topup_sale_id">
+                    <field name="topup_sale_id" invisible="1"/>
+                </button>
+
+                <!-- Smart button -->
+                <button name="action_view_exchange_orders" type="object" class="oe_stat_button" icon="fa-retweet" invisible="exchange_order_count == 0">
+                    <field name="exchange_sale_id" invisible="1"/>
+                    <field name="is_exchange_order" invisible="1"/>
+                    <field name="exchange_order_count" widget="statinfo" string="Exchange Orders"/>
+                </button>
+                <button name="action_view_topup_order" type="object" class="oe_stat_button" icon="fa-plus-square-o" invisible="top_up_count == 0">
+                    <field name="top_up_count" widget="statinfo" string="Add On Orders"/>
+                </button>
+                <button name="action_view_touchup_order" type="object" class="oe_stat_button" icon="fa-list-alt" invisible="touch_up_count == 0">
+                    <field name="touch_up_count" widget="statinfo" string="Touch Up Orders"/>
+                </button>
+                <button name="action_view_repair_order" type="object" class="oe_stat_button" icon="fa-list-alt" invisible="repair_count == 0">
+                    <field name="repair_count" widget="statinfo" string="Repair Orders"/>
+                </button>
+                <button name="action_view_other_order" type="object" class="oe_stat_button" icon="fa-file-text-o" invisible="other_count == 0">
+                    <field name="other_count" widget="statinfo" string="Other Orders"/>
+                </button>
+                <button type="object" name="action_view_trip" class="oe_stat_button" icon="fa-truck" invisible="trip_count == 0">
+                    <field name="trip_count" widget="statinfo" string="Trip"/>
+                </button>
+                <!-- <button type="object" name="action_view_task_from_topup_order" class="oe_stat_button" icon="fa-tasks" invisible="not is_topup_order and state not in 'sale'" groups="project.group_project_user">
+                    <field name="topup_tasks_count" widget="statinfo" string="Tasks"/>
+                </button> -->
+                <!-- <button groups="account.group_account_manager" type="object" name="action_view_purchase_orders" context="{'default_product_tmpl_id': id}" invisible="state in ['draft','cancel']" class="oe_stat_button" icon="fa-credit-card">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value d-flex gap-1">
+                        </span>
+                        <span class="o_stat_text">Purchase Orders</span>
+                    </div>
+                </button> -->
+            </xpath>
+            <xpath expr="//header//button[@name='action_lock']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath expr="//header//button[@name='action_unlock']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath expr="//group[@name='sale_header']//group[@name='partner_details']//field[@name='partner_shipping_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//group[@name='sale_header']//group[@name='partner_details']//field[@name='partner_invoice_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//group[@name='sale_header']//group[@name='partner_details']//field[@name='partner_invoice_id']" position="after">
+            	<!-- <field name="jobsite_address" widget="text" readonly="payment_state or state == 'cancel'" invisible="subscription_state not in [False]" /> -->
+                <label for="delivery_address" string="Delivery Address" class="oe_inline"/>
+                <div class="o_row d-flex align-items-center">
+                    <field name="delivery_address" widget="text" readonly="locked or state == 'cancel'"  />
+                    <field name="is_address_same" />
+                    <label for="is_address_same" string="Same as Jobsite Address" class="oe_inline"/>   
+                </div>
+                <field name="payment_state" invisible="1"></field>
+                <field name="is_lh_order" widget="boolean_toggle" readonly="livinghut_reference" groups="xingfloor_custom.xf_group_living_hut_administrator"/>
+                <label for="livinghut_reference" string="Living Hut ID" class="oe_inline" invisible="not livinghut_reference"/>
+                <div class="o_row" invisible="not livinghut_reference">
+                    <field name="livinghut_reference" readonly="1" class="oe_inline" string="Living Hut ID"/>
+                    <button name="action_update_lh_invoices" type="object" class="btn oe_inline">
+                        <i class="fa fa-fw o_button_icon fa-refresh"></i>
+                    </button>
+                </div>
+            </xpath>
+            <!-- <xpath expr="//div[@name='plan_block']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath> -->
+            <!-- <xpath expr="//label[@for='plan_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath> -->
+            <xpath expr="//label[@for='pricelist_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//div[@invisible='not has_active_pricelist']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='validity_date']" position="attributes">
+                <attribute name="widget">date</attribute>
+                <attribute name="string">Validity</attribute>
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='date_order']" position="attributes">
+                <attribute name="widget">date</attribute>
+            </xpath>
+            <xpath expr="//page[@name='order_lines']//tree//field[@name='product_id']" position="before">
+                <field name="supply_type" column_invisible="1"/>
+                <field name="supply_type_id" domain="[('id','in',parent.supply_type_ids)]" options="{'no_quick_create': True, 'no_create_edit' : True}" force_save="1" context="{'is_from_sales': True}" column_invisible="1"/>
+                <field name="installation_groups" column_invisible="1"/>
+                <field name="installation_group_id" domain="[('id','in',installation_groups)]" options="{'no_quick_create': True, 'no_create_edit' : True}" required="0" force_save="1" string="Category"/>
+            </xpath>
+            <xpath expr="//page[@name='order_lines']//tree//field[@name='product_template_id']" position="after">
+                <field name="installation_type_id" readonly="supply_type in ['supply_only_a','supply_only_b']" required="supply_type in ['supply_install_a','supply_install_b'] and not optional_from_popover and not optional_from_popover" domain="[('id','in',installation_type_ids)]" force_save="1" options="{'no_quick_create': True, 'no_create_edit' : True}" column_invisible="1"/>
+                <field name="locations" column_invisible="1"/>
+                <field name="location_id" options="{'no_quick_create': True, 'no_create_edit' : True}" readonly="0" force_save="1" domain="[('id','in',locations)]" optional="hide"/>
+                <field name="warehouse_id" options="{'no_quick_create': True, 'no_create_edit' : True}" readonly="1" force_save="1" optional="hide"/>
+                <field name="supply_install_ids2" column_invisible="1"/>
+                <field name="is_pricelist" column_invisible="1"/>
+                <field name="supply_install_id" options="{'no_quick_create': True, 'no_create_edit' : True}" domain="[('id','in',supply_install_ids2)]" required="is_pricelist" force_save="1" string="Service"/>
+                <!-- <field name="area_id" options="{'no_quick_create': True, 'no_create_edit' : True}" /> -->
+                <field name="area" string="Remarks" force_save="1" optional="show"/>
+                <field name="invoice_status" optional="hide"/>
+                <field name="is_less_pricelist" force_save="1" optional="hide"/>
+                <field name="product_ids" force_save="1" invisible="1" modifiers="{'invisible': True}" column_invisible="1" />
+                <field name="installation_type_ids" column_invisible="1" />
+                <field name="reserve_state" column_invisible="1" />
+            </xpath>
+            <xpath expr="//page[@name='order_lines']//tree//field[@name='product_id']" position="attributes">
+                <attribute name="domain">[('sale_ok','=',True),('product_tmpl_id','in',product_ids)]</attribute>
+            </xpath>
+            <xpath expr="//page[@name='order_lines']//tree//field[@name='product_template_id']" position="attributes">
+                <attribute name="domain">[('sale_ok','=',True),('id','in',product_ids)]</attribute>
+            </xpath>
+            <xpath expr="//page[@name='order_lines']//tree//field[@name='price_unit']" position="after">
+                <field name="analytic_account_id" options="{'no_quick_create': True, 'no_create_edit' : True}" optional="hide"/>
+            </xpath>
+            <xpath expr="//page[@name='order_lines']//tree//field[@name='price_unit']" position="attributes">
+                <attribute name="force_save">1</attribute>
+            </xpath>
+            <xpath expr="//page[@name='order_lines']//tree" position="attributes">
+                <attribute name="decoration-danger">product_state == 'cancel'</attribute>
+            </xpath>
+
+            <xpath expr="//page[@name='order_lines']//field[@name='order_line']" position="attributes">
+            	<attribute name="readonly">reserve_state in ['reserve','done']</attribute>
+            </xpath>
+            <xpath expr="//page[@name='order_lines']//tree" position="inside">
+                <field name="product_delivery_date" optional="hide"/>
+                <field name="is_show_penalty_button" column_invisible="1"/>
+                <field name="product_state" column_invisible="1"/>
+                <field name="penalty_amount" sum="Penalty Total" optional="hide" />
+                <button name="action_open_penalty" type="object" icon="fa-exclamation-circle" role="img" title="Add Penalty" invisible="not is_show_penalty_button"/>
+                <button name="action_cancel_order_line" type="object" icon="fa-close" role="img" title="Cancel" invisible="state != 'sale'"/>
+                <!-- <button name="action_open_lumpsum_form" type="object" icon="fa-calculator" role="img" title="Add Lump Sum"/> -->
+            </xpath>
+            <xpath expr="//field[@name='validity_date']" position="before">
+                <field name="create_date" string="Create Date"></field>
+            </xpath>
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="bypass_paid_invoice" invisible="not is_immediate_payment" />
+                <field name="is_immediate_payment" invisible="1" />
+                <field name="attention" readonly="1"/>
+                <field name="phone_attention" string="Phone" readonly="1"/>
+                <field name="padlock_no"></field>
+                <field name="laying_direction" />
+                <field name="is_touch_up_user" invisible="1"/>
+            </xpath>
+            <xpath expr="//div[@name='so_button_below_order_lines']/*[1]" position="before">
+                <button name="action_change_tnc" string="Change Terms and Conditions" type="object" class="btn btn-secondary" />
+            </xpath>
+            <xpath expr="//group[@name='note_group']//field[@name='note']" position="after">
+                <field colspan="2" name="main_term_condition" nolabel="1" placeholder="Main Term and Condition..." invisible="1"/>
+            </xpath>
+            <xpath expr="//notebook//page[@name='other_information']" position="after">
+                <page string="Site Survey" invisible="not survey_id">
+                    <group col="2">
+                        <group>
+                            <field string="Survey Number" name="survey_id" readonly="1"></field>
+                            <field name="house_type" readonly="1"></field>
+                            <field name="payment_state" invisible='1'></field>
+                        </group>
+                        <group>
+                            <field name="padlock_no" readonly="1"/>
+                        </group>
+                        <group string="Summary">
+                            <field name="dismantle_vinyl" readonly="1"/>
+                            <field name="dismantle_skirting" readonly="1"/>
+                            <field name="bring_patty" readonly="1"/>
+                            <field name="shifting_furniture" readonly="1"/>
+                            <field name="bring_hand_cutter" readonly="1"/>
+                            <field name="leveling" readonly="1"/>
+                        </group>
+                        <group string="Code + PVC">
+                            <field name="code_pvc_l_" string="L" readonly="1"/>
+                            <field name="code_pvc_t_" string="T" readonly="1"/>
+                            <field name="code_pvc_d_" string="D" readonly="1"/>
+                            <field name="alum_1" readonly="1"/>
+                            <field name="alum_2" readonly="1"/>
+                            <field name="edging" readonly="1"/>
+                            <field name="trim_door" readonly="1"/>
+                            <field name="metal_door" readonly="1"/>
+                        </group>
+                        <field name="area_ids" string="Site Area">
+                            <tree editable="bottom" create="0" edit="0" delete="0">
+                                <field string="Type" name="area_id" options="{'no_create': True}" required="1"/>
+                                <field name="area_name" string="Type Name" />
+                                <field name="floor_type_id" options="{'no_create': True}" />
+                                <field name="floor_condition_id" options="{'no_create': True}" />
+                                <field name="color_code_id" options="{'no_create': True}" />
+                                <field name="skirting_id" options="{'no_create': True}"></field>
+                                <field name="floor_length" required="1" />
+                                <field name="floor_width" required="1" />
+                                <field name="dismantle_vinyl" />
+                                <field name="dismantle_skirting" />
+                                <field name="leveling"/>
+                                <field name="is_floor_uneven" string="Floor Uneven"></field>
+                            </tree>
+                        </field>
+                    </group>
+                </page>
+                <page string="Platform" invisible="not survey_id">
+                    <group col="2">
+                        <group>
+                            <field name="led_concept" readonly="1" />
+                        </group>
+                        <group>
+                            <field name="estimate_total_plywood_needed" readonly="1" />
+                        </group>
+                    </group>
+                    <field name="platform_ids" readonly="state == 'cancelled'">
+                        <tree editable="bottom" create="0" edit="0" delete="0">
+                            <field name="thickness_of_plywood" />
+                            <field name="area" />
+                            <field name="height" />
+                            <field name="full_pcs" />
+                            <field name="half_pcs" />
+                            <field name="cut_pcs" />
+                        </tree>
+                    </field>
+                </page>
+                <page string="Add On Product Partial" name="topup_product_partial" invisible="not is_topup_partial">
+                    <button name="action_combine_topup_product" type="object" class="btn-primary mx-1" string="Combine" />
+                    <button name="action_split_topup_product" type="object" class="btn-primary mx-1" string="Split"/>
+                    <field name="xf_topup_product_partial_ids">
+                        <tree editable="bottom" edit="0" delete="0" create="0">
+                            <field name="product_id"/>
+                            <field name="quantity"/>
+                            <field name="product_uom"/>
+                            <field name="price_unit"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Add On Details" name="topup_details" invisible="not is_topup_order">
+                    <group>
+                        <group string="Add On Details">
+                            <field name="top_up_ids" invisible="1"/>
+                            <field name="is_topup_order" invisible="is_topup_order == False" readonly="1" force_save="1"/>
+                            <field name="topup_type" invisible="is_topup_order == False" readonly="top_up_ids" force_save="1"/>
+                            <field name="topup_reason" readonly="top_up_ids" force_save="1"/>
+                        </group>
+                    </group>
+                </page>
+                <page string="Touch Up Details" name="touchup_details" invisible="not is_touch_up_order">
+                    <group>
+                        <group string="Detail">
+                            <field name="touch_up_ids" invisible="1"/>
+                            <field name="is_touch_up_order" invisible="is_touch_up_order == False" readonly="1" force_save="1"/>
+                            <field name="touch_up_reason" invisible="is_touch_up_order == False" readonly="touch_up_ids" force_save="1"/>
+                            <field name="is_touch_up_user" invisible="1"/>
+                        </group>
+                    </group>
+                </page>
+                <page string="Repair Details" name="repair_details" invisible="not is_repair_order">
+                    <group>
+                        <group string="Detail">
+                            <field name="repair_ids" invisible="1"/>
+                            <field name="is_repair_order" invisible="is_repair_order == False" readonly="1" force_save="1"/>
+                            <field name="repair_reason" invisible="is_repair_order == False" readonly="repair_ids" force_save="1"/>
+                        </group>
+                    </group>
+                </page>
+                <page string="Other Details" name="other_details" invisible="not is_other_order">
+                    <group>
+                        <group string="Detail">
+                            <field name="other_ids" invisible="1"/>
+                            <field name="is_other_order" invisible="0" readonly="1" force_save="1"/>
+                        </group>
+                    </group>
+                </page>
+                <page string="Other Details" name="other_details" invisible="not is_exchange_order">
+                    <group>
+                        <group string="Detail">
+                            <field name="exchange_order_ids" invisible="1"/>
+                            <field name="is_exchange_order" invisible="0" readonly="1" force_save="1"/>
+                            <field name="exchange_reason" invisible="0" readonly="0" force_save="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+            <xpath expr="//group[@name='sale_header']//group[@name='order_details']" position="after">
+                <field name="supply_type_ids" invisible="1"/>
+                <field name="show_reschedule_button" invisible="1"/>
+                <field name="po_confirmation_date" invisible="1" readonly="1" force_save="1"/>
+                <group>
+                    <field name="xf_contractor_id" string="Contractor" required="1" options="{'no_quick_create': True, 'no_create_edit' : True}" readonly="payment_state or state == 'cancel'"></field>
+                    <label for="survey_date" string="Survey Date" class="oe_inline"/>
+                    <div class="o_row">
+                        <field name="survey_date" readonly="reserve_state in ['done', 'cancel']" class="oe_inline"></field>
+                        <button type="object" name="action_reschedule" class="bg-transparent oe_inline" context="{'reschedule_type': 'survey'}" invisible="not reserve_state in ['done'] or not show_reschedule_button or not survey_date">
+                            <span class="fa fa-repeat cursor-pointer"></span>
+                        </button>
+                    </div>
+                    <field name="survey_date_to" readonly="reserve_state in ['done', 'cancel']" string="Survey End Date" invisible="1"></field>
+                    <field name="delivery_status" invisible="1" />
+                    <field name="installation_delivery_state" invisible="1" />
+                    <label for="delivery_date" string="Delivery Date" class="oe_inline"/>
+                    <div class="o_row">
+                        <field name="delivery_date" force_save="1" readonly="reserve_state in ['done', 'cancel']" class="oe_inline text-danger" invisible="not is_delivery_red"></field>
+                        <field name="delivery_date" force_save="1" readonly="reserve_state in ['done', 'cancel']" class="oe_inline" invisible="is_delivery_red"></field>
+                        <field name="is_delivery_red" invisible="1" />
+                        <field name="is_same_as_installation_date" />
+                        <label for="is_same_as_installation_date" class="oe_inline"/>  
+                        <button type="object" name="action_view_delivery_list" class="bg-transparent" context="{'show_date': True }" invisible="not reserve_state in ['done'] or not show_reschedule_button">
+                            <span class="fa fa-repeat cursor-pointer"></span>
+                        </button>
+                        <button type="object" name="action_view_delivery_list" class="bg-transparent" context="{'show_date': True, 'show_detail': True}" style="padding-top: 10px" invisible="not reserve_state in ['done', 'done']">
+                            <span class="fa fa-list cursor-pointer"></span>
+                        </button>
+                    </div>
+                    <label for="screeding_date" string="Screeding Date" class="oe_inline"/>
+                    <div class="o_row">
+                        <field name="screeding_date" force_save="1" readonly="reserve_state in ['done', 'cancel']" class="oe_inline"></field>
+                    </div>
+                    <label for="leveling_date" string="Leveling Date" class="oe_inline"/>
+                    <div class="o_row">
+                        <field name="leveling_date" force_save="1" readonly="reserve_state in ['done', 'cancel']" class="oe_inline"></field>
+                    </div>
+                    <label for="dismantle_date" string="Dismantle Date" class="oe_inline"/>
+                    <div class="o_row">
+                        <field name="dismantle_date" force_save="1" readonly="reserve_state in ['done', 'cancel']" class="oe_inline"></field>
+                    </div>
+                    <label for="installation_date" string="Installation Date" class="oe_inline"/>
+                    <div class="o_row p-0 m-0">
+                        <field name="is_installation_red" invisible="1"/>
+                        <div class="row oe_inline p-0 m-0">
+                            <div class="col-4 p-0 m-0">
+                                <field name="installation_date" readonly="reserve_state in ['done', 'cancel'] and installation_date" class="oe_inline text-danger" invisible="not is_installation_red"></field>
+                                <field name="installation_date" readonly="reserve_state in ['done', 'cancel'] and installation_date" class="oe_inline" invisible="is_installation_red"></field>
+                            </div>
+                            <div class="col-2" >
+                                <label for="installation_date_to" string="To"/>
+                            </div>
+                            <div class="col-4" >
+                                <field name="installation_date_to" readonly="reserve_state in ['done', 'cancel'] and installation_date_to" class="oe_inline text-danger" invisible="not is_installation_red"></field>
+                                <field name="installation_date_to" readonly="reserve_state in ['done', 'cancel'] and installation_date_to" class="oe_inline" invisible="is_installation_red"></field>
+                            </div>
+                        </div>
+
+                        <!-- Buttons -->
+                        <button type="object" name="action_view_installation_list"
+                                class="bg-transparent"
+                                context="{'show_date': True}"
+                                invisible="not (reserve_state == 'done' and show_reschedule_button and installation_date)">
+                            <span class="fa fa-repeat cursor-pointer"/>
+                        </button>
+
+                        <button type="object" name="action_view_installation_list_data"
+                                class="bg-transparent"
+                                context="{'show_date': True, 'show_detail': True}"
+                                style="padding-top: 10px"
+                                invisible="not (reserve_state in ['done','done'] and installation_date)">
+                            <span class="fa fa-list cursor-pointer"/>
+                        </button>
+                    </div>
+                </group>
+                <group>
+                    <field name="picking_ids" invisible="1"></field>
+                    <field name="tasks_ids" invisible="1"></field>
+                    <field name="is_floor_uneven" string="Floor Uneven" readonly="0"></field>
+                    <field name="surveyor_domain" invisible="1"></field>
+                    <field name="is_sponsor" invisible="1"/>
+                    <field name="payment_state" invisible="1"/>
+                    <label for="surveyor_id" string="Surveyor" class="oe_inline"/>
+                    <div class="o_row">
+                        <field name="surveyor_id" options="{'no_quick_create': True, 'no_create_edit' : True}" domain="[('id', 'in', surveyor_domain)]" readonly="reserve_state in ['done', 'cancel'] or payment_state" class="oe_inline"/>
+                        <button type="object" name="action_reassign" class="oe_inline" context="{'reassign_type': 'surveyor', 'surveyor_domain': surveyor_domain}" invisible="not show_reschedule_button or not reserve_state in ['done'] or not surveyor_id">
+                            <span class="fa fa-repeat cursor-pointer"></span>
+                        </button>
+                    </div>
+                    <label for="driver_id" string="Driver" class="oe_inline"/>
+                    <div class="o_row">
+                        <field name="driver_domain" invisible="1"></field>
+                        <field name="driver_id" options="{'no_quick_create': True, 'no_create_edit' : True}" domain="[('id', 'in', driver_domain)]" readonly="reserve_state in ['done', 'cancel'] or payment_state" class="oe_inline"/>
+                        <button type="object" name="action_view_delivery_list" class="oe_inline" context="{'reassign_type': 'driver', 'driver_domain': driver_domain}" invisible="not show_reschedule_button or not reserve_state in ['done']">
+                            <span class="fa fa-repeat cursor-pointer"></span>
+                        </button>
+                        <button type="object" name="action_view_delivery_list" class="oe_inline" style="padding-top: 10px" context="{'driver_domain': driver_domain, 'show_detail': True}" invisible="not reserve_state in ['done']">
+                            <span class="fa fa-list cursor-pointer"></span>
+                        </button>
+                    </div>
+                    <label for="helper_ids" string="Helper" class="oe_inline"/>
+                    <div class="o_row">
+                        <field name="driver_domain" invisible="1"></field>
+                        <field name="helper_ids" widget="many2many_tags" options="{'no_quick_create': True, 'no_create_edit' : True}" domain="[('id', 'in', driver_domain)]" readonly="reserve_state in ['done', 'cancel'] or payment_state" class="oe_inline"/>
+                        <button type="object" name="action_view_helper_list" class="oe_inline" context="{'reassign_type': 'helper', 'driver_domain': driver_domain}" invisible="not show_reschedule_button or not reserve_state in ['done']">
+                            <span class="fa fa-repeat cursor-pointer"></span>
+                        </button>
+                    </div>
+                    <label for="installer_ids" string="Installer" class="oe_inline"/>
+                    <div class="o_row">
+                        <field name="installer_domain" invisible="1"></field>
+                        <field name="installer_ids" options="{'no_quick_create': True, 'no_create_edit' : True}" domain="[('id', 'in', installer_domain)]" widget="many2many_tags" readonly="reserve_state in ['done', 'cancel']" class="oe_inline"/>
+                        <button type="object" name="action_view_installation_list" class="oe_inline" context="{'reassign_type': 'installer', 'installer_domain': installer_domain}" invisible="not show_reschedule_button or not id or not reserve_state in ['done']">
+                            <span class="fa fa-repeat cursor-pointer"></span>
+                        </button>
+                        <button type="object" name="action_view_installation_list" class="oe_inline" style="padding-top: 10px" context="{'installer_domain': installer_domain, 'show_detail': True}" invisible="not reserve_state in ['done']">
+                            <span class="fa fa-list cursor-pointer"></span>
+                        </button>
+                    </div>
+                    <field name="invoice_ids" invisible="1"/>
+                    <label for="is_rebate" string="Is Rebate" class="oe_inline"/>
+                    <div>
+                        <field name="is_rebate" readonly="invoice_ids or is_touch_up_order" widget="boolean_toggle"/>
+                    </div>
+                    <!-- <label for="rebate_type" string="Rebate Type" class="oe_inline"/>
+                    <div>
+                        <field name="rebate_type" readonly="1"/>
+                    </div> -->
+                    <label for="rebate_percentage" string="Rebate Percentage" class="oe_inline" invisible="not is_rebate"/>
+                    <div class="o_row" invisible="not is_rebate">
+                        <field name="rebate_percentage" readonly="0" widget="percentage" style="white-space: normal; word-wrap: break-word; overflow-wrap: break-word;" class="text-wrap"/>
+                    </div>
+                    <label for="rebate_amount" string="Rebate Amount" class="oe_inline" invisible="not is_rebate"/>
+                    <div class="o_row" invisible="not is_rebate">
+                        <field name="rebate_amount" />
+                    </div>
+                    <field name="referral_fee" readonly="reserve_state in ['cancel', 'done'] and not show_reschedule_button"></field>
+                    <field name="is_reserve_order" widget="boolean_toggle" string="Reserve Order" invisible="not is_reserve_order"/>
+                    <field name="is_self_collect" widget="boolean_toggle" string="Reserve Order" invisible="not is_self_collect"/>
+                    <field name="delivery_orders" 
+                        widget="many2many_tags" 
+                        options="{'no_create': True}" />
+                    </group>
+            </xpath>
+            <xpath expr="//page[@name='order_lines']//tree//field[@name='qty_invoiced']" position="after">
+                <field name="self_collect_qty" optional="hide" readonly="parent.state not in ['sale','draft']"/>
+                <field name="is_self_collect" optional="hide" readonly="1" force_save="1"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']" position="before">
+                <div class="d-flex align-items-center justify-content-start" style="gap: 5px;">
+                    <button name="add_delivery_fee" type="object" string="Add Delivery Fee" />
+                    <!-- <button name="action_lumpsump" type="object" string="Lump Sum" /> -->
+                    <button name="action_self_collect" string="Self Collect" type="object" invisible="state not in ['sale','draft']" />
+                </div>
+            </xpath>
+            <xpath expr="//page[@name='order_lines']" position="after">
+                <page string="Floor Plan" name="floor_plan">
+                    <button name="action_add_floor_plan" string="Add a Floor Plan" type="object"/>
+                    <field name="floor_plan_image_ids" string="" class="o_website_sale_image_list" context="{'default_name': name}" mode="kanban" nolabel="1"  />
+                </page>
+            </xpath>
+            <xpath expr="//page[@name='other_information']//group//group[@name='sales_person']//field[@name='client_order_ref']" position="after">
+                <field name="referrer_id" readonly="0" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+            </xpath>
+            <!-- <xpath expr="//page[@name='notes']" attributes="inside">
+                <div class="text-muted py-3" invisible="not xf_instruction_ids">Instructions sent before the quotation is confirmed will be saved and latest instruction will sent to the relevant site survey, picking, and task once it is confirmed. <br/>If the site survey does not exist when the quotation is confirmed, the latest instructions will be sent when the site survey is created.</div>
+                <field name="xf_instruction_ids" invisible="not xf_instruction_ids">
+                    <tree create='0' edit="0" editable='bottom'>
+                        <field name="user_id" string="User"></field>
+                        <field name="instruction_text"></field>
+                        <field name="create_date"></field>
+                    </tree>
+                </field>
+                <div class="instruction_button_group" style="display: flex; gap: 10px;">
+                    <button name="action_open_send_instruction" type="object" string="Send Instruction"></button>
+                </div>
+            </xpath> -->
+            <xpath expr="//field[@name='order_line']//tree//field[@name='price_unit']" position="attributes">
+                <attribute name="digits">[12,2]</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='product_uom_qty']" position="after">
+                <field name="original_quantity" string="Original Qty" readonly="parent.state not in ['cancel','draft']" optional="hide"/>
+                <field name="used_qty" string="Used Qty" optional="hide"/>
+                <field name="free_qty_today" optional="hide"/>
+                <field name="virtual_available_at_date" optional="hide"/>
+            </xpath>
+            <xpath expr="//div[@class='oe_button_box']" position="after">
+                <div class="float-end fs-6 border-0">
+                   	<field name="so_state" class="xf_so_state_statusbar"/>
+                    <field name="is_salesperson" invisible="1"/>
+                </div>
+            </xpath>
+            <xpath expr="//button[@id='action_confirm']" position="after">
+                <button name="action_reserve_order" id="action_reserve_order" data-hotkey="q" string="Reserve" class="btn-primary" type="object" invisible="reserve_state != 'draft'"/>
+            </xpath>
+            <xpath expr="//button[@name='action_cancel']" position="replace">
+                <button name="action_unreserve_order" type="object" string="Unreserve" invisible="reserve_state in ['draft','done'] or state == 'cancel'" data-hotkey="x" context="{'to_unreserve': True}"/>
+                <button name="action_cancel" type="object" string="Cancel" invisible="reserve_state in ['done'] or state == 'cancel'" data-hotkey="x"/>
+            </xpath>
+            <xpath expr="//group[@name='sales_person']//field[@name='tag_ids']" position="after">
+                <field name="is_lumpsum"/>
+            </xpath>
+            <xpath expr="//button[@id='create_invoice']" position="before">
+                <field name="livinghut_reference" invisible="1"/>
+                <field name="is_lh_order" invisible="1"/>
+                <button name="create_lh_invoices" string="Create Invoice (LH)" type="object" class="btn-primary" invisible="not is_lh_order or livinghut_reference" groups="xingfloor_custom.xf_group_living_hut_administrator"/>
+            </xpath>
+            <!-- <xpath expr="//button[@id='create_invoice']" position="attributes">
+                 <attribute name="invisible">is_subscription or invoice_status != 'to invoice' or is_lh_order</attribute>
+            </xpath> -->
+        </field>
+    </record>
+
+<!--     <record id="xf_view_reserve_order_form2" model="ir.ui.view">
+        <field name="name">xf.reserve.order.form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="xingfloor_custom.xf_view_reserve_order_form1"/>
+        <field name="arch" type="xml"> -->
+
+    <!-- <record id="xf_reserve_view_order_tree" model="ir.ui.view">
+        <field name="name">xf.reserve.sale.order.view.tree.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+           <xpath expr="//field[@name='invoice_status']" position="before">
+	           	<field name="reserve_state" widget="badge" decoration-success="reserve_state == 'done'" decoration-warning="reserve_state == 'reserve'" decoration-danger="reserve_state == 'cancel'" decoration-primary="reserve_state == 'draft'" readonly="1" optional="hide"/>
+            </xpath>
+        </field>
+    </record> -->
+
+    <!-- <record id="xf_action_open_reserve_order" model="ir.actions.act_window">
+        <field name="name">Reserve Orders</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">tree,kanban,form,calendar,pivot,graph,activity</field>
+        <field name="search_view_id" ref="xingfloor_custom.xf_reserve_view_sale_order_search"/>
+        <field name="context">{'default_is_reserve_order': True, 'form_view_ref': 'xingfloor_custom.xf_view_reserve_order_form1', 'tree_view_ref': 'xingfloor_custom.xf_reserve_view_order_tree'}</field>
+        <field name="domain">[('is_reserve_order','=',True)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+            	Create a new reserve order!
+            </p>
+        </field>
+    </record> -->
+</odoo>

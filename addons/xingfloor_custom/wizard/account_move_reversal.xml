@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="xf_view_account_move_reversal" model="ir.ui.view">
+            <field name="name">xf.account.move.reversal.form</field>
+            <field name="model">account.move.reversal</field>
+            <field name="inherit_id" ref="account.view_account_move_reversal"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group//field[@name='date']" position="after">
+                    <field name="rebate_amount" readonly="1" force_save="1" invisible="type in ['discount','return',False]"/>
+                    <field name="rebate_percentage" widget="percentage" readonly="1" force_save="1" invisible="type in ['discount','return',False]"/>
+                    <field name="type" force_save="1"  string="CN Type"/>
+                </xpath>
+                <xpath expr="//footer//button[@name='modify_moves']" position="attributes">
+                    <attribute name="invisible">type</attribute>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="xf_schedule_configuration_tree" model="ir.ui.view">
+        <field name="name">xf.schedule.configuration.tree</field>
+        <field name="model">xf.schedule.configuration</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="create_uid"/>
+                <field name="date"/>
+                <field name="do_number_of_task" />
+                <field name="wo_number_of_task" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="xf_schedule_configuration_form" model="ir.ui.view">
+        <field name="name">xf.schedule.configuration.form</field>
+        <field name="model">xf.schedule.configuration</field>
+        <field name="arch" type="xml">
+            <form string="Schedule Configuration">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="date" required="1"/>
+                            <field name="do_number_of_task"/>
+                            <field name="wo_number_of_task"/>
+                        </group>
+                    </group>
+                    <!-- <notebook>
+                        <page string="Lines" name="driver_lines">
+                            <field name="xf_schedule_config_line_ids">
+                                <tree editable="bottom" edit="1" delete="1" create="1">
+                                    <field name="driver_id" options="{'no_quick_create': True, 'no_create_edit' : True}" domain="[('xf_user_type_ids.type','=','driver')]"/>
+                                    <field name="driver_number_of_task" required="driver_id != False"/>
+                                    <field name="installer_id" options="{'no_quick_create': True, 'no_create_edit' : True}" domain="[('xf_user_type_ids.type','=','installer')]" />  
+                                    <field name="installer_number_of_task" required="installer_id != False" />
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook> -->
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- <record id="xf_schedule_configuration_line_form" model="ir.ui.view">
+        <field name="name">xf.schedule.configuration.line.form</field>
+        <field name="model">xf.schedule.configuration.line</field>
+        <field name="arch" type="xml">
+            <form string="Schedule Configuration Line">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="driver_id" required="1" options="{'no_quick_create': True, 'no_create_edit' : True}" domain="[('xf_user_type_ids.type','=','driver')]"/>
+                            <field name="number_of_task" required="1"/>
+                            <field name="installer_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record> -->
+
+    <record id="action_xf_schedule_configuration" model="ir.actions.act_window">
+        <field name="name">Schedule Configuration</field>
+        <field name="res_model">xf.schedule.configuration</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new Schedule!
+            </p>
+        </field>
+    </record>
+
+    <record id="xf_schedule_configuration_search" model="ir.ui.view">
+        <field name="name">xf.schedule.configuration.search</field>
+        <field name="model">xf.schedule.configuration</field>
+        <field name="arch" type="xml">
+            <search string="XF Schedule Configuration Search">
+                <filter string="Today" name="today" domain="[('date', '=', today)]"/>
+            </search>
+        </field>
+    </record>
+</odoo>

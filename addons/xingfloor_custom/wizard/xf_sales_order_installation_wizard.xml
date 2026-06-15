@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sales_order_installation_wizard_form" model="ir.ui.view">
+        <field name="name">xf.sales.order.installation.wizard.form</field>
+        <field name="model">xf.sales.order.installation.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reassign">
+                <group>
+                    <field name="sale_id" options="{'no_create': True}" readonly='1'/>
+                    <!-- <field name="installation_date" required="context.get('show_date')" invisible="not context.get('show_date') or context.get('show_detail')"></field> -->
+                    <field 
+                        name="installer_ids" 
+                        widget="many2many_tags" 
+                        domain="[('id', 'in', context.get('installer_domain', []))]" 
+                        required="not context.get('show_date')" 
+                        invisible="context.get('show_date') or context.get('show_detail')"  
+                        options="{'no_create': True}" 
+                    />
+                    <field name="date_type" required="1" invisible="not context.get('show_date') or context.get('show_detail')"/>
+                    <field name="reason_id" options="{'no_create': True}" invisible="not context.get('show_date') or context.get('show_detail')" required="context.get('show_date')"></field>
+                    <field name="show_text_reason" invisible="1"></field>
+                    <field name="reschedule_text_reason" required="show_text_reason" invisible="not context.get('show_date') or not show_text_reason"></field>
+                </group>
+                <field string="" name="xf_sales_order_installation_line_wiz_ids" force_save="1">
+                    <tree create='0' delete="0" editable='bottom'>
+                        <field name="is_selected" widget="boolean" string="" force_save="1" column_invisible="context.get('show_detail')"></field>
+                        <field name="task_id" readonly="1" force_save="1" string="Name"/>
+                        <field name="installation_date" string="Date From" readonly="0" force_save="1" column_invisible="not context.get('show_date') or context.get('show_detail') or parent.date_type != 'installation'"/>
+                        <field name="installation_date_to" string="Date To" readonly="0" force_save="1" column_invisible="not context.get('show_date') or context.get('show_detail') or parent.date_type != 'installation'"/>
+                        <field name="leveling_date" string="Leveling Date" readonly="0" force_save="1" column_invisible="not context.get('show_date') or context.get('show_detail') or parent.date_type != 'leveling'"/>
+                        <field name="screeding_date" string="Screeding Date" readonly="0" force_save="1" column_invisible="not context.get('show_date') or context.get('show_detail') or parent.date_type != 'screeding'"/>
+                        <field name="dismantle_date" string="Dismantle Date" readonly="0" force_save="1" column_invisible="not context.get('show_date') or context.get('show_detail') or parent.date_type != 'dismantle'"/>
+                        <field name="installer_ids" readonly='1' widget="many2many_tags" force_save='1' column_invisible="context.get('show_date')"/>
+                        <!-- <field name="state" widget="badge" column_invisible="not context.get('show_detail')"></field> -->
+                    </tree>
+                </field>
+                <footer>
+                    <button string="Reschedule" type="object" name="action_submit_reschedule" class="btn-primary" invisible="not context.get('show_date') or context.get('show_detail')"/>
+                    <button string="Reassign" type="object" name="action_submit_reassign" class="btn-primary" invisible="context.get('show_date') or context.get('show_detail')"/>
+                    <button string="Discard" special="cancel" class="btn-secondary" invisible="context.get('show_detail')"/>
+                    <button string="Close" special="cancel" class="btn-primary" invisible="not context.get('show_detail')"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sales_order_installation_list_wizard_form" model="ir.ui.view">
+        <field name="name">xf.sales.order.installation.list.wizard.form</field>
+        <field name="model">xf.sales.order.installation.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reassign">
+                <group>
+                    <field name="sale_id" options="{'no_create': True}" readonly='1'/>
+                    <field 
+                        name="installer_ids" 
+                        widget="many2many_tags" 
+                        domain="[('id', 'in', context.get('installer_domain', []))]" 
+                        required="not context.get('show_date')" 
+                        invisible="context.get('show_date') or context.get('show_detail')"  
+                        options="{'no_create': True}" 
+                    />
+                </group>
+                <field string="" name="xf_sales_order_installation_line_wiz_ids" force_save="1">
+                    <tree create='0' delete="0" editable='bottom'>
+                        <field name="task_id" readonly="1" force_save="1" string="Name"/>
+                        <field name="installation_date" string="Installation Date"/>
+                        <field name="installation_date_to" string="Installation Date To"/>
+                        <field name="leveling_date" string="Leveling Date"/>
+                        <field name="screeding_date" string="Screeding Date"/>
+                        <field name="dismantle_date" string="Dismantle Date"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button string="Close" special="cancel" class="btn-primary" invisible="not context.get('show_detail')"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

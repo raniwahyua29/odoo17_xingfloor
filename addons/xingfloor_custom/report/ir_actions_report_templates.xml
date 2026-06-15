@@ -1,0 +1,621 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="sale.report_saleorder_document">
+        <t t-call="web.external_layout">
+            <t t-set="doc" t-value="doc.with_context(lang=doc.partner_id.lang)" />
+            <t t-set="forced_vat" t-value="doc.fiscal_position_id.foreign_vat"/>
+            <!-- So that it appears in the footer of the report instead of the company VAT if it's set -->
+            <div class="row" style="font-size: 12px; margin: 0;">
+                <div class="row" style="border: 0px solid white; margin-top: -40px;">
+                    <div class="col-9">
+                        <table class="w-100" style="border: 0px solid white; border-collapse: collapse; margin-top: -10px;">
+                            <tr>
+                                <td style="font-weight: 900; white-space: nowrap;">Customer</td>
+                                <td>:</td>
+                                <td>
+                                    <t t-if="doc.partner_id.parent_id and doc.partner_id.parent_id.name">
+                                        <span t-field="doc.partner_id.parent_id.name"/>
+                                    </t>
+                                    <t t-else="">
+                                       <span t-field="doc.partner_id.name"/>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 900; white-space: nowrap;">Address</td>
+                                <td>:</td>
+                                <td>
+                                    <t t-if="doc.partner_id.parent_id">
+                                        <div style="display: block;">
+                                            <t t-if="doc.partner_id.parent_id.street">
+                                                <span t-field="doc.partner_id.parent_id.street"/>
+                                            </t>
+                                            <t t-if="doc.partner_id.parent_id.street2">
+                                                <t t-raw="' '"/>
+                                                <span t-field="doc.partner_id.parent_id.street2"/>
+                                            </t>
+                                        </div>
+                                        <div style="display: block;">
+                                            <t t-if="doc.partner_id.parent_id.country_id">
+                                                <span t-field="doc.partner_id.parent_id.country_id.name"/>
+                                            </t>
+                                            <t t-if="doc.partner_id.parent_id.zip">
+                                                <t t-raw="' '"/>
+                                                <span t-field="doc.partner_id.parent_id.zip"/>
+                                            </t>
+                                        </div>
+                                    </t>
+                                    <t t-else="">
+                                        <div style="display: block;">
+                                            <t t-if="doc.partner_id.street">
+                                                <span t-field="doc.partner_id.street"/>
+                                            </t>
+                                            <t t-if="doc.partner_id.street2">
+                                                <t t-raw="' '"/>
+                                                <span t-field="doc.partner_id.street2"/>
+                                            </t>
+                                        </div>
+                                        <div style="display: block;">
+                                            <t t-if="doc.partner_id.country_id">
+                                                <span t-field="doc.partner_id.country_id.name"/>
+                                            </t>
+                                            <t t-if="doc.partner_id.zip">
+                                                <t t-raw="' '"/>
+                                                <span t-field="doc.partner_id.zip"/>
+                                            </t>
+                                        </div>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr>
+                               <td colspan="3" style="padding-top: 10px;"/>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 900;">Attention</td>
+                                <td>:</td>
+                                <td>
+                                    <t t-if="doc.attention">
+                                        <span t-field="doc.attention"/>
+                                    </t>
+                                    <t t-else="">
+                                        <span>-</span>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 900;">Mobile Number</td>
+                                <td>:</td>
+                                <td>
+                                    <t t-if="doc.partner_id.phone">
+                                        <span t-field="doc.partner_id.phone"/>
+                                    </t>
+                                    <t t-else="">
+                                        <span>-</span>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 900;">Deliveries</td>
+                                <td>:</td>
+                                <td>
+                                    <t t-if="doc.delivery_orders">
+                                        <span t-field="doc.delivery_orders"/>
+                                    </t>
+                                    <t t-else="">
+                                        <span>-</span>
+                                    </t>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="col-3">
+                        <table class="w-100" style="border: 0px solid white; border-collapse: collapse; margin-top: -10px;">
+                            <tr>
+                                <td style="font-weight: 900;">Validity Date</td>
+                                <td>:</td>
+                                <td>
+                                    <span t-field="doc.validity_date" t-options="{&quot;widget&quot;: &quot;date&quot;}"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 900;">Salesperson</td>
+                                <td>:</td>
+                                <td>
+                                    <span t-field="doc.other_user_ids"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 900;">Payment Terms</td>
+                                <td>:</td>
+                                <td>
+                                    <t t-if="doc.payment_term_id">
+                                        <span t-field="doc.payment_term_id"/>
+                                    </t>
+                                    <t t-else="">
+                                        <span>-</span>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 900;">Lock No.</td>
+                                <td>:</td>
+                                <td>
+                                    <t t-if="doc.padlock_no">
+                                        <span t-field="doc.padlock_no"/>
+                                    </t>
+                                    <t t-else="">
+                                        <span>-</span>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 900;">Laying Direction</td>
+                                <td>:</td>
+                                <td>
+                                    <t t-if="doc.laying_direction">
+                                        <span t-field="doc.laying_direction"/>
+                                    </t>
+                                    <t t-else="">
+                                        <span>-</span>
+                                    </t>
+                                </td>
+                            </tr>
+                           
+                            <tr>
+                                <td style="font-weight: 900;">Installation Date</td>
+                                <td>:</td>
+                                <td>
+                                    <span t-field="doc.installation_date" t-options="{&quot;widget&quot;: &quot;date&quot;}"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+            <div style="border-top: 2px solid black; margin-top: 20px; margin-bottom: 5px;"/>
+            <div class="page">
+                <div class="oe_structure"/>
+                <div class="row mt-1" style="font-size: 13px; margin: 0;">
+                    <table style="border: 0px solid white; border-collapse: collapse;">
+                        <tbody>
+                            <tr>
+                                <td width="15%" class="text-start ps-1" style="border: none; font-weight: 900;">Jobsite Address</td>
+                                <td width="2%" class="text-start ps-1" style="border: none;">:</td>
+                                <td width="88%" class="text-start ps-1" style="border: none;">
+                                    <span t-field="doc.jobsite_address"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="15%" class="text-start ps-1" style="border: none; font-weight: 900;">Delivery Address</td>
+                                <td width="2%" class="text-start ps-1" style="border: none;">:</td>
+                                <td width="88%" class="text-start ps-1" style="border: none;">
+                                    <span t-field="doc.delivery_address"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="font-size: 14px; margin-top: 5px;">
+                    <div class="oe_structure"/>
+                    <t t-set="has_discount" t-value="False"/>
+
+                    <t t-foreach="doc.order_line" t-as="l">
+                        <t t-if="not l.price_total_target and (l.discount or 0) &gt; 0">
+                            <t t-set="has_discount" t-value="True"/>
+                        </t>
+                    </t>
+
+                    <table class="table table-sm o_main_table" style="border: 1px solid black;" name="order_line_table">
+                        <thead>
+                            <tr style="background-color: #763131;">
+                                <th class="text-center text-white" style="width: 2%;"><strong>NO</strong></th>
+                                <th class="text-center text-white col-6"><strong>DESCRIPTION</strong></th>
+                                <th class="text-center text-white col-2"><strong>QTY</strong></th>
+                                <th class="text-center text-white col-2" t-if="not is_without_unit_price"><strong>UNIT PRICE</strong></th>
+                                <th class="text-center text-white col-2" t-if="has_discount and not doc.is_lumpsum"><strong>DISC</strong></th>
+                                <th class="text-center text-white col-2"><strong>AMOUNT</strong></th>
+                            </tr>
+                        </thead>
+                        <tbody class="sale_tbody text-dark" style="font-weight: 800;">
+                            <t t-if="doc.is_lumpsum">
+                                <t t-set="current_subtotal" t-value="0"/>
+                                <t t-set="grouped_lines" t-value="doc._get_grouped_lines()"/>
+                                
+                                <t t-set="top_sections" t-value="[]"/>
+                                <t t-set="product_lines" t-value="[]"/>
+                                <t t-set="bottom_sections" t-value="[]"/>
+                                <t t-set="found_first_product" t-value="False"/>
+
+                                <t t-foreach="grouped_lines" t-as="group">
+                                    <t t-set="line" t-value="group['main']"/>
+                                    
+                                    <t t-if="line.display_type in ['line_section', 'line_note']">
+                                        <t t-if="not found_first_product">
+                                            <t t-set="top_sections" t-value="top_sections + [group]"/>
+                                        </t>
+                                        <t t-else="">
+                                            <t t-set="bottom_sections" t-value="bottom_sections + [group]"/>
+                                        </t>
+                                    </t>
+                                    
+                                    <t t-elif="not line.is_lumpsum_line and not line.product_id.is_hide_from_report and line.product_state != 'cancel' and line.product_uom_qty &gt; 0">
+                                        <t t-set="found_first_product" t-value="True"/>
+                                        <t t-set="product_lines" t-value="product_lines + [group]"/>
+                                        <t t-set="current_subtotal" t-value="current_subtotal + line.price_subtotal"/>
+                                    </t>
+                                </t>
+
+                                <t t-foreach="top_sections" t-as="group">
+                                    <t t-set="line" t-value="group['main']"/>
+                                    <tr t-att-class="'bg-200 fw-bold' if line.display_type == 'line_section' else 'fst-italic'">
+                                        <td colspan="99">
+                                            <span t-field="line.name" t-options="{'widget': 'text'}"/>
+                                        </td>
+                                    </tr>
+                                </t>
+
+                                <t t-foreach="product_lines" t-as="group" t-index="group_index">
+                                    <t t-set="line" t-value="group['main']"/>
+                                    <t t-set="addons" t-value="group['addons']"/>
+                                    
+                                    <tr>
+                                        <td class="text-center">
+                                            <span t-esc="group_index + 1"/>
+                                        </td>
+
+                                        <td style="overflow-wrap: anywhere; vertical-align: top;">
+                                            <div>
+                                                <t t-if="line.supply_type_id or line.installation_type_id">
+                                                    <div style="font-size: 16px; font-weight: 700; color: #000;">
+                                                        <t t-if="line.supply_type_id">
+                                                            <span t-esc="line.supply_type_id.display_name"/>
+                                                        </t>
+                                                        <t t-if="line.supply_type_id and line.installation_type_id.display_name">
+                                                            <span> </span>
+                                                        </t>
+                                                        <t t-if="line.installation_type_id">
+                                                            <span t-field="line.installation_type_id"/>
+                                                        </t>
+                                                    </div>
+                                                </t>
+
+                                                <div style="font-size: 14px;">
+                                                    <span style="white-space: pre-wrap;" t-esc="group.get('override_name', line.name)"/>
+                                                </div>
+
+                                                <t t-if="line.area">
+                                                    <div><span t-field="line.area"/></div>
+                                                </t>
+
+                                                <ul style="margin-top:4px; padding-left:15px;">
+                                                    <t t-foreach="addons" t-as="addon">
+                                                        <li><span t-esc="(addon.name or '').replace('\n', ' ')"/></li>
+                                                    </t>
+                                                </ul>
+                                            </div>
+                                        </td>
+
+                                        <t t-if="group_index == 0">
+                                            <td class="text-center align-middle" style="text-align: center; vertical-align: middle;" t-att-rowspan="len(product_lines)">
+                                                <span style="font-size:16px;">Lump sum</span>
+                                            </td>
+                                            <td class="text-center align-middle" style="text-align: center; vertical-align: middle;" t-att-rowspan="len(product_lines)" t-if="not is_without_unit_price">
+                                                <span style="font-size:16px;" class="text-nowrap" t-out="'{:,.2f}'.format(doc.amount_untaxed)"/>
+                                            </td>
+                                            <td class="text-center align-middle" style="text-align: center; vertical-align: middle;" t-att-rowspan="len(product_lines)">
+                                                <span style="font-size:16px;" class="text-nowrap" t-field="doc.amount_untaxed"/>
+                                            </td>
+                                        </t>
+                                    </tr>
+                                </t>
+
+                                <t t-foreach="bottom_sections" t-as="group">
+                                    <t t-set="line" t-value="group['main']"/>
+                                    <tr t-att-class="'bg-200 fw-bold' if line.display_type == 'line_section' else 'fst-italic'">
+                                        <td colspan="99">
+                                            <span t-field="line.name" t-options="{'widget': 'text'}"/>
+                                        </td>
+                                    </tr>
+                                </t>
+
+                                <t t-if="(env.context.get('proforma', False) or is_pro_forma) and doc.advance_payment_method != 'delivered'">
+                                    <tr>
+                                        <td colspan="6" class="text-left align-middle" style="text-align: left; vertical-align: middle;">
+                                            <t t-if="doc.advance_payment_method == 'percentage'">
+                                                <b>
+                                                    <span>Downpayment </span> 
+                                                    <t t-esc="doc.percentage_downpayment"/>%
+                                                </b>
+                                            </t>
+                                            <t t-else="">
+                                                <b>
+                                                    <span>Downpayment </span> 
+                                                    <span style="font-size:16px;" t-out="doc.fixed_amount" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                                                </b>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </t>
+                            <t t-else="">
+                                <!-- Normal Structure -->
+                                <t t-set="current_subtotal" t-value="0"/>
+                                <t t-set="grouped_lines" t-value="doc._get_grouped_lines()"/>
+                                <t t-set="current_section" t-value="None"/>
+                                <t t-set="index" t-value="0"/>
+
+                                <t t-foreach="grouped_lines" t-as="group" t-index="group_index">
+                                    <t t-set="line" t-value="group['main']"/>
+                                    <t t-set="addons" t-value="group['addons']"/>
+
+                                    <t t-if="line.display_type not in ['line_section', 'line_note']                                              and not line.product_id.is_hide_from_report                                              and line.product_state != 'cancel'                                              and line.product_uom_qty &gt; 0">
+                                        <t t-set="index" t-value="index + 1"/>
+                                    </t>
+                                    <t t-set="current_subtotal" t-value="current_subtotal + line.price_subtotal"/>
+
+                                    <tr t-att-class="'bg-200 fw-bold o_line_section' if line.display_type == 'line_section' else 'fst-italic o_line_note' if line.display_type == 'line_note' else ''">
+                                        <t t-if="line.display_type == 'line_section'">
+                                            <td colspan="99">
+                                                <span t-field="line.name" t-options="{'widget': 'text'}"/>
+                                            </td>
+                                            <t t-set="current_section" t-value="line"/>
+                                            <t t-set="current_subtotal" t-value="0"/>
+                                        </t>
+
+                                        <t t-elif="line.display_type == 'line_note'">
+                                            <td colspan="99">
+                                                <span t-field="line.name" t-options="{'widget': 'text'}"/>
+                                            </td>
+                                        </t>
+
+                                        <t t-elif="not line.product_id.is_hide_from_report                                                      and line.product_state != 'cancel'                                                      and line.product_uom_qty &gt; 0">
+                                            <!-- NO -->
+                                            <td class="text-center">
+                                                <span t-esc="index"/>
+                                            </td>
+
+                                            <!-- DESCRIPTION -->
+                                            <td style="overflow-wrap: anywhere; vertical-align: top;">
+                                                <div>
+                                                    <t t-if="line.supply_type_id or line.installation_type_id">
+                                                        <div style="font-size: 16px; font-weight: 700; color: #000;">
+                                                            <t t-if="line.supply_type_id">
+                                                                <span t-esc="line.supply_type_id.display_name"/>
+                                                            </t>
+                                                            <t t-if="line.supply_type_id and line.installation_type_id.display_name">
+                                                                <span> </span>
+                                                            </t>
+                                                            <t t-if="line.installation_type_id">
+                                                                <span t-field="line.installation_type_id"/>
+                                                            </t>
+                                                        </div>
+                                                    </t>
+
+                                                    <div style="font-size: 14px;">
+                                                        <span style="white-space: pre-wrap;" t-esc="group.get('override_name', line.name)"/>
+                                                    </div>
+
+                                                    <t t-if="line.area">
+                                                        <div><span t-field="line.area"/></div>
+                                                    </t>
+
+                                                    <ul style="margin-top:4px; padding-left:15px;">
+                                                        <t t-foreach="addons" t-as="addon">
+                                                            <li><span t-esc="addon.name.replace('\n', ' ')"/></li>
+                                                        </t>
+                                                    </ul>
+                                                </div>
+                                            </td>
+
+                                            <!-- QTY -->
+                                            <td class="text-center align-middle" style="text-align: center; vertical-align: top;">
+                                                <t t-if="line.price_total_target">
+                                                    <span>Lump sum</span>
+                                                </t>
+                                                <t t-else="">
+                                                    <span style="font-size:16px;" t-esc="group.get('override_qty', line.product_uom_qty)"/>
+                                                    <span style="font-size:16px;" t-field="line.product_uom.name"/>
+                                                </t>
+                                            </td>
+
+                                            <!-- UNIT PRICE -->
+                                            <td class="text-center align-middle" style="text-align: center; vertical-align: top;" t-if="not is_without_unit_price">
+                                                <t t-if="line.price_total_target">
+                                                    <span style="font-size:16px;">-</span>
+                                                </t>
+                                                <t t-else="">
+                                                    <span style="font-size:16px;" 
+                                                        t-esc="'{:,.2f}'.format(group.get('override_unit_price', line.price_unit))"/>
+                                                </t>
+                                            </td>
+
+                                            <!-- DISCOUNT -->
+                                            <td class="text-center align-middle" style="text-align: center; vertical-align: top;" t-if="has_discount and not doc.is_lumpsum">
+                                                <t t-if="line.price_total_target">
+                                                    <span style="font-size:16px;">-</span>
+                                                </t>
+                                                <t t-else="">
+                                                    <span style="font-size:16px;"
+                                                        t-esc="group.get('override_discount', line.discount or 0)"/>%
+                                                </t>
+                                            </td>
+
+                                            <!-- AMOUNT -->
+                                            <td class="text-center align-middle" style="text-align: center; vertical-align: top;">
+                                                <span style="font-size:16px;" t-out="group.get('override_subtotal', line.price_subtotal)" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: doc.currency_id}"/>
+                                            </td>
+                                        </t>
+                                    </tr>
+                                </t>
+                                <t t-if="(env.context.get('proforma', False) or is_pro_forma) and doc.advance_payment_method != 'delivered'">
+                                    <tr>
+                                        <td colspan="6" class="text-left align-middle" style="text-align: left; vertical-align: middle;">
+                                            <t t-if="doc.advance_payment_method == 'percentage'">
+                                                <b>
+                                                    <span>Downpayment </span> 
+                                                    <t t-esc="doc.percentage_downpayment"/>%
+                                                </b>
+                                            </t>
+                                            <t t-else="">
+                                                <b>
+                                                    <span>Downpayment </span> 
+                                                    <span style="font-size:16px;" t-out="doc.fixed_amount" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: doc.currency_id}"/>
+                                                    <!-- <t t-esc="doc.fixed_amount"/> -->
+                                                </b>
+                                            </t>
+
+                                        </td>
+                                    </tr>
+                                </t>
+                            </t>
+                        </tbody>
+                    </table>
+</div>
+                                                <div class="clearfix" name="so_total_summary" style="font-size: 11px; display: flex; align-items: center; flex-wrap: wrap;">
+                                                    <div id="total" class="row" name="total">
+                                                        <div class="col-5">
+                                                            <strong t-att-style=" 'color: red;' if doc.is_floor_uneven else 'color: black;' ">
+                                                                Remarks :
+                                                            </strong>
+                                                            <span class="m-0" t-field="doc.internal_note_display"/>
+                                                            
+                                                            <t t-if="doc.is_floor_uneven">
+                                                                <div style="margin-top: 3px; font-style: italic;">
+                                                                    Uneven Floor - Note that warranty is invalid if smooth compound is not done or not done by XingFloors. Additional labour and related materials costs are chargeable.                                                                </div>
+                                                            </t>
+                                                        </div>
+                                                        <div class="col-2"/>
+
+                                                        <div class="col-5" style="font-size: 16px;">
+                                                            <table class="table table-sm table-borderless">
+                                                                <t t-set="tax_totals" t-value="doc.tax_totals"/>
+                                                                <t t-call="sale.document_tax_totals"/>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div style="font-size: 9px; text-align: justify; text-justify: inter-word;">
+                                                    <span t-field="doc.note"/>     
+                                                </div>
+                                                <div style="page-break-inside: avoid;">
+                                                    <div style="height: 80px;" />
+                                                    <div class="d-flex" style=" padding-bottom: 10px; align-items: flex-start">
+                                                        <div class="text-start border-top border-2 border-dark" style="width: 40%;">
+                                                            <strong>
+                                                                <span t-field="doc.company_id.xf_report_xlsx_header"/>
+                                                            </strong>
+                                                        </div>
+                                                        <div style="width: 20%;"/>
+                                                        <div class="text-start border-top border-2 border-dark" style="width: 40%;">
+                                                            <strong>Signature, Company Stamp</strong>
+                                                            <br/>
+                                                            <strong>Name :</strong>
+                                                            <br/>
+                                                            <strong>Date :</strong>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div style="width: 100%; height: 5px;"/>
+                                            <div class="page" style="display: none;">
+                                                <div class="oe_structure"/>
+                                                <div class="row mt-4 mb-2" id="informations">
+                                                    <div t-if="doc.client_order_ref" class="col-auto col-3 mw-100 mb-2" name="informations_reference">
+                                                        <strong>Your Reference:</strong>
+                                                        <br/>
+                                                        <span class="m-0" t-field="doc.client_order_ref">SO0000</span>
+                                                    </div>
+                                                    <div t-if="doc.date_order" class="col-auto col-3 mw-100 mb-2" name="informations_date">
+                                                        <strong t-if="doc.state in ['draft', 'sent']">Quotation Date:</strong>
+                                                        <strong t-else="">Order Date:</strong>
+                                                        <br/>
+                                                        <span class="m-0" t-field="doc.date_order" t-options="{&quot;widget&quot;: &quot;date&quot;}">2023-12-31</span>
+                                                    </div>
+                                                    <div t-if="doc.attention" class="col-auto col-3 mw-100 mb-2">
+                                                        <strong>Attention:</strong>
+                                                        <br/>
+                                                        <span class="m-0" t-field="doc.attention">Joseph 9010 1929</span>
+                                                    </div>
+                                                    <div t-if="doc.payment_term_id" class="col-auto col-3 mw-100 mb-2">
+                                                        <strong>Payment Term:</strong>
+                                                        <br/>
+                                                        <span class="m-0" t-field="doc.payment_term_id">COD</span>
+                                                    </div>
+                                                    <div t-if="doc.validity_date and doc.state in ['draft', 'sent']" class="col-auto col-3 mw-100 mb-2" name="expiration_date">
+                                                        <strong>Expiration:</strong>
+                                                        <br/>
+                                                        <span class="m-0" t-field="doc.validity_date">2023-12-31</span>
+                                                    </div>
+                                                    <div t-if="doc.user_id.name" class="col-auto col-3 mw-100 mb-2">
+                                                        <strong>Salesperson:</strong>
+                                                        <br/>
+                                                        <span class="m-0" t-field="doc.user_id">Mitchell Admin</span>
+                                                    </div>
+                                                    <div t-if="doc.jobsite_address" class="col-auto col-3 mw-100 mb-2">
+                                                        <strong>Jobsite Address:</strong>
+                                                        <br/>
+                                                        <span class="m-0" t-field="doc.jobsite_address">Orchid Road No.16</span>
+                                                    </div>
+                                                </div>
+
+                                                <div t-if="not doc.signature" class="oe_structure"/>
+                                                <div t-else="" class="mt-4 ml64 mr4" name="signature">
+                                                    <div class="offset-8">
+                                                        <strong>Signature</strong>
+                                                    </div>
+                                                    <div class="offset-8">
+                                                        <img t-att-src="image_data_uri(doc.signature)" style="max-height: 4cm; max-width: 8cm;"/>
+                                                    </div>
+                                                    <div class="offset-8 text-center">
+                                                        <span t-field="doc.signed_by">Oscar Morgan</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                    </t>
+                                </template>
+
+                                <template id="report_saleorder_without_unit_price">
+                                    <t t-call="web.html_container">
+                                        <t t-set="is_without_unit_price" t-value="True"/>
+                                        <t t-foreach="docs" t-as="doc">
+                                            <t t-call="sale.report_saleorder_document" t-lang="doc.partner_id.lang"/>
+                                        </t>
+                                    </t>
+                                </template>
+
+                                <template id="xf_report_minimal_layout_no_header">
+                                    <t t-name="xingfloor_custom.xf_report_minimal_layout_no_header">
+                                        <t t-call="web.basic_layout">
+                                            <main class="terms-page" style="
+                                                page-break-before: always;
+                                                page-break-inside: avoid;
+                                                margin: 0;
+                                                padding: 0;
+                                                height: 100vh;
+                                                position: relative;
+                                            ">
+                                                <div t-if="doc.main_term_condition" style="
+                                                    box-sizing: border-box;
+                                                    width: 100%;
+                                                    padding: 0 40px;
+                                                    font-size: 13px;
+                                                    line-height: 1.4;
+                                                    margin-top: 0;
+                                                    margin-bottom: 0;
+                                                    position: relative;
+                                                ">
+                                                    <h3 style="text-align: center; margin-bottom: 20px; font-weight: bold;">
+                                                        <span style="border-bottom: 2px solid #000; padding-bottom: 2px;">
+                                                            Terms and Conditions
+                                                        </span>
+                                                    </h3>                                                    
+                                                    <div t-out="doc.main_term_condition" style="margin:0; padding:0; border:none;" />
+                                                </div>
+                                            </main>
+                                        </t>
+                                    </t>
+                                </template>
+</odoo>

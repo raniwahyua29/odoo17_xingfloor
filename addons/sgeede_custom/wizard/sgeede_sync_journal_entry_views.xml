@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record id="view_sgeede_sync_journal_entry_form" model="ir.ui.view">
+            <field name="name">Sgeede Sync Journal</field>
+            <field name="model">sgeede.sync.journal.entry</field>
+            <field name="arch" type="xml">
+                <form string="Sync Journal">
+                    <field name="journal_entry_ids" required="1" invisible="results">
+                        <tree create="false" delete="false" editable="bottom">
+                            <field name="journal_entry_id" readonly="1"/>
+                            <field name="currency_id" readonly="1"/>
+                            <field name="sync_company_id" required="1" widget="selection"/>
+                            <field name="sync_account_journal_id" required="1" widget="selection"/>
+                            <field name="sync_journal_entry_id" column_invisible="1"/>
+                        </tree>
+                    </field>
+                    <field name="results" widget="html" readonly="1" invisible="not results"/>
+                    <footer>
+                        <button name="action_sync" string="Sync" type="object" class="oe_highlight" invisible="results"/>
+                        <button string="Cancel" class="oe_link" special="cancel" invisible="results"/>
+                        <button string="Close" class="oe_highlight" special="cancel" invisible="not results"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_sgeede_sync_journal_entry" model="ir.actions.act_window">
+            <field name="name">Sync Journal</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">sgeede.sync.journal.entry</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

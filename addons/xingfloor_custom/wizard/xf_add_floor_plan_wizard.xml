@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="xf_add_floor_plan_form_wizard" model="ir.ui.view">
+        <field name="name">xf.add.floor.plan.form</field>
+        <field name="model">xf.add.floor.plan.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Add Floor Plan">
+                <div class="d-flex gap-2">
+                    <div>
+                        <field name="image" widget="image" options="{'size': [300, 300]}" />
+                    </div>
+                </div>
+                <footer>
+                    <button string="Add" type="object" name="action_add_floor_plan"
+                        class="btn btn-primary" />
+                    <button string="Close" class="btn btn-secondary" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

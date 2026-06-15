@@ -1,0 +1,13 @@
+
+<odoo>
+    <record id="ir_mail_server_view_form" model="ir.ui.view">
+        <field name="name">xf.ir.mail.server.inherit.form</field>
+        <field name="model">ir.mail_server</field>
+        <field name="inherit_id" ref="base.ir_mail_server_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='sequence']" position="after">
+                <field name="default_mail"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
